@@ -1,0 +1,273 @@
+<div
+    style="max-width: 900px; margin: 20px auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f8f9fa; padding: 20px; border-radius: 10px;">
+
+    <!-- Header / Banner -->
+    <div
+        style="background-color: #563d7c; color: #ffffff; padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: 0.5px;">Exam Coverage Guide</h1>
+        <p style="margin: 10px 0 0; font-size: 18px; opacity: 0.9;">Module 00 - Mathematical Foundations for NLP</p>
+    </div>
+
+    <!-- Intro Text -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <p style="margin-top: 0;">This guide outlines the specific topics, concepts, and skills that will be tested in
+            the upcoming Summative Exam. Use this as your primary checklist for review.</p>
+    </div>
+
+    <!-- 1. Exam Format -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            1. Exam Format</h2>
+        <ul style="padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Part 1: Conceptual Understanding</strong> - Multiple Choice</li>
+            <li style="margin-bottom: 10px;"><strong>Part 2: Calculation & Operations</strong> - Problem Solving</li>
+            <li style="margin-bottom: 10px;"><strong>Part 3: NLP Applications</strong> - Short Answer / scenarios</li>
+        </ul>
+    </div>
+
+    <!-- 2. Topics to Study -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            2. Topics to Study</h2>
+
+        <h3 style="color: #0056b3; font-size: 18px; margin-top: 20px;">A. Linear Algebra Fundamentals</h3>
+        <ul style="padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Scalars, Vectors, Matrices, Tensors:</strong> Definitions and
+                differences.
+                <ul style="padding-left: 20px; list-style-type: circle; margin-top: 5px;">
+                    <li><em>Know strictly:</em> What a scalar is vs. a vector.</li>
+                    <li><em>Notation:</em> &#8477;<sup>n</sup>, shape (m, n), row vector vs. column vector.</li>
+                </ul>
+            </li>
+            <li style="margin-bottom: 10px;"><strong>Matrix Properties:</strong>
+                <ul style="padding-left: 20px; list-style-type: circle; margin-top: 5px;">
+                    <li><strong>Square Matrix:</strong> n &times; n.</li>
+                    <li><strong>Identity Matrix (I):</strong> Properties (AI = A), diagonal of 1s.</li>
+                    <li><strong>Symmetric Matrix:</strong> A = A<sup>T</sup>.</li>
+                    <li><strong>Transpose:</strong> Flipping dimensions (m, n) &rarr; (n, m).</li>
+                    <li><strong>Rank:</strong> Linearly independent rows/columns.</li>
+                    <li><strong>Sparsity:</strong> Sparse (mostly 0s) vs. Dense (mostly non-0s).</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3 style="color: #0056b3; font-size: 18px; margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">B.
+            Mathematical Operations</h3>
+        <ul style="padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Element-wise Operations:</strong>
+                <ul style="padding-left: 20px; list-style-type: circle; margin-top: 5px;">
+                    <li>Scalar Multiplication (scaling a matrix).</li>
+                    <li>Addition/Subtraction (shapes must match).</li>
+                    <li><strong>Hadamard Product</strong> (element-wise multiplication).</li>
+                </ul>
+            </li>
+            <li style="margin-bottom: 10px;"><strong>Linear Algebra Operations:</strong>
+                <ul style="padding-left: 20px; list-style-type: circle; margin-top: 5px;">
+                    <li><strong>Dot Product:</strong> <strong>a</strong> &middot; <strong>b</strong> = &sum;
+                        a<sub>i</sub> b<sub>i</sub>. (Know that orthogonal vectors = 0).</li>
+                    <li><strong>Matrix Multiplication:</strong> The "Row-by-Column" rule. Matching inner dimensions (m,
+                        n) &times; (n, p) = (m, p).</li>
+                    <li><strong>Norms:</strong> Calculating <strong>L2 Norm (Magnitude):</strong> &radic;(x&sup2; +
+                        y&sup2;).</li>
+                    <li><strong>Normalization:</strong> Converting a vector to a <strong>Unit Vector</strong> (magnitude
+                        = 1).</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3 style="color: #0056b3; font-size: 18px; margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">C.
+            NLP Representations</h3>
+        <ul style="padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>One-Hot Encoding:</strong> Definition, sparsity, orthogonality (no
+                semantic similarity).</li>
+            <li style="margin-bottom: 10px;"><strong>Bag-of-Words (BoW):</strong> Counting frequencies, resulting
+                sparsity.</li>
+            <li style="margin-bottom: 10px;"><strong>TF-IDF:</strong> Purpose (penalize common words, boost rare ones).
+            </li>
+            <li style="margin-bottom: 10px;"><strong>Word Embeddings (Dense Vectors):</strong>
+                <ul style="padding-left: 20px; list-style-type: circle; margin-top: 5px;">
+                    <li><strong>Word2Vec / GloVe:</strong> Semantic meaning in vector space.</li>
+                    <li><strong>Distributional Hypothesis:</strong> "Words in similar contexts have similar meanings."
+                    </li>
+                    <li><strong>Vector Arithmetic:</strong> "King - Man + Woman = Queen".</li>
+                </ul>
+            </li>
+            <li style="margin-bottom: 10px;"><strong>Matrices in NLP:</strong>
+                <ul style="padding-left: 20px; list-style-type: circle; margin-top: 5px;">
+                    <li><strong>Document-Term Matrix (DTM):</strong> Rows=Docs, Cols=Words.</li>
+                    <li><strong>Term-Document Matrix (TDM):</strong> Transpose of DTM.</li>
+                    <li><strong>Co-occurrence Matrix:</strong> Counting word neighbors in a context window.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3 style="color: #0056b3; font-size: 18px; margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">D.
+            Similarity & Distances</h3>
+        <ul style="padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Euclidean Distance:</strong> Measures physical distance (sensitive
+                to magnitude).</li>
+            <li style="margin-bottom: 10px;"><strong>Cosine Similarity:</strong> Measures
+                <strong>angle/orientation</strong> (magnitude invariant).
+                <ul style="padding-left: 20px; list-style-type: circle; margin-top: 5px;">
+                    <li>Range: [-1, 1].</li>
+                    <li>1: Identical direction.</li>
+                    <li>0: Orthogonal (Unrelated).</li>
+                    <li>-1: Opposite.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3 style="color: #0056b3; font-size: 18px; margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">E.
+            Advanced Concepts & Applications</h3>
+        <ul style="padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Dimensionality Reduction:</strong>
+                <ul style="padding-left: 20px; list-style-type: circle; margin-top: 5px;">
+                    <li><strong>Curse of Dimensionality:</strong> Why high-dimensional space makes data sparse/distant.
+                    </li>
+                    <li><strong>SVD (Singular Value Decomposition):</strong> Latent Semantic Analysis (LSA), noise
+                        reduction.</li>
+                    <li><strong>PCA (Principal Component Analysis):</strong> Finding axes of variance for
+                        visualization/compression.</li>
+                </ul>
+            </li>
+            <li style="margin-bottom: 10px;"><strong>Deep Learning Connections:</strong>
+                <ul style="padding-left: 20px; list-style-type: circle; margin-top: 5px;">
+                    <li><strong>Embedding Layers:</strong> Function as Look-up Tables.</li>
+                    <li><strong>Transformers (Attention):</strong> Use Q &times; K matrix multiplication to calculate
+                        attention scores.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <!-- 3. Formulas to Practice -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            3. Formulas to Practice</h2>
+        <p
+            style="background-color: #fff3cd; color: #856404; padding: 10px 15px; border-left: 4px solid #ffc107; border-radius: 4px; margin-bottom: 20px;">
+            Ensure you can calculate these by hand (small integers only).</p>
+
+        <ol style="padding-left: 20px;">
+            <li style="margin-bottom: 15px;"><strong>Dot Product:</strong> <br>
+                <code>[1, 2] &middot; [3, 4] = (1&times;3) + (2&times;4) = 11</code>
+            </li>
+            <li style="margin-bottom: 15px;"><strong>Magnitude (L2 Norm):</strong> <br>
+                <code>||[3, 4]|| = &radic;(3&sup2; + 4&sup2;) = 5</code>
+            </li>
+            <li style="margin-bottom: 15px;"><strong>Matrix Multiplication:</strong>
+                <div
+                    style="margin-top: 10px; padding: 10px; background-color: #f8f9fa; border: 1px solid #e9ecef; border-radius: 4px; overflow-x: auto;">
+                    <table
+                        style="border-collapse: collapse; font-family: monospace; display: inline-table; vertical-align: middle;">
+                        <tr>
+                            <td style="border: 1px solid #ccc; padding: 2px 5px;">1</td>
+                            <td style="border: 1px solid #ccc; padding: 2px 5px;">0</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #ccc; padding: 2px 5px;">0</td>
+                            <td style="border: 1px solid #ccc; padding: 2px 5px;">1</td>
+                        </tr>
+                    </table>
+                    <span style="display: inline-block; vertical-align: middle; margin: 0 5px;">&times;</span>
+                    <table
+                        style="border-collapse: collapse; font-family: monospace; display: inline-table; vertical-align: middle;">
+                        <tr>
+                            <td style="border: 1px solid #ccc; padding: 2px 5px;">2</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #ccc; padding: 2px 5px;">3</td>
+                        </tr>
+                    </table>
+                    <span style="display: inline-block; vertical-align: middle; margin: 0 5px;">=</span>
+                    <table
+                        style="border-collapse: collapse; font-family: monospace; display: inline-table; vertical-align: middle;">
+                        <tr>
+                            <td style="border: 1px solid #ccc; padding: 2px 5px;">2</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #ccc; padding: 2px 5px;">3</td>
+                        </tr>
+                    </table>
+                </div>
+            </li>
+            <li style="margin-bottom: 15px;"><strong>Transpose:</strong> <br>
+                <div
+                    style="margin-top: 10px; padding: 10px; background-color: #f8f9fa; border: 1px solid #e9ecef; border-radius: 4px; overflow-x: auto;">
+                    <table
+                        style="border-collapse: collapse; font-family: monospace; display: inline-table; vertical-align: middle;">
+                        <tr>
+                            <td style="border: 1px solid #ccc; padding: 2px 5px;">1</td>
+                            <td style="border: 1px solid #ccc; padding: 2px 5px;">2</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #ccc; padding: 2px 5px;">3</td>
+                            <td style="border: 1px solid #ccc; padding: 2px 5px;">4</td>
+                        </tr>
+                    </table>
+                    <span style="font-family: monospace; vertical-align: super; font-size: smaller;">T</span>
+                    <span style="display: inline-block; vertical-align: middle; margin: 0 5px;">=</span>
+                    <table
+                        style="border-collapse: collapse; font-family: monospace; display: inline-table; vertical-align: middle;">
+                        <tr>
+                            <td style="border: 1px solid #ccc; padding: 2px 5px;">1</td>
+                            <td style="border: 1px solid #ccc; padding: 2px 5px;">3</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #ccc; padding: 2px 5px;">2</td>
+                            <td style="border: 1px solid #ccc; padding: 2px 5px;">4</td>
+                        </tr>
+                    </table>
+                </div>
+            </li>
+        </ol>
+    </div>
+
+    <!-- 4. Key Terminology Checklist -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            4. Key Terminology Checklist</h2>
+        <ul style="padding-left: 0; list-style: none;">
+            <li style="padding: 10px 0; border-bottom: 1px solid #f1f1f1; display: flex; align-items: center;">
+                <input type="checkbox" style="margin-right: 10px; transform: scale(1.2);"> Scalar, Vector, Matrix,
+                Tensor
+            </li>
+            <li style="padding: 10px 0; border-bottom: 1px solid #f1f1f1; display: flex; align-items: center;">
+                <input type="checkbox" style="margin-right: 10px; transform: scale(1.2);"> Dimension, Shape, Rank
+            </li>
+            <li style="padding: 10px 0; border-bottom: 1px solid #f1f1f1; display: flex; align-items: center;">
+                <input type="checkbox" style="margin-right: 10px; transform: scale(1.2);"> Sparse vs. Dense
+            </li>
+            <li style="padding: 10px 0; border-bottom: 1px solid #f1f1f1; display: flex; align-items: center;">
+                <input type="checkbox" style="margin-right: 10px; transform: scale(1.2);"> Orthogonal, Unit Vector, Norm
+            </li>
+            <li style="padding: 10px 0; border-bottom: 1px solid #f1f1f1; display: flex; align-items: center;">
+                <input type="checkbox" style="margin-right: 10px; transform: scale(1.2);"> Dot Product, Hadamard
+                Product, Cross Product
+            </li>
+            <li style="padding: 10px 0; border-bottom: 1px solid #f1f1f1; display: flex; align-items: center;">
+                <input type="checkbox" style="margin-right: 10px; transform: scale(1.2);"> Cosine Similarity vs.
+                Euclidean Distance
+            </li>
+            <li style="padding: 10px 0; border-bottom: 1px solid #f1f1f1; display: flex; align-items: center;">
+                <input type="checkbox" style="margin-right: 10px; transform: scale(1.2);"> DTM, TDM, Co-occurrence
+            </li>
+            <li style="padding: 10px 0; border-bottom: 1px solid #f1f1f1; display: flex; align-items: center;">
+                <input type="checkbox" style="margin-right: 10px; transform: scale(1.2);"> SVD, PCA, Latent Topics
+            </li>
+            <li style="padding: 10px 0;  display: flex; align-items: center;">
+                <input type="checkbox" style="margin-right: 10px; transform: scale(1.2);"> Distributional Hypothesis
+            </li>
+        </ul>
+    </div>
+
+</div>

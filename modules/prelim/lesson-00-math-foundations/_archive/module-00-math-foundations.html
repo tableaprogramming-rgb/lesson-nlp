@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 00: Mathematical Foundations</title>
+    <link rel="stylesheet" href="../../../../assets/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Fira+Code&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="presentation">
+        <section class="slide">
+            <h1>Module 00: Mathematical Foundations</h1>
+            <p>Matrices, Vectors, and their Discrete Representations</p>
+            <div style="margin-top: 2rem;">
+                <span class="btn">Press → to continue</span>
+            </div>
+        </section>
+
+        <section class="slide hidden">
+            <div class="glass-card">
+                <h2>Why Matrices?</h2>
+                <p>In NLP, every word is a vector, and every document collection is a matrix.</p>
+                <div style="margin-top: 1rem; font-style: italic;">
+                    "How do we turn a sentence into a grid of numbers?"
+                </div>
+            </div>
+        </section>
+
+        <section class="slide hidden">
+            <div class="glass-card">
+                <h2>The Vector: A Single Point</h2>
+                <p>A vector is an ordered list of numbers. In NLP, it might represent a word's "location" in meaning
+                    space.</p>
+                <code>[0.8, -0.2, 1.4]</code>
+            </div>
+        </section>
+
+        <section class="slide hidden">
+            <div class="glass-card">
+                <h2>The Matrix: A Spreadsheet</h2>
+                <p>A matrix is a grid of vectors. Rows can be documents, and columns words.</p>
+                <p><strong>Shape</strong>: $(m, n)$ — $m$ rows, $n$ columns.</p>
+                <p><strong>Rank</strong>: Linearly independent info density.</p>
+            </div>
+        </section>
+
+        <section class="slide hidden">
+            <div class="glass-card">
+                <h2>The Transpose ($A^T$)</h2>
+                <p>Flipping the grid over its diagonal.</p>
+                <div style="font-family: 'Fira Code'; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px;">
+                    DTM (Docs &times; Words) <br> &darr; <br> TDM (Words &times; Docs)
+                </div>
+            </div>
+        </section>
+
+        <section class="slide hidden">
+            <div class="glass-card">
+                <h2>Matrix Multiplication</h2>
+                <p>The "Engine" of Neural Networks.</p>
+                <p>Not element-wise! It's a series of <strong>dot products</strong>.</p>
+                <code>C[i][j] = Row[i] &sdot; Column[j]</code>
+            </div>
+        </section>
+
+        <section class="slide hidden">
+            <div class="glass-card">
+                <h2>Similarity Measures</h2>
+                <p>How close are two vectors in space?</p>
+                <ul style="text-align: left; display: inline-block;">
+                    <li><strong>Cosine Similarity</strong>: Focuses on direction.</li>
+                    <li><strong>Euclidean Distance</strong>: Focuses on magnitude.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="slide hidden">
+            <div class="glass-card">
+                <h2>Dense vs Sparse</h2>
+                <ul style="text-align: left; display: inline-block; margin-top: 1rem;">
+                    <li><strong>Sparse Matrix:</strong> Mostly zeros (e.g., Bag-of-Words).</li>
+                    <li><strong>Dense Matrix:</strong> High signal density (e.g., Embeddings).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="slide hidden">
+            <h1>Foundation Set</h1>
+            <p>You now have the tools to understand the math of language.</p>
+            <a href="../../../../index.html" class="btn" style="margin-top: 2rem;">Back to Hub</a>
+        </section>
+        <div class="nav-footer">
+            <a href="../../../../index.html" class="btn-secondary">Home</a>
+            <a href="../../../prelim/lesson-01-intro-nlp/module-01-intro-nlp.html" class="btn">Next Lesson</a>
+        </div>
+        <script src="../../../../assets/script.js"></script>
+</body>
+
+</html>

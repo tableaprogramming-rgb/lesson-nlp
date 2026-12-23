@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 1: Problem Statement Exploration Exercise</title>
+</head>
+<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f5f5f5; margin: 0; padding: 0;">
+
+    <div style="max-width: 900px; margin: 0 auto; background-color: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+
+        <!-- Header -->
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 30px; text-align: center;">
+            <h1 style="margin: 0; font-size: 32px; font-weight: 600;">Assignment 1: Problem Statement Exploration Exercise</h1>
+            <p style="margin: 10px 0 0; font-size: 18px; opacity: 0.95;">Exploring Real-World Text Data from Smart India Hackathon 2026</p>
+        </div>
+
+        <!-- Overview -->
+        <div style="padding: 30px; border-bottom: 2px solid #e9ecef;">
+            <h2 style="color: #667eea; margin-top: 0;"> Project Overview</h2>
+            <p style="font-size: 16px; line-height: 1.8;">
+                In this assignment, your group will apply <strong>TF-IDF (Term Frequency-Inverse Document Frequency)</strong> to a real dataset:
+                226 problem statements from the <strong>Smart India Hackathon 2026</strong>.
+                You'll calculate TF-IDF manually in Excel and uncover patterns in the data that reveal what makes different
+                problem statements unique or similar.
+            </p>
+            <p style="background-color: #f0f4ff; padding: 15px; border-left: 4px solid #667eea; margin: 20px 0;">
+                <strong>Group Size:</strong> 2–3 students per group<br>
+                <strong>Deliverables:</strong> Excel file (with calculations) + Canva/Google Slides presentation
+            </p>
+        </div>
+
+        <!-- Learning Objectives -->
+        <div style="padding: 30px; border-bottom: 2px solid #e9ecef; background-color: #f9fafb;">
+            <h2 style="color: #667eea; margin-top: 0;"> Learning Objectives</h2>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 12px;"><strong>Understand TF-IDF fundamentals:</strong> Grasp why IDF matters—it shows which words distinguish documents from each other.</li>
+                <li style="margin-bottom: 12px;"><strong>Perform manual calculations:</strong> Build TF-IDF values in Excel to cement the math.</li>
+                <li style="margin-bottom: 12px;"><strong>Analyze real data:</strong> Discover patterns in 226 problem statements from government hackathon challenges.</li>
+                <li style="margin-bottom: 12px;"><strong>Present findings:</strong> Communicate technical insights to a non-technical audience through visualizations.</li>
+            </ul>
+        </div>
+
+        <!-- The Dataset -->
+        <div style="padding: 30px; border-bottom: 2px solid #e9ecef;">
+            <h2 style="color: #667eea; margin-top: 0;"> The Dataset</h2>
+            <p><strong>Source:</strong> SIH 2026 Problem Statements</p>
+            <p><strong>226 problem statements</strong> from government agencies (AICTE, ISRO, Ministry of Earth Sciences, etc.)</p>
+
+            <h3 style="color: #555; margin-top: 20px;">Key Statistics:</h3>
+            <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+                <tr style="background-color: #f0f4ff;">
+                    <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Title Length</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">2–60 words, average 12.1 words</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Category</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">Software (172) | Hardware (54)</td>
+                </tr>
+                <tr style="background-color: #f0f4ff;">
+                    <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Common Terms</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">"AI" (29.6%), "system" (22.1%), "based" (18.1%), "platform" (11.1%)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Organizations</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">30 unique agencies (AICTE, ISRO, MoES, NTRO, etc.)</td>
+                </tr>
+                <tr style="background-color: #f0f4ff;">
+                    <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Themes</td>
+                    <td style="padding: 10px; border: 1px solid #ddd;">18 categories (Smart Automation, Disaster Management, MedTech, Blockchain, etc.)</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Exercises -->
+        <div style="padding: 30px; border-bottom: 2px solid #e9ecef;">
+            <h2 style="color: #667eea; margin-top: 0;"> Complete ALL FOUR Exercises</h2>
+            <p style="color: #555; font-style: italic; margin-bottom: 25px;">Each group must complete all four exercises below. All require TF-IDF calculation in Excel and presentation of findings.</p>
+
+            <!-- Exercise 1 -->
+            <div style="background-color: #fffbf0; border: 2px solid #ffa500; padding: 20px; margin-bottom: 20px; border-radius: 8px;">
+                <h3 style="color: #d97706; margin-top: 0;"> Exercise 1: The Buzzword Problem</h3>
+                <p><strong>What's the challenge?</strong></p>
+                <p>Government hackathon titles are buzzword-heavy. Words like "AI," "system," and "based" appear in ~20–30% of titles.
+                This makes it hard to find what truly distinguishes one problem from another.</p>
+
+                <p><strong>What you'll do:</strong></p>
+                <ol style="margin: 10px 0; padding-left: 20px;">
+                    <li>Calculate <strong>raw term frequency (TF)</strong> for all words across the 226 titles.</li>
+                    <li>Calculate <strong>IDF</strong> for the same words.</li>
+                    <li>Compute <strong>TF-IDF</strong> scores and compare the rankings.</li>
+                    <li>Create visualizations showing which words dominate in raw TF vs. TF-IDF.</li>
+                </ol>
+
+                <p><strong>Your presentation should reveal:</strong></p>
+                <ul style="margin: 10px 0; padding-left: 20px;">
+                    <li>Top 10 words by raw frequency (TF) — these are the buzzwords.</li>
+                    <li>Top 10 words by TF-IDF — these are the real distinguishers.</li>
+                    <li>Why IDF fixes the buzzword problem (include at least one concrete example).</li>
+                </ul>
+            </div>
+
+            <!-- Exercise 2 -->
+            <div style="background-color: #f0fdf4; border: 2px solid #22c55e; padding: 20px; margin-bottom: 20px; border-radius: 8px;">
+                <h3 style="color: #16a34a; margin-top: 0;"> Exercise 2: Build a Mini Search Engine</h3>
+                <p><strong>What's the challenge?</strong></p>
+                <p>Users want to search for problems related to specific interests: "flood early warning," "elderly healthcare," "cybersecurity for banking," etc.
+                How do you rank which problems are most relevant?</p>
+
+                <p><strong>What you'll do:</strong></p>
+                <ol style="margin: 10px 0; padding-left: 20px;">
+                    <li>Calculate TF-IDF vectors for all 226 problem statement titles.</li>
+                    <li>Pick 3–4 search queries (e.g., "smart agriculture," "disaster monitoring," "healthcare AI").</li>
+                    <li>Convert each query into a TF-IDF vector.</li>
+                    <li>Compute cosine similarity between the query vector and each title vector.</li>
+                    <li>Rank and return the top 5 most relevant problems for each query.</li>
+                </ol>
+
+                <p><strong>Your presentation should show:</strong></p>
+                <ul style="margin: 10px 0; padding-left: 20px;">
+                    <li>At least 3 example queries and their top-5 results.</li>
+                    <li>An explanation of how cosine similarity works (in simple terms).</li>
+                    <li>Evidence that your rankings make sense (do the results actually match the query intent?).</li>
+                </ul>
+            </div>
+
+            <!-- Exercise 3 -->
+            <div style="background-color: #fdf2f8; border: 2px solid #ec4899; padding: 20px; margin-bottom: 20px; border-radius: 8px;">
+                <h3 style="color: #be185d; margin-top: 0;"> Exercise 3: Organization Fingerprints</h3>
+                <p><strong>What's the challenge?</strong></p>
+                <p>Different government agencies have different focuses. ISRO works on space/satellites. Ministry of Earth Sciences focuses on climate and weather.
+                Can you extract the distinctive vocabulary from each organization's problems?</p>
+
+                <p><strong>What you'll do:</strong></p>
+                <ol style="margin: 10px 0; padding-left: 20px;">
+                    <li>Group all 226 problem statements by their Organization (30 unique organizations).</li>
+                    <li>For each organization, concatenate all its problem titles into one "super-document."</li>
+                    <li>Calculate TF-IDF across these 30 super-documents.</li>
+                    <li>Extract the top 10 distinguishing keywords for 4–5 major organizations (AICTE, ISRO, MoES, NTRO, MHA).</li>
+                </ol>
+
+                <p><strong>Your presentation should reveal:</strong></p>
+                <ul style="margin: 10px 0; padding-left: 20px;">
+                    <li>The unique "fingerprint" vocabulary for 4–5 major organizations.</li>
+                    <li>A narrative explaining what each organization focuses on (based on their TF-IDF keywords).</li>
+                    <li>Why some organizations have more distinctive vocabulary than others.</li>
+                </ul>
+            </div>
+
+            <!-- Exercise 4 -->
+            <div style="background-color: #f5f3ff; border: 2px solid #8b5cf6; padding: 20px; margin-bottom: 20px; border-radius: 8px;">
+                <h3 style="color: #6d28d9; margin-top: 0;"> Exercise 4: Find Near-Duplicates</h3>
+                <p><strong>What's the challenge?</strong></p>
+                <p>Government hackathon problem statements are often templated. You might see variations like "AI-Based X for Region Y" repeated with different nouns and regions.
+                Can you find problems that are suspiciously similar?</p>
+
+                <p><strong>What you'll do:</strong></p>
+                <ol style="margin: 10px 0; padding-left: 20px;">
+                    <li>Calculate TF-IDF vectors for all 226 problem titles.</li>
+                    <li>Compute pairwise cosine similarity between all problem titles (226 × 226 matrix).</li>
+                    <li>Identify pairs with cosine similarity ≥ 0.8 (highly similar problems).</li>
+                    <li>Examine these near-duplicate pairs and identify the template patterns.</li>
+                </ol>
+
+                <p><strong>Your presentation should show:</strong></p>
+                <ul style="margin: 10px 0; padding-left: 20px;">
+                    <li>At least 5–8 pairs of near-duplicate problems.</li>
+                    <li>The template pattern you identified (e.g., what words/structure repeat?).</li>
+                    <li>Discussion: Is templating a good or bad thing for a hackathon? (Provide a reasoned argument.)</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Deliverables -->
+        <div style="padding: 30px; border-bottom: 2px solid #e9ecef; background-color: #f9fafb;">
+            <h2 style="color: #667eea; margin-top: 0;"> What to Submit</h2>
+
+            <h3 style="color: #555;">1. ONE Excel File (with 4 sheets)</h3>
+            <p>Create a single Excel workbook with 4 separate sheets—one for each exercise:</p>
+            <ul style="margin: 10px 0; padding-left: 20px;">
+                <li><strong>Sheet 1: "Buzzword Problem"</strong> — Raw TF vs. TF-IDF comparison</li>
+                <li><strong>Sheet 2: "Search Engine"</strong> — Query results and cosine similarity scores</li>
+                <li><strong>Sheet 3: "Organization Fingerprints"</strong> — Top keywords per organization</li>
+                <li><strong>Sheet 4: "Near-Duplicates"</strong> — Similar problem pairs and template patterns</li>
+            </ul>
+
+            <p style="margin-top: 15px;">For each sheet:</p>
+            <ul style="margin: 10px 0; padding-left: 20px;">
+                <li><strong>Clear labeling:</strong> Column headers must explain what each number means (e.g., "Term," "Frequency," "IDF Score," "TF-IDF").</li>
+                <li><strong>Summary tables:</strong> Show your final results clearly (e.g., top 10 terms by TF-IDF, similarity scores, fingerprint keywords).</li>
+                <li><strong>Show your work:</strong> Include formulas in Excel cells (don't just paste numbers). Graders want to see your calculation process.</li>
+                <li><strong>Organized layout:</strong> Use multiple rows to separate different sections within each sheet.</li>
+            </ul>
+
+            <h3 style="color: #555; margin-top: 25px;">2. ONE Canva or Google Slides Presentation (6 main sections)</h3>
+            <p>Create a single presentation following a formal scientific report structure. <strong>There is no limit on the number of slides—add as many as you need to thoroughly explain your methodology and present your findings.</strong></p>
+
+            <div style="background-color: #f0f4ff; padding: 20px; border-radius: 6px; margin-top: 15px; border-left: 4px solid #667eea;">
+                <h4 style="color: #667eea; margin-top: 0;">Presentation Structure:</h4>
+
+                <p style="margin-bottom: 15px;"><strong>Cover Section: Assignment Cover</strong></p>
+                <ul style="margin: 10px 0 15px 20px;">
+                    <li>Title slide with:
+                        <ul style="margin: 5px 0 5px 20px;">
+                            <li>Assignment title: "Assignment 1: Problem Statement Exploration Exercise"</li>
+                            <li>Names of all group members</li>
+                            <li>Date of submission</li>
+                            <li>Class/Course name (if applicable)</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <p style="margin-bottom: 15px;"><strong>Reference Section: Google Sheets Link</strong></p>
+                <ul style="margin: 10px 0 15px 20px;">
+                    <li>Slide with prominent display of your Google Sheets link</li>
+                    <li>Note: "All calculations and raw data are available in this Google Sheets file"</li>
+                    <li>Include instructions: "Click the link to view the 4 sheets with all TF-IDF calculations"</li>
+                </ul>
+
+                <p style="margin-bottom: 15px;"><strong>Section 1: Executive Summary (Abstract)</strong></p>
+                <ul style="margin: 10px 0 15px 20px;">
+                    <li>Brief overview of your assignment (1-2 slides): What is TF-IDF and why does it matter?</li>
+                </ul>
+
+                <p style="margin-bottom: 15px;"><strong>Section 2: Data Exploration</strong></p>
+                <ul style="margin: 10px 0 15px 20px;">
+                    <li>Dataset description: Source, size (226 problems), key characteristics</li>
+                    <li>Data overview slides: Statistics, distributions, themes, organizations</li>
+                    <li>Show your understanding of the data before analysis</li>
+                </ul>
+
+                <p style="margin-bottom: 15px;"><strong>Section 3: Hypothesis</strong></p>
+                <ul style="margin: 10px 0 15px 20px;">
+                    <li>Present your overall hypothesis for all 4 exercises</li>
+                    <li>What did you expect to find? What were your predictions?</li>
+                </ul>
+
+                <p style="margin-bottom: 15px;"><strong>Section 4: Methodology</strong></p>
+                <ul style="margin: 10px 0 15px 20px;">
+                    <li>Explain how you performed TF-IDF calculations</li>
+                    <li>Data preparation, tokenization, formulas</li>
+                    <li>Excel functions and tools you used (show screenshots of formulas)</li>
+                    <li>Challenges you encountered and how you solved them</li>
+                </ul>
+
+                <p style="margin-bottom: 15px;"><strong>Section 5: Presentation of Results (4 Subsections)</strong></p>
+                <ul style="margin: 10px 0 15px 20px;">
+                    <li><strong>Section 5.1: Exercise 1 (Buzzword Problem)</strong>
+                        <ul style="margin: 5px 0 5px 20px;">
+                            <li>Findings: TF vs. TF-IDF comparison visualizations and tables</li>
+                            <li>Key insights and observations</li>
+                        </ul>
+                    </li>
+                    <li><strong>Section 5.2: Exercise 2 (Search Engine)</strong>
+                        <ul style="margin: 5px 0 5px 20px;">
+                            <li>Query results and rankings with cosine similarity scores</li>
+                            <li>Key insights about search relevance</li>
+                        </ul>
+                    </li>
+                    <li><strong>Section 5.3: Exercise 3 (Organization Fingerprints)</strong>
+                        <ul style="margin: 5px 0 5px 20px;">
+                            <li>Organization-specific keywords and vocabulary fingerprints</li>
+                            <li>Comparative analysis across organizations</li>
+                        </ul>
+                    </li>
+                    <li><strong>Section 5.4: Exercise 4 (Find Near-Duplicates)</strong>
+                        <ul style="margin: 5px 0 5px 20px;">
+                            <li>Near-duplicate pairs and similarity scores</li>
+                            <li>Template patterns identified and analysis</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <p style="margin-bottom: 15px;"><strong>Section 6: Conclusion</strong></p>
+                <ul style="margin: 10px 0 15px 20px;">
+                    <li>Summarize findings from all 4 exercises</li>
+                    <li>Did your overall hypothesis match reality?</li>
+                    <li>What surprised you about the data?</li>
+                    <li>Key takeaways: What did you learn about TF-IDF and this dataset?</li>
+                </ul>
+
+                <p style="margin-bottom: 0;"><strong>Appendix: Google Sheets Link (Reference Materials)</strong></p>
+                <ul style="margin: 10px 0 0 20px;">
+                    <li>Final slide with your Google Sheets link prominently displayed</li>
+                    <li>Include text: "All calculations and raw data are available in this Google Sheet (4 sheets, one per exercise)"</li>
+                    <li>Make the link clickable so graders can access it directly from the presentation</li>
+                </ul>
+            </div>
+
+            <p style="background-color: #fef2f2; padding: 15px; border-left: 4px solid #ef4444; margin: 20px 0;">
+                <strong> Important:</strong> Both files (Excel + slides) must show your understanding of TF-IDF.
+                In your presentation, explain your process and findings clearly enough that a peer could understand and reproduce your work.
+            </p>
+        </div>
+
+        <!-- Methodology Guidance -->
+        <div style="padding: 30px; border-bottom: 2px solid #e9ecef; background-color: #f9fafb;">
+            <h2 style="color: #667eea; margin-top: 0;"> Presenting Your Methodology</h2>
+            <p style="color: #555; margin-bottom: 20px;">
+                Your presentation should include a dedicated <strong>Methodology section</strong> that explains HOW you performed your TF-IDF analysis.
+                Use the guide questions below to structure your explanation. Your audience should understand your process well enough to reproduce it themselves.
+            </p>
+
+            <h3 style="color: #555;">Hypothesis & Conclusion Questions (Answer these for all exercises):</h3>
+            <ol style="margin: 10px 0; padding-left: 20px; background-color: #ffffff; padding: 20px; border-radius: 6px; border-left: 4px solid #667eea;">
+                <li style="margin-bottom: 12px;"><strong>Hypothesis:</strong> Before you started the analysis, what did you expect to find? What were your initial predictions about the data?</li>
+                <li style="margin-bottom: 12px;"><strong>Conclusion:</strong> What did you actually find? Did your results match your hypothesis? If not, why do you think your expectations were different from reality?</li>
+            </ol>
+
+            <h3 style="color: #555; margin-top: 25px;">General Methodology Questions (Answer these for all exercises):</h3>
+            <ol style="margin: 10px 0; padding-left: 20px; background-color: #ffffff; padding: 20px; border-radius: 6px; border-left: 4px solid #667eea;">
+                <li style="margin-bottom: 12px;"><strong>Data Preparation:</strong> How did you prepare the problem statement titles for analysis? Did you clean the text (remove punctuation, convert to lowercase, remove extra spaces)? Why or why not?</li>
+                <li style="margin-bottom: 12px;"><strong>Tokenization:</strong> How did you break titles into individual words/terms? Did you remove common words (like "the," "and," "for")? Why?</li>
+                <li style="margin-bottom: 12px;"><strong>Term Frequency (TF) Calculation:</strong> Walk us through your TF formula. What was your denominator—total words per title, or something else? Show a concrete example from your data.</li>
+                <li style="margin-bottom: 12px;"><strong>Inverse Document Frequency (IDF) Calculation:</strong> Explain your IDF formula. How many total documents did you use? Show a concrete example of a high-IDF term and a low-IDF term from your dataset, and explain why.</li>
+                <li style="margin-bottom: 12px;"><strong>TF-IDF Score Calculation:</strong> Show the formula you used. Did you use TF × IDF, or another variant? Why did you choose this approach?</li>
+                <li style="margin-bottom: 12px;"><strong>Excel Implementation:</strong> What specific Excel functions did you use? (e.g., COUNTIF, LN, SUM). Show at least one formula screenshot in your presentation.</li>
+                <li style="margin-bottom: 12px;"><strong>Challenges & Decisions:</strong> What difficulties did you encounter? How did you solve them? (e.g., handling ties, empty cells, capitalization, duplicate titles?)</li>
+                <li style="margin-bottom: 12px;"><strong>Validation:</strong> How did you verify your calculations were correct? Did you spot-check any results? Do your TF-IDF scores make intuitive sense?</li>
+            </ol>
+
+            <h3 style="color: #555; margin-top: 25px;">Exercise-Specific Methodology Questions:</h3>
+
+            <h4 style="color: #d97706; margin-top: 20px;"> Exercise 1: The Buzzword Problem</h4>
+            <ul style="margin: 10px 0; padding-left: 20px; background-color: #fffbf0; padding: 15px; border-radius: 6px; border-left: 4px solid #ffa500;">
+                <li style="margin-bottom: 10px;"><strong>Hypothesis:</strong> Before analyzing the data, what did you expect would be the top terms by raw frequency? Did you think buzzwords like "AI" and "system" would dominate?</li>
+                <li style="margin-bottom: 10px;">How many unique terms did you count across all 226 titles?</li>
+                <li style="margin-bottom: 10px;">What threshold did you use to select your "top 10" terms? (e.g., highest scores, or top X%?)</li>
+                <li style="margin-bottom: 10px;">Compare TF vs. TF-IDF rankings: Which terms moved the most between the two rankings, and why?</li>
+                <li style="margin-bottom: 10px;">Did any surprising terms appear in the TF-IDF ranking that were absent from raw TF? Explain why.</li>
+                <li style="margin-bottom: 10px;"><strong>Conclusion:</strong> Was the IDF weighting effective at reducing buzzword dominance? How did TF-IDF reveal more meaningful terms than raw TF?</li>
+            </ul>
+
+            <h4 style="color: #16a34a; margin-top: 20px;"> Exercise 2: Build a Mini Search Engine</h4>
+            <ul style="margin: 10px 0; padding-left: 20px; background-color: #f0fdf4; padding: 15px; border-radius: 6px; border-left: 4px solid #22c55e;">
+                <li style="margin-bottom: 10px;"><strong>Hypothesis:</strong> Before running your search queries, predict: which problems would you expect to find for your search terms? Would the top results make intuitive sense?</li>
+                <li style="margin-bottom: 10px;">How did you convert your search queries into TF-IDF vectors? Did you use the same IDF values from the title documents, or calculate new ones?</li>
+                <li style="margin-bottom: 10px;">Explain cosine similarity in your own words. How did you calculate it in Excel?</li>
+                <li style="margin-bottom: 10px;">Why did certain problems rank highly for your queries? Walk through one example in detail.</li>
+                <li style="margin-bottom: 10px;">Did any results surprise you? Are there any irrelevant results that shouldn't have ranked as high?</li>
+                <li style="margin-bottom: 10px;"><strong>Conclusion:</strong> How well did your TF-IDF search engine work? Did it return relevant results? Where did it fail, and why?</li>
+            </ul>
+
+            <h4 style="color: #be185d; margin-top: 20px;"> Exercise 3: Organization Fingerprints</h4>
+            <ul style="margin: 10px 0; padding-left: 20px; background-color: #fdf2f8; padding: 15px; border-radius: 6px; border-left: 4px solid #ec4899;">
+                <li style="margin-bottom: 10px;"><strong>Hypothesis:</strong> Before analyzing, what did you predict about the organizations? Which ones do you think would have the most distinctive vocabulary? Why?</li>
+                <li style="margin-bottom: 10px;">How did you group problems by organization? Were there any titles assigned to multiple orgs that caused issues?</li>
+                <li style="margin-bottom: 10px;">For each organization's "super-document," how many total words did you end up with? Why does this matter for IDF calculation?</li>
+                <li style="margin-bottom: 10px;">How did you select the top distinguishing keywords per organization? What threshold did you use?</li>
+                <li style="margin-bottom: 10px;">Which organization had the most distinctive vocabulary, and which was most generic? Why do you think that is?</li>
+                <li style="margin-bottom: 10px;"><strong>Conclusion:</strong> Did your hypothesis about organization vocabulary match what you found? What surprised you about their fingerprints?</li>
+            </ul>
+
+            <h4 style="color: #6d28d9; margin-top: 20px;"> Exercise 4: Find Near-Duplicates</h4>
+            <ul style="margin: 10px 0; padding-left: 20px; background-color: #f5f3ff; padding: 15px; border-radius: 6px; border-left: 4px solid #8b5cf6;">
+                <li style="margin-bottom: 10px;"><strong>Hypothesis:</strong> Before analyzing, how many near-duplicate problems did you expect to find? Do you think government hackathon statements are heavily templated?</li>
+                <li style="margin-bottom: 10px;">Why did you choose a cosine similarity threshold of ≥ 0.8? What happens if you use 0.9 or 0.7 instead?</li>
+                <li style="margin-bottom: 10px;">How many near-duplicate pairs did you find? Is this more or fewer than you expected?</li>
+                <li style="margin-bottom: 10px;">Walk us through the calculation for one near-duplicate pair. Show their similarity score and explain why they're similar.</li>
+                <li style="margin-bottom: 10px;">Did you identify any templating patterns? Describe the pattern in detail (e.g., common phrases, structure, keywords).</li>
+                <li style="margin-bottom: 10px;"><strong>Conclusion:</strong> How much templating did you find? Is this good or bad for a hackathon? What does it tell us about how government agencies design problems?</li>
+            </ul>
+        </div>
+
+        <!-- Instructions & Tips -->
+        <div style="padding: 30px; border-bottom: 2px solid #e9ecef;">
+            <h2 style="color: #667eea; margin-top: 0;"> Tips for Success</h2>
+
+            <h3 style="color: #555;">TF Calculation (Term Frequency)</h3>
+            <p style="background-color: #f0f4ff; padding: 12px; border-radius: 4px; font-family: monospace; margin: 10px 0;">
+                TF = (Number of times term appears in document) / (Total words in document)
+            </p>
+            <p><em>In Excel:</em> Use COUNTIF to count term occurrences, then divide by total word count.</p>
+
+            <h3 style="color: #555; margin-top: 20px;">IDF Calculation (Inverse Document Frequency)</h3>
+            <p style="background-color: #f0f4ff; padding: 12px; border-radius: 4px; font-family: monospace; margin: 10px 0;">
+                IDF = ln(Total documents / Documents containing term)
+            </p>
+            <p><em>In Excel:</em> Use LN() for natural log, COUNTIF to count documents containing the term.</p>
+
+            <h3 style="color: #555; margin-top: 20px;">TF-IDF Score</h3>
+            <p style="background-color: #f0f4ff; padding: 12px; border-radius: 4px; font-family: monospace; margin: 10px 0;">
+                TF-IDF = TF × IDF
+            </p>
+            <p><em>In Excel:</em> Simply multiply the TF and IDF columns.</p>
+
+            <h3 style="color: #555; margin-top: 20px;">General Tips</h3>
+            <ul style="margin: 10px 0; padding-left: 20px;">
+                <li><strong>Start small:</strong> Practice your calculations on a subset of 10–20 problems first, then scale up.</li>
+                <li><strong>Document each step:</strong> Use separate sheets in Excel for raw data, TF calculations, IDF calculations, and final TF-IDF scores.</li>
+                <li><strong>Visualize your results:</strong> Use Excel charts (bar graphs, word clouds) to show patterns—this will impress your audience.</li>
+                <li><strong>Talk to your groupmates:</strong> Make sure everyone understands the math before presenting.</li>
+                <li><strong>Proofread:</strong> Check for typos in problem titles and make sure your math is correct.</li>
+            </ul>
+        </div>
+
+        <!-- Dataset Access -->
+        <div style="padding: 30px; border-bottom: 2px solid #e9ecef; background-color: #f9fafb;">
+            <h2 style="color: #667eea; margin-top: 0;"> Accessing the Dataset</h2>
+            <p>The dataset is available on Kaggle:</p>
+            <p style="background-color: #f0f4ff; padding: 15px; border-left: 4px solid #667eea; margin: 15px 0;">
+                <strong> Dataset Link:</strong><br>
+                <a href="https://www.kaggle.com/datasets/riteshmaurya86/sih-2026-problem-statements-dataset"
+                   style="color: #667eea; text-decoration: none; font-weight: bold; word-break: break-all;">
+                   https://www.kaggle.com/datasets/riteshmaurya86/sih-2026-problem-statements-dataset
+                </a>
+            </p>
+            <p>Download the <strong>SIH_2026_Problem_Statements.csv</strong> file. It contains 226 rows (one problem statement per row) with columns for:</p>
+            <ul style="margin: 10px 0; padding-left: 20px;">
+                <li>S.No.</li>
+                <li>Organization</li>
+                <li><strong>Problem Statement Title</strong> (this is what you'll analyze with TF-IDF)</li>
+                <li>Category</li>
+                <li>PS Number</li>
+                <li>Submitted Idea(s) Count</li>
+                <li>Theme</li>
+                <li>Deadline for Idea Submission</li>
+            </ul>
+            <p style="background-color: #fef3c7; padding: 15px; border-left: 4px solid #f59e0b; margin: 15px 0;">
+                <strong>💻 Explore the data yourself:</strong> Download the CSV, open it in Excel, and get familiar with it.
+                Look at problem titles, identify patterns, and think about which exercise interests your group most.
+            </p>
+        </div>
+
+        <!-- Grading Criteria -->
+        <div style="padding: 30px; border-bottom: 2px solid #e9ecef;">
+            <h2 style="color: #667eea; margin-top: 0;"> Grading Criteria</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr style="background-color: #f0f4ff;">
+                    <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold; width: 40%;">Criterion</td>
+                    <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold; width: 60%;">What We're Looking For</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;">TF-IDF Calculations</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Correct formulas, clear labels, all steps shown in Excel. Spot-checks on random entries should verify correctness.</td>
+                </tr>
+                <tr style="background-color: #f9fafb;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">Exercise Completion</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">All 4 exercises completed thoroughly with all required analyses (e.g., top terms for buzzwords, query results for search engine, fingerprint keywords, near-duplicate pairs).</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Presentation Clarity</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Slides are well-organized, explain TF-IDF in your own words, and present findings with supporting visuals (charts, tables).</td>
+                </tr>
+                <tr style="background-color: #f9fafb;">
+                    <td style="padding: 12px; border: 1px solid #ddd;">Insight & Analysis</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">You've gone beyond just showing numbers—you explain *why* the results make sense and what they tell us about the data.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Teamwork</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">Each group member contributed meaningfully. (Include a brief note on who did what.)</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Submission Instructions -->
+        <div style="padding: 30px; background-color: #f9fafb;">
+            <h2 style="color: #667eea; margin-top: 0;">How to Submit</h2>
+
+            <p style="background-color: #f0f4ff; padding: 15px; border-left: 4px solid #667eea; margin-bottom: 20px;">
+                <strong>Submit to Canvas:</strong> Your Canva or Google Slides presentation link (with Google Sheets link embedded in Appendix section)
+            </p>
+
+            <ol style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 15px;">
+                    <strong>Canva or Google Slides Presentation Link (PRIMARY SUBMISSION)</strong>
+                    <br>This is your main submission to Canvas.
+                    <br>Share your presentation with the instructor (make sure it's viewable).
+                    <br><em>Presentation must follow the required structure including the Appendix section with Google Sheets link</em>
+                </li>
+                <li style="margin-bottom: 15px;">
+                    <strong>Google Sheets Link (Embedded in Appendix)</strong>
+                    <br>Include your Google Sheets link in the <strong>Appendix section</strong> at the end of your presentation.
+                    <br>This is where graders will find the link to your calculations.
+                    <br><em>File must contain 4 sheets, one for each exercise</em>
+                </li>
+                <li style="margin-bottom: 15px;">
+                    <strong>Canvas Text Submission</strong>
+                    <br>Create a text submission in Canvas with:
+                    <ul style="margin: 10px 0 0 20px;">
+                        <li>Group member names and their contributions (1–2 sentences per person)</li>
+                        <li>Canva/Google Slides presentation link</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Due Date:</strong> Check Canvas for the deadline.
+                </li>
+            </ol>
+
+            <p style="background-color: #fef3c7; padding: 15px; border-left: 4px solid #f59e0b; margin-top: 20px;">
+                <strong>Link Requirements:</strong> Make sure all links are set to "Viewer" or "Comment" access so instructors can view them without requesting permission. The Google Sheets link must be clickable and accessible from the Appendix slide in your presentation.
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>

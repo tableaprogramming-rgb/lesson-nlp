@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic NLP Application Ideas — Student Projects</title>
+    <meta name="description"
+        content="40 curated Classic NLP application ideas for students to explore, covering sentiment analysis, topic modeling, NER, summarization, chatbots, and more.">
+    <link rel="stylesheet" href="../assets/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Page-specific styles */
+        .page-header {
+            text-align: center;
+            padding: 3rem 0 1rem;
+        }
+
+        .page-header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .category-section {
+            margin-top: 2.5rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-header .emoji {
+            font-size: 1.6rem;
+            -webkit-text-fill-color: initial;
+            background: none;
+            -webkit-background-clip: initial;
+        }
+
+        .idea-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .idea-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .idea-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .idea-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .idea-card:hover::before {
+            opacity: 1;
+        }
+
+        .idea-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--accent-gradient);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .idea-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .idea-card .description {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.65);
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+        }
+
+        .technique-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            background: rgba(99, 102, 241, 0.15);
+            color: #a78bfa;
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            letter-spacing: 0.02em;
+        }
+
+        .summary-table-section {
+            margin-top: 3rem;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .summary-table thead th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-bottom: 2px solid rgba(99, 102, 241, 0.3);
+            color: #a78bfa;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .summary-table tbody td {
+            padding: 0.65rem 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .summary-table tbody tr:hover {
+            background: rgba(99, 102, 241, 0.06);
+        }
+
+        .summary-table tbody td:first-child {
+            font-weight: 700;
+            color: #a78bfa;
+            width: 40px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #a78bfa;
+        }
+
+        @media (max-width: 768px) {
+            .idea-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header {
+                padding: 2rem 0 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="../index.html" class="back-link">← Back to Course Home</a>
+
+        <header class="page-header">
+            <h1>Classic NLP Application Ideas</h1>
+            <p>40 curated project ideas your students can explore using foundational NLP techniques — no deep learning
+                required.</p>
+        </header>
+
+        <main>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- CATEGORY 1: Text Classification & Sentiment    -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <section class="category-section">
+                <div class="glass-card">
+                    <div class="category-header">
+                        <span class="emoji">🔍</span>
+                        <h2>Text Classification &amp; Sentiment Analysis</h2>
+                    </div>
+                    <div class="idea-grid">
+
+                        <div class="idea-card" id="idea-1">
+                            <span class="idea-number">1</span>
+                            <h4>Product Review Sentiment Analysis</h4>
+                            <p class="description">Classify Amazon or Yelp customer reviews as positive, negative, or
+                                neutral to surface product insights.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Sentiment Analysis</span>
+                                <span class="tag">TF-IDF</span>
+                                <span class="tag">Naive Bayes</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-2">
+                            <span class="idea-number">2</span>
+                            <h4>Fake News Detection</h4>
+                            <p class="description">Build a classifier to identify misleading or fabricated news articles
+                                and flag unreliable sources.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Text Classification</span>
+                                <span class="tag">TF-IDF</span>
+                                <span class="tag">Logistic Regression</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-3">
+                            <span class="idea-number">3</span>
+                            <h4>Email Spam Filtering</h4>
+                            <p class="description">Classify incoming emails as spam or ham using classic frequency-based
+                                text features.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Bag-of-Words</span>
+                                <span class="tag">Naive Bayes</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-4">
+                            <span class="idea-number">4</span>
+                            <h4>Mental Health Screening from Social Media</h4>
+                            <p class="description">Analyze Reddit or Twitter posts to detect potential signs of anxiety
+                                or depression.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Sentiment Analysis</span>
+                                <span class="tag">Text Classification</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-5">
+                            <span class="idea-number">5</span>
+                            <h4>App Store Review Analyzer</h4>
+                            <p class="description">Categorize mobile app reviews by sentiment and automatically detect
+                                feature requests vs. complaints.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Sentiment Analysis</span>
+                                <span class="tag">Keyword Extraction</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-6">
+                            <span class="idea-number">6</span>
+                            <h4>Political Speech Tone Classifier</h4>
+                            <p class="description">Classify political speeches or statements by tone — aggressive,
+                                diplomatic, or populist.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Text Classification</span>
+                                <span class="tag">TF-IDF</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- CATEGORY 2: Topic Modeling & Text Mining        -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <section class="category-section">
+                <div class="glass-card">
+                    <div class="category-header">
+                        <span class="emoji">📊</span>
+                        <h2>Topic Modeling &amp; Text Mining</h2>
+                    </div>
+                    <div class="idea-grid">
+
+                        <div class="idea-card" id="idea-7">
+                            <span class="idea-number">7</span>
+                            <h4>Investment &amp; Market Trend Discovery</h4>
+                            <p class="description">Apply LDA on financial news articles to uncover emerging investment
+                                themes and market shifts.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Topic Modeling (LDA)</span>
+                                <span class="tag">TF-IDF</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-8">
+                            <span class="idea-number">8</span>
+                            <h4>Academic Paper Clustering</h4>
+                            <p class="description">Organize research paper abstracts from arXiv or Google Scholar into
+                                coherent subject clusters.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Topic Modeling</span>
+                                <span class="tag">NMF</span>
+                                <span class="tag">Clustering</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-9">
+                            <span class="idea-number">9</span>
+                            <h4>Customer Complaint Categorization</h4>
+                            <p class="description">Automatically group customer support tickets into categories like
+                                billing, technical issues, or shipping.</p>
+                            <div class="technique-tags">
+                                <span class="tag">LDA / NMF</span>
+                                <span class="tag">Text Classification</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-10">
+                            <span class="idea-number">10</span>
+                            <h4>Song Lyrics Genre Classifier</h4>
+                            <p class="description">Cluster song lyrics by genre (pop, rock, hip-hop) based on thematic
+                                content and vocabulary.</p>
+                            <div class="technique-tags">
+                                <span class="tag">LDA</span>
+                                <span class="tag">TF-IDF</span>
+                                <span class="tag">Clustering</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-11">
+                            <span class="idea-number">11</span>
+                            <h4>Reddit Subreddit Topic Explorer</h4>
+                            <p class="description">Discover hidden themes and discussion patterns across posts in
+                                various subreddits.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Topic Modeling (LDA)</span>
+                                <span class="tag">Word Clouds</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-12">
+                            <span class="idea-number">12</span>
+                            <h4>News Topic Tracker Over Time</h4>
+                            <p class="description">Track how news topics like climate change or elections evolve in
+                                media coverage over months.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Topic Modeling</span>
+                                <span class="tag">Time-Series Analysis</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- CATEGORY 3: Information Extraction & NER        -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <section class="category-section">
+                <div class="glass-card">
+                    <div class="category-header">
+                        <span class="emoji">📝</span>
+                        <h2>Information Extraction &amp; Named Entity Recognition</h2>
+                    </div>
+                    <div class="idea-grid">
+
+                        <div class="idea-card" id="idea-13">
+                            <span class="idea-number">13</span>
+                            <h4>Resume / CV Parser</h4>
+                            <p class="description">Extract name, skills, education, and work experience from uploaded
+                                resumes automatically.</p>
+                            <div class="technique-tags">
+                                <span class="tag">NER</span>
+                                <span class="tag">Regex</span>
+                                <span class="tag">Rule-Based</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-14">
+                            <span class="idea-number">14</span>
+                            <h4>Medical Record Entity Extraction</h4>
+                            <p class="description">Identify diseases, medications, and symptoms from clinical notes and
+                                health records.</p>
+                            <div class="technique-tags">
+                                <span class="tag">NER</span>
+                                <span class="tag">Rule-Based Methods</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-15">
+                            <span class="idea-number">15</span>
+                            <h4>Legal Contract Clause Extractor</h4>
+                            <p class="description">Parse legal contracts to identify and extract key clauses —
+                                liability, termination, payment terms.</p>
+                            <div class="technique-tags">
+                                <span class="tag">NER</span>
+                                <span class="tag">Pattern Matching</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-16">
+                            <span class="idea-number">16</span>
+                            <h4>Recipe Ingredient Extractor</h4>
+                            <p class="description">Parse cooking recipes to extract structured data: ingredients,
+                                quantities, and units.</p>
+                            <div class="technique-tags">
+                                <span class="tag">NER</span>
+                                <span class="tag">Regex</span>
+                                <span class="tag">Tokenization</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-17">
+                            <span class="idea-number">17</span>
+                            <h4>Event Extraction from News</h4>
+                            <p class="description">Extract structured who, what, where, and when data from unstructured
+                                news articles.</p>
+                            <div class="technique-tags">
+                                <span class="tag">NER</span>
+                                <span class="tag">Dependency Parsing</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- CATEGORY 4: Text Summarization                  -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <section class="category-section">
+                <div class="glass-card">
+                    <div class="category-header">
+                        <span class="emoji">🗣️</span>
+                        <h2>Text Summarization</h2>
+                    </div>
+                    <div class="idea-grid">
+
+                        <div class="idea-card" id="idea-18">
+                            <span class="idea-number">18</span>
+                            <h4>News Article Summarizer</h4>
+                            <p class="description">Condense lengthy news articles into concise key bullet points using
+                                extractive methods.</p>
+                            <div class="technique-tags">
+                                <span class="tag">TextRank</span>
+                                <span class="tag">Extractive Summarization</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-19">
+                            <span class="idea-number">19</span>
+                            <h4>Meeting Minutes Generator</h4>
+                            <p class="description">Summarize meeting transcripts into key decisions, discussion points,
+                                and action items.</p>
+                            <div class="technique-tags">
+                                <span class="tag">TextRank</span>
+                                <span class="tag">Keyword Extraction</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-20">
+                            <span class="idea-number">20</span>
+                            <h4>Book Chapter Summarizer</h4>
+                            <p class="description">Generate concise, structured summaries for textbook chapters to aid
+                                in study reviews.</p>
+                            <div class="technique-tags">
+                                <span class="tag">TF-IDF</span>
+                                <span class="tag">Sentence Scoring</span>
+                                <span class="tag">TextRank</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- CATEGORY 5: Chatbots & Q&A                      -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <section class="category-section">
+                <div class="glass-card">
+                    <div class="category-header">
+                        <span class="emoji">💬</span>
+                        <h2>Chatbots &amp; Question Answering</h2>
+                    </div>
+                    <div class="idea-grid">
+
+                        <div class="idea-card" id="idea-21">
+                            <span class="idea-number">21</span>
+                            <h4>University FAQ Chatbot</h4>
+                            <p class="description">Answer common enrollment, tuition, and schedule questions for
+                                prospective students.</p>
+                            <div class="technique-tags">
+                                <span class="tag">TF-IDF</span>
+                                <span class="tag">Cosine Similarity</span>
+                                <span class="tag">Retrieval-Based</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-22">
+                            <span class="idea-number">22</span>
+                            <h4>Restaurant Recommendation Bot</h4>
+                            <p class="description">A conversational system that asks user preferences and recommends
+                                restaurants via keyword matching.</p>
+                            <div class="technique-tags">
+                                <span class="tag">TF-IDF</span>
+                                <span class="tag">Keyword Matching</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-23">
+                            <span class="idea-number">23</span>
+                            <h4>Tech Support Troubleshooter</h4>
+                            <p class="description">Guide users through common troubleshooting steps for devices and
+                                software issues.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Rule-Based</span>
+                                <span class="tag">Pattern Matching</span>
+                                <span class="tag">TF-IDF</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- CATEGORY 6: Text Similarity & Search            -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <section class="category-section">
+                <div class="glass-card">
+                    <div class="category-header">
+                        <span class="emoji">📈</span>
+                        <h2>Text Similarity &amp; Search</h2>
+                    </div>
+                    <div class="idea-grid">
+
+                        <div class="idea-card" id="idea-24">
+                            <span class="idea-number">24</span>
+                            <h4>Plagiarism Detection Tool</h4>
+                            <p class="description">Compare submitted documents for text overlap and flag potential
+                                plagiarism.</p>
+                            <div class="technique-tags">
+                                <span class="tag">TF-IDF</span>
+                                <span class="tag">Cosine Similarity</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-25">
+                            <span class="idea-number">25</span>
+                            <h4>Job-Resume Matching System</h4>
+                            <p class="description">Score how well a candidate's resume matches a given job description.
+                            </p>
+                            <div class="technique-tags">
+                                <span class="tag">TF-IDF</span>
+                                <span class="tag">Cosine Similarity</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-26">
+                            <span class="idea-number">26</span>
+                            <h4>Similar Movie Finder</h4>
+                            <p class="description">Recommend movies by comparing plot description similarity across a
+                                movie database.</p>
+                            <div class="technique-tags">
+                                <span class="tag">TF-IDF</span>
+                                <span class="tag">Cosine Similarity</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-27">
+                            <span class="idea-number">27</span>
+                            <h4>Duplicate Question Detector</h4>
+                            <p class="description">Find duplicate questions in a Q&amp;A forum like StackOverflow to
+                                reduce redundancy.</p>
+                            <div class="technique-tags">
+                                <span class="tag">TF-IDF</span>
+                                <span class="tag">Jaccard Similarity</span>
+                                <span class="tag">Cosine Similarity</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- CATEGORY 7: Language Analysis & Translation      -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <section class="category-section">
+                <div class="glass-card">
+                    <div class="category-header">
+                        <span class="emoji">🌐</span>
+                        <h2>Language Analysis &amp; Translation</h2>
+                    </div>
+                    <div class="idea-grid">
+
+                        <div class="idea-card" id="idea-28">
+                            <span class="idea-number">28</span>
+                            <h4>Language Detection System</h4>
+                            <p class="description">Identify the language of a given text snippet using character and
+                                word n-gram frequency analysis.</p>
+                            <div class="technique-tags">
+                                <span class="tag">N-gram Analysis</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-29">
+                            <span class="idea-number">29</span>
+                            <h4>Filipino-English Code-Switching Analyzer</h4>
+                            <p class="description">Detect and analyze Tagalog-English code-switching patterns in social
+                                media text.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Tokenization</span>
+                                <span class="tag">Language ID</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-30">
+                            <span class="idea-number">30</span>
+                            <h4>Readability Score Calculator</h4>
+                            <p class="description">Score text difficulty using Flesch-Kincaid or other readability
+                                formulas for different audiences.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Tokenization</span>
+                                <span class="tag">POS Tagging</span>
+                                <span class="tag">Statistical Analysis</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-31">
+                            <span class="idea-number">31</span>
+                            <h4>Formality Detector</h4>
+                            <p class="description">Classify text as formal vs. informal writing style for editing and
+                                content creation tools.</p>
+                            <div class="technique-tags">
+                                <span class="tag">N-grams</span>
+                                <span class="tag">POS Tagging</span>
+                                <span class="tag">Text Classification</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- CATEGORY 8: Trend & Pattern Analysis             -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <section class="category-section">
+                <div class="glass-card">
+                    <div class="category-header">
+                        <span class="emoji">🔮</span>
+                        <h2>Trend &amp; Pattern Analysis</h2>
+                    </div>
+                    <div class="idea-grid">
+
+                        <div class="idea-card" id="idea-32">
+                            <span class="idea-number">32</span>
+                            <h4>Twitter/X Hashtag Trend Analyzer</h4>
+                            <p class="description">Track and visualize trending topics over time using frequency
+                                analysis and word clouds.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Frequency Analysis</span>
+                                <span class="tag">N-grams</span>
+                                <span class="tag">Word Clouds</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-33">
+                            <span class="idea-number">33</span>
+                            <h4>E-Commerce Search Query Analyzer</h4>
+                            <p class="description">Analyze user search queries to identify buying intent patterns and
+                                popular product categories.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Text Mining</span>
+                                <span class="tag">N-grams</span>
+                                <span class="tag">Clustering</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-34">
+                            <span class="idea-number">34</span>
+                            <h4>Keyword Trend Tracker for SEO</h4>
+                            <p class="description">Analyze blog content and web pages for keyword frequency and emerging
+                                SEO trends.</p>
+                            <div class="technique-tags">
+                                <span class="tag">TF-IDF</span>
+                                <span class="tag">N-gram Analysis</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- CATEGORY 9: Creative & Specialized               -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <section class="category-section">
+                <div class="glass-card">
+                    <div class="category-header">
+                        <span class="emoji">🎭</span>
+                        <h2>Creative &amp; Specialized Applications</h2>
+                    </div>
+                    <div class="idea-grid">
+
+                        <div class="idea-card" id="idea-35">
+                            <span class="idea-number">35</span>
+                            <h4>Author Attribution / Stylometry</h4>
+                            <p class="description">Determine the likely author of an anonymous text by analyzing writing
+                                style fingerprints.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Stylometry</span>
+                                <span class="tag">N-grams</span>
+                                <span class="tag">TF-IDF</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-36">
+                            <span class="idea-number">36</span>
+                            <h4>Hate Speech &amp; Toxicity Detector</h4>
+                            <p class="description">Flag toxic, abusive, or hateful comments in online forums and social
+                                media platforms.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Text Classification</span>
+                                <span class="tag">TF-IDF</span>
+                                <span class="tag">Naive Bayes</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-37">
+                            <span class="idea-number">37</span>
+                            <h4>Auto-Tagging System for Blog Posts</h4>
+                            <p class="description">Automatically assign relevant tags and keywords to blog articles upon
+                                publishing.</p>
+                            <div class="technique-tags">
+                                <span class="tag">TF-IDF</span>
+                                <span class="tag">Keyword Extraction</span>
+                                <span class="tag">Multi-label Classification</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-38">
+                            <span class="idea-number">38</span>
+                            <h4>Court Case Outcome Predictor</h4>
+                            <p class="description">Predict case outcomes based on textual features extracted from legal
+                                documents and filings.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Text Classification</span>
+                                <span class="tag">TF-IDF</span>
+                                <span class="tag">Feature Engineering</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-39">
+                            <span class="idea-number">39</span>
+                            <h4>Customer Churn Predictor from Feedback</h4>
+                            <p class="description">Analyze support chat logs and feedback forms to predict which
+                                customers are likely to leave.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Sentiment Analysis</span>
+                                <span class="tag">Text Classification</span>
+                            </div>
+                        </div>
+
+                        <div class="idea-card" id="idea-40">
+                            <span class="idea-number">40</span>
+                            <h4>Historical Document Digitization QA</h4>
+                            <p class="description">Spell-check and validate OCR output from scanned historical documents
+                                for archival accuracy.</p>
+                            <div class="technique-tags">
+                                <span class="tag">Edit Distance</span>
+                                <span class="tag">N-grams</span>
+                                <span class="tag">Spell Checking</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- SUMMARY TABLE                                    -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <section class="summary-table-section">
+                <div class="glass-card">
+                    <h2>Quick Reference Table</h2>
+                    <p style="margin-bottom: 1.5rem; color: rgba(255,255,255,0.5); font-size: 0.9rem;">All 40 ideas at a
+                        glance with their primary NLP techniques.</p>
+                    <div style="overflow-x: auto;">
+                        <table class="summary-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Application Idea</th>
+                                    <th>Core NLP Technique(s)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Product Review Sentiment Analysis</td>
+                                    <td>Sentiment Analysis, TF-IDF, Naive Bayes</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Fake News Detection</td>
+                                    <td>Text Classification, TF-IDF, Logistic Regression</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Email Spam Filtering</td>
+                                    <td>Bag-of-Words, Naive Bayes</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Mental Health Screening from Social Media</td>
+                                    <td>Sentiment Analysis, Text Classification</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>App Store Review Analyzer</td>
+                                    <td>Sentiment Analysis, Keyword Extraction</td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>Political Speech Tone Classifier</td>
+                                    <td>Text Classification, TF-IDF</td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td>Investment &amp; Market Trend Discovery</td>
+                                    <td>Topic Modeling (LDA), TF-IDF</td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td>Academic Paper Clustering</td>
+                                    <td>Topic Modeling, NMF, Clustering</td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td>Customer Complaint Categorization</td>
+                                    <td>LDA / NMF, Text Classification</td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td>Song Lyrics Genre Classifier</td>
+                                    <td>LDA, TF-IDF, Clustering</td>
+                                </tr>
+                                <tr>
+                                    <td>11</td>
+                                    <td>Reddit Subreddit Topic Explorer</td>
+                                    <td>Topic Modeling (LDA), Word Clouds</td>
+                                </tr>
+                                <tr>
+                                    <td>12</td>
+                                    <td>News Topic Tracker Over Time</td>
+                                    <td>Topic Modeling, Time-Series Analysis</td>
+                                </tr>
+                                <tr>
+                                    <td>13</td>
+                                    <td>Resume / CV Parser</td>
+                                    <td>NER, Regex, Rule-Based</td>
+                                </tr>
+                                <tr>
+                                    <td>14</td>
+                                    <td>Medical Record Entity Extraction</td>
+                                    <td>NER, Rule-Based Methods</td>
+                                </tr>
+                                <tr>
+                                    <td>15</td>
+                                    <td>Legal Contract Clause Extractor</td>
+                                    <td>NER, Pattern Matching</td>
+                                </tr>
+                                <tr>
+                                    <td>16</td>
+                                    <td>Recipe Ingredient Extractor</td>
+                                    <td>NER, Regex, Tokenization</td>
+                                </tr>
+                                <tr>
+                                    <td>17</td>
+                                    <td>Event Extraction from News</td>
+                                    <td>NER, Dependency Parsing</td>
+                                </tr>
+                                <tr>
+                                    <td>18</td>
+                                    <td>News Article Summarizer</td>
+                                    <td>TextRank, Extractive Summarization</td>
+                                </tr>
+                                <tr>
+                                    <td>19</td>
+                                    <td>Meeting Minutes Generator</td>
+                                    <td>TextRank, Keyword Extraction</td>
+                                </tr>
+                                <tr>
+                                    <td>20</td>
+                                    <td>Book Chapter Summarizer</td>
+                                    <td>TF-IDF, Sentence Scoring, TextRank</td>
+                                </tr>
+                                <tr>
+                                    <td>21</td>
+                                    <td>University FAQ Chatbot</td>
+                                    <td>TF-IDF, Cosine Similarity, Retrieval-Based</td>
+                                </tr>
+                                <tr>
+                                    <td>22</td>
+                                    <td>Restaurant Recommendation Bot</td>
+                                    <td>TF-IDF, Keyword Matching</td>
+                                </tr>
+                                <tr>
+                                    <td>23</td>
+                                    <td>Tech Support Troubleshooter</td>
+                                    <td>Rule-Based, Pattern Matching, TF-IDF</td>
+                                </tr>
+                                <tr>
+                                    <td>24</td>
+                                    <td>Plagiarism Detection Tool</td>
+                                    <td>TF-IDF, Cosine Similarity</td>
+                                </tr>
+                                <tr>
+                                    <td>25</td>
+                                    <td>Job-Resume Matching System</td>
+                                    <td>TF-IDF, Cosine Similarity</td>
+                                </tr>
+                                <tr>
+                                    <td>26</td>
+                                    <td>Similar Movie Finder</td>
+                                    <td>TF-IDF, Cosine Similarity</td>
+                                </tr>
+                                <tr>
+                                    <td>27</td>
+                                    <td>Duplicate Question Detector</td>
+                                    <td>TF-IDF, Jaccard Similarity, Cosine Similarity</td>
+                                </tr>
+                                <tr>
+                                    <td>28</td>
+                                    <td>Language Detection System</td>
+                                    <td>N-gram Analysis</td>
+                                </tr>
+                                <tr>
+                                    <td>29</td>
+                                    <td>Filipino-English Code-Switching Analyzer</td>
+                                    <td>Tokenization, Language ID</td>
+                                </tr>
+                                <tr>
+                                    <td>30</td>
+                                    <td>Readability Score Calculator</td>
+                                    <td>Tokenization, POS Tagging, Statistical Analysis</td>
+                                </tr>
+                                <tr>
+                                    <td>31</td>
+                                    <td>Formality Detector</td>
+                                    <td>N-grams, POS Tagging, Text Classification</td>
+                                </tr>
+                                <tr>
+                                    <td>32</td>
+                                    <td>Twitter/X Hashtag Trend Analyzer</td>
+                                    <td>Frequency Analysis, N-grams, Word Clouds</td>
+                                </tr>
+                                <tr>
+                                    <td>33</td>
+                                    <td>E-Commerce Search Query Analyzer</td>
+                                    <td>Text Mining, N-grams, Clustering</td>
+                                </tr>
+                                <tr>
+                                    <td>34</td>
+                                    <td>Keyword Trend Tracker for SEO</td>
+                                    <td>TF-IDF, N-gram Analysis</td>
+                                </tr>
+                                <tr>
+                                    <td>35</td>
+                                    <td>Author Attribution / Stylometry</td>
+                                    <td>Stylometry, N-grams, TF-IDF</td>
+                                </tr>
+                                <tr>
+                                    <td>36</td>
+                                    <td>Hate Speech &amp; Toxicity Detector</td>
+                                    <td>Text Classification, TF-IDF, Naive Bayes</td>
+                                </tr>
+                                <tr>
+                                    <td>37</td>
+                                    <td>Auto-Tagging System for Blog Posts</td>
+                                    <td>TF-IDF, Keyword Extraction, Multi-label Classification</td>
+                                </tr>
+                                <tr>
+                                    <td>38</td>
+                                    <td>Court Case Outcome Predictor</td>
+                                    <td>Text Classification, TF-IDF, Feature Engineering</td>
+                                </tr>
+                                <tr>
+                                    <td>39</td>
+                                    <td>Customer Churn Predictor from Feedback</td>
+                                    <td>Sentiment Analysis, Text Classification</td>
+                                </tr>
+                                <tr>
+                                    <td>40</td>
+                                    <td>Historical Document Digitization QA</td>
+                                    <td>Edit Distance, N-grams, Spell Checking</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Navigation footer -->
+    <div class="nav-footer">
+        <a href="../index.html" class="btn-secondary">← Course Home</a>
+    </div>
+</body>
+
+</html>

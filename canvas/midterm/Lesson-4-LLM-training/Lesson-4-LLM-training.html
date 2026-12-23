@@ -1,0 +1,158 @@
+<div
+    style="max-width: 900px; margin: 20px auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f8f9fa; padding: 20px; border-radius: 10px;">
+
+    <!-- Header Banner -->
+    <div
+        style="background-color: #563d7c; color: #ffffff; padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: 0.5px;">Midterm - Lesson 4: LLM Training</h1>
+        <p style="margin: 10px 0 0; font-size: 18px; opacity: 0.9;">From Pretraining to Fine-Tuning at Scale</p>
+        <p style="margin: 10px 0 0; font-size: 14px; opacity: 0.85; font-style: italic;">Based on Stanford University's CME 295 Course</p>
+    </div>
+
+    <!-- Overview Section -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📖 Overview</h2>
+        <p style="margin: 0; color: #666; line-height: 1.8;">
+            This lecture provides a comprehensive overview of the entire LLM training pipeline, from pretraining massive models on internet-scale data, through optimization techniques and hardware considerations, to supervised fine-tuning and parameter-efficient adaptation methods. You'll understand the computational requirements and challenges of training state-of-the-art models, the critical role of data parallelism and advanced techniques like Flash Attention, and practical approaches to adapting pre-trained models for specific tasks.
+        </p>
+    </div>
+
+    <!-- Learning Objectives -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            🎯 Learning Objectives</h2>
+        <p style="margin-bottom: 15px;">By completing this lesson, you will:</p>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Understand Pretraining at Scale:</strong> Learn about data requirements, compute scaling laws (including Chinchilla law), and the monumental challenges of training LLMs from scratch</li>
+            <li style="margin-bottom: 10px;"><strong>Master Training Optimizations:</strong> Understand data parallelism, model parallelism, Flash Attention, quantization, and mixed-precision training that make large-scale training feasible</li>
+            <li style="margin-bottom: 10px;"><strong>Grasp Supervised Fine-Tuning:</strong> Learn how to adapt pre-trained models with instruction tuning data while maintaining safety and alignment</li>
+            <li style="margin-bottom: 10px;"><strong>Apply Parameter-Efficient Methods:</strong> Master LoRA (Low-Rank Adaptation) and QLoRA for effective fine-tuning with minimal computational resources</li>
+        </ul>
+    </div>
+
+    <!-- Key Concepts -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            💡 Key Concepts You'll Learn</h2>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Pretraining & Scaling Laws</h3>
+            <p style="margin: 0; color: #004085;">Understanding the relationship between model size, data size, and compute (Chinchilla law), and why pretraining requires orders of magnitude more compute than fine-tuning. Cost, environmental impact, and knowledge cutoff challenges.</p>
+        </div>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Training Infrastructure & Optimization</h3>
+            <p style="margin: 0; color: #004085;">Data parallelism and ZeRO for distributed training, model parallelism for fitting massive models, Flash Attention for efficiency, quantization and mixed-precision training to reduce memory and computational requirements.</p>
+        </div>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Fine-Tuning & Adaptation Methods</h3>
+            <p style="margin: 0; color: #004085;">Supervised fine-tuning and instruction tuning to guide model behavior, parameter-efficient methods (LoRA, QLoRA) that reduce memory footprint while maintaining quality, and techniques for maintaining safety and alignment.</p>
+        </div>
+    </div>
+
+    <!-- Lecture Outline -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📍 Lecture Timeline</h2>
+        <p style="margin-top: 0; margin-bottom: 15px; color: #666;">Use these timestamps to jump to specific topics while watching the video:</p>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:00:00 - 0:06:54</strong> - Logistics & Recap</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Midterm exam details, review of MoE and inference optimizations</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:07:19 - 0:24:40</strong> - Pretraining</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Data and scale, FLOPs vs. FLOPS, Chinchilla law for optimal scaling, cost, environment, and knowledge cutoff challenges</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:24:49 - 1:02:29</strong> - Training Optimizations & Hardware</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Data Parallelism and ZeRO, Model Parallelism, Flash Attention (0:38:27), Quantization (0:52:37), and Mixed Precision Training</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>1:02:31 - 1:37:52</strong> - Supervised Fine-Tuning & Instruction Tuning</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Moving from pretraining to fine-tuning, instruction tuning data composition (human vs. AI-generated), alignment and safety considerations</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>1:37:53 - 1:47:27</strong> - Parameter-Efficient Fine-Tuning (PEFT)</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">LoRA (Low-Rank Adaptation) (1:37:53) and QLoRA (1:45:16) for efficient adaptation without full model retraining</p>
+        </div>
+    </div>
+
+    <!-- Resources & Materials -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📚 Resources & Materials</h2>
+
+        <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">📺 Primary Resource: Lecture Video</h3>
+        <div
+            style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 6px; padding: 15px; margin-bottom: 20px;">
+            <p style="margin: 8px 0; color: #333;"><strong>Watch:</strong> <a
+                    href="https://youtu.be/VlA_jt_3Qc4?si=ciiqvDCFXB7cIUN7"
+                    style="color: #0056b3; text-decoration: none; font-weight: bold;">LLM Training (Full Lecture)</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>Duration:</strong> ~1.8 hours</p>
+            <p style="margin: 8px 0; color: #004085;"><strong>Instructors:</strong> Afshine Amidi & Shervine Amidi</p>
+            <p style="margin: 8px 0; color: #666;"><strong>Source:</strong> <a href="https://cme295.stanford.edu/syllabus/" style="color: #0056b3; text-decoration: none; font-weight: bold;">Stanford University CME 295 Course</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>What you'll learn:</strong> Complete training pipeline from pretraining through fine-tuning, optimization techniques, and parameter-efficient methods</p>
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 10px; font-size: 16px;">💡 How to Get the Most from This Lecture</h3>
+        <ul style="margin: 0 0 20px; padding-left: 20px;">
+            <li style="margin-bottom: 8px;">The pretraining section explains why training from scratch is prohibitively expensive and why most practitioners use pre-trained models</li>
+            <li style="margin-bottom: 8px;">Pay close attention to Flash Attention and quantization—these are game-changers for making training feasible</li>
+            <li style="margin-bottom: 8px;">LoRA and QLoRA sections are immediately practical: this is how most people adapt LLMs without massive compute budgets</li>
+            <li style="margin-bottom: 0;">Understanding Chinchilla law helps explain the relative sizes of models like GPT-3, GPT-4, Llama, etc.</li>
+        </ul>
+    </div>
+
+    <!-- Important Note -->
+    <div
+        style="background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+        <p style="margin: 0; color: #856404;"><strong>📌 Important Note:</strong> This is an advanced technical lesson covering distributed training infrastructure. It assumes solid understanding of Transformers (Lessons 1-2) and LLM architecture (Lesson 3). If some parts seem complex, that's intentional—LLM training is genuinely challenging!</p>
+    </div>
+
+    <!-- Next Steps -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            🚀 What to Do Next</h2>
+        <ol style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 12px;"><strong>Review Lessons 1-3:</strong> Ensure solid understanding of Transformer architecture and LLM fundamentals</li>
+            <li style="margin-bottom: 12px;"><strong>Watch the Lecture:</strong> Set aside ~110 minutes for this content-heavy lesson</li>
+            <li style="margin-bottom: 12px;"><strong>Focus on PEFT Methods:</strong> LoRA/QLoRA are immediately useful for your own projects</li>
+            <li style="margin-bottom: 12px;"><strong>Take Notes on Scaling Laws:</strong> Understanding Chinchilla law helps contextualize different model sizes</li>
+            <li style="margin-bottom: 0;"><strong>Prepare for Lesson 5:</strong> Next lesson covers alignment and tuning models to human preferences (RLHF, DPO)</li>
+        </ol>
+    </div>
+
+    <!-- Final Encouragement -->
+    <div
+        style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 8px; padding: 25px; text-align: center;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 20px;">You're Learning How to Build LLMs! 🏗️</h2>
+        <p style="margin: 0; color: #004085; font-size: 14px;">From understanding pretraining requirements to implementing parameter-efficient fine-tuning, you now understand the full pipeline. These techniques are how researchers and engineers create and adapt the models changing the world.</p>
+    </div>
+
+    <!-- Attribution Footer -->
+    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #dee2e6; text-align: center;">
+        <p style="margin: 0; color: #999; font-size: 12px;">
+            <strong>Attribution:</strong> This lesson is based on content from <a href="https://cme295.stanford.edu/syllabus/" style="color: #0056b3; text-decoration: none;">Stanford University's CME 295: Large Language Models</a> course, taught by Afshine Amidi and Shervine Amidi. Used for educational purposes.
+        </p>
+    </div>
+
+</div>

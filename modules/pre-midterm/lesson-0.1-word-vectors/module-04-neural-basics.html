@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 04: Neural Architecture & Backpropagation</title>
+</head>
+<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f5f5f5; margin: 0; padding: 0;">
+
+    <div style="max-width: 900px; margin: 20px auto; background-color: #f8f9fa; padding: 20px; border-radius: 10px;">
+
+        <p style="margin: 0 0 15px;"><a href="../../../index.html" style="color: #563d7c; text-decoration: none; font-weight: bold;">&larr; Back to Course Hub</a></p>
+
+        <!-- Header Banner -->
+        <div style="background-color: #563d7c; color: #ffffff; padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: 0.5px;">Module 04: Neural Architecture & Backpropagation</h1>
+            <p style="margin: 10px 0 0; font-size: 18px; opacity: 0.9;">From Theory to Tensors: Building Your First Neural Net</p>
+        </div>
+
+        <!-- Key Concept Banner -->
+        <div style="background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+            <p style="margin: 0; color: #856404; font-size: 15px;"><strong>Core Idea:</strong> Before 2013, NLP relied on the statistical methods from Phase 1 (Naive Bayes, Logistic Regression). Neural networks learn dense representations of language automatically — and the engine behind that learning is Backpropagation plus the Chain Rule. In the second half of this module, you'll run that exact engine for real, using PyTorch.</p>
+        </div>
+
+        <!-- Learning Objectives -->
+        <div style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+            <h2 style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">Learning Objectives</h2>
+            <p style="margin-bottom: 15px;">By the end of this module, you will:</p>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 10px;"><strong>Understand the neural shift:</strong> Why NLP moved from hand-crafted statistical features to learned dense representations.</li>
+                <li style="margin-bottom: 10px;"><strong>Know the MLP architecture:</strong> Input &rarr; Hidden &rarr; Output, and why non-linear activations (ReLU, GELU) matter.</li>
+                <li style="margin-bottom: 10px;"><strong>Trace Backpropagation:</strong> How the Chain Rule pushes a gradient from the loss back to every weight.</li>
+                <li style="margin-bottom: 10px;"><strong>Write real PyTorch:</strong> Build tensors, call <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">.backward()</code>, and train an <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">nn.Module</code> end to end.</li>
+                <li style="margin-bottom: 0;"><strong>Connect theory to tooling:</strong> See that PyTorch's autograd is doing, automatically, exactly what you did by hand in the ANN Simulation assignment.</li>
+            </ul>
+        </div>
+
+        <!-- What You Need -->
+        <div style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+            <h2 style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">What You Need</h2>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;"><strong>Python 3</strong> installed locally (or a hosted notebook like Google Colab).</li>
+                <li style="margin-bottom: 8px;"><strong>PyTorch:</strong> install with <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">pip install torch</code></li>
+                <li style="margin-bottom: 0;"><strong>Code examples:</strong> <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">code/01_tensors.py</code>, <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">code/02_autograd.py</code>, <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">code/03_mlp_training.py</code> in this module's folder — run each with <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">python code/01_tensors.py</code>.</li>
+            </ul>
+        </div>
+
+        <!-- Part 1: Theory -->
+        <div style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+            <h2 style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">Part 1: The Theory</h2>
+
+            <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 10px; font-size: 18px;">1. The Neural Shift in NLP</h3>
+            <p style="margin-top: 0;">Before 2013, NLP relied heavily on the statistical methods discussed in Phase 1. The shift to <strong>neural networks</strong> allowed models to learn dense, continuous representations of language automatically, rather than relying on hand-crafted features.</p>
+
+            <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 10px; font-size: 18px;">2. The Multilayer Perceptron (MLP) for Text</h3>
+            <p style="margin-top: 0; margin-bottom: 10px;">The simplest neural architecture is the <strong>feed-forward neural network</strong>. In NLP, we use this to map input vectors (embeddings) to output categories.</p>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;"><strong>Layer structure:</strong> Input Layer &rarr; Hidden Layer(s) &rarr; Output Layer.</li>
+                <li style="margin-bottom: 0;"><strong>Activation functions:</strong> Non-linear functions like <strong>ReLU</strong> (Rectified Linear Unit) or <strong>GELU</strong> allow the network to learn complex, non-linear relationships in text.</li>
+            </ul>
+
+            <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 10px; font-size: 18px;">3. Training via Backpropagation</h3>
+            <p style="margin-top: 0; margin-bottom: 10px;"><strong>Backpropagation</strong> is the algorithm used to calculate the gradient of the loss function with respect to the weights of the network (Rumelhart et al., 1986).</p>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;"><strong>Stochastic Gradient Descent (SGD):</strong> The process of updating weights to minimize the "error" or "loss."</li>
+                <li style="margin-bottom: 0;"><strong>The Chain Rule:</strong> The mathematical engine that allows gradients to flow backward from the output layer to the input.</li>
+            </ul>
+
+            <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 10px; font-size: 18px;">4. Word Vectors as Parameters</h3>
+            <p style="margin-top: 0;">In a neural NLP model, the word vectors (embeddings) themselves are <strong>parameters</strong> that are trained. They move and rotate in space until similar words cluster together naturally.</p>
+
+            <p style="margin-top: 15px; background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 12px; color: #856404;">
+                <strong>The Sculptor Metaphor:</strong> Training a neural network is like a sculptor working with clay. Every mistake the network makes is a "nudge" from the sculptor, refining the shape of the model until it perfectly captures the features of the language.</p>
+        </div>
+
+        <!-- Bridge -->
+        <div style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 8px; padding: 25px; margin-bottom: 25px;">
+            <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 20px;">Theory Was Only Half the Picture</h2>
+            <p style="margin: 0; color: #004085;">In the ANN Simulation assignment, you computed forward propagation, loss, and weight updates <strong>by hand in a spreadsheet</strong> — one cell at a time. That was deliberate: it makes backpropagation tangible instead of magical. Now it's time to pick up the actual tool every modern model (including the GPT-2 you explored in Assignment 05) is built with: <strong>PyTorch</strong>.</p>
+        </div>
+
+        <!-- Part 2: Hands-On -->
+        <div style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+            <h2 style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">Part 2: Hands-On with PyTorch</h2>
+            <p style="color: #555; font-style: italic; margin-bottom: 25px;">PyTorch gives us two things: <strong>tensors</strong> (arrays that remember every operation performed on them) and <strong>autograd</strong> (an engine that uses that memory to compute gradients automatically).</p>
+
+            <!-- 5.1 Tensors -->
+            <div style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+                <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">5.1 Tensors: The Building Block</h3>
+                <p style="margin-top: 0; margin-bottom: 10px;">A tensor is the same idea as the matrices from Module 00 — a grid of numbers — except PyTorch tracks its shape, dtype, and (optionally) its computation history.</p>
+                <pre style="background-color: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 13px; margin: 10px 0;"><code>embeddings = torch.tensor([
+    [0.8, 0.1, 0.5],  # "amazing"
+    [0.1, 0.7, 0.5],  # "bad"
+    [0.5, 0.5, 0.5],  # "the"
+])
+projected = embeddings @ projection  # matrix multiply</code></pre>
+                <p style="margin: 10px 0 0; color: #666;">Full example: <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">code/01_tensors.py</code> &mdash; this is the exact "Embedding &times; W_Q" operation you'll meet again in Module 07 (Attention).</p>
+            </div>
+
+            <!-- 5.2 Autograd -->
+            <div style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+                <div style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 12px; margin-bottom: 15px; border-radius: 3px;">
+                    <p style="margin: 0; color: #004085; font-size: 13px;"><strong>CRITICAL SECTION:</strong> This is Backpropagation, automated. Compare every line here to the manual weight-update formulas from your ANN Simulation spreadsheet.</p>
+                </div>
+                <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">5.2 Autograd: Backpropagation You Don't Have to Hand-Code</h3>
+                <p style="margin-top: 0; margin-bottom: 10px;">Set <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">requires_grad=True</code> on a tensor and PyTorch silently builds a computation graph as you use it. Call <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">.backward()</code> on the final loss, and it walks that graph backward — the Chain Rule, automated — filling in <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">.grad</code> on every tensor that led to the loss.</p>
+                <pre style="background-color: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 13px; margin: 10px 0;"><code>loss = (y_pred - y_true) ** 2
+loss.backward()
+print(w.grad, b.grad)  # the chain rule, computed for you</code></pre>
+                <p style="margin: 10px 0 0; color: #666;">Full example: <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">code/02_autograd.py</code> &mdash; fits <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">y = w*x + b</code> to a data point step by step: forward, backward, update. That loop <em>is</em> Stochastic Gradient Descent.</p>
+            </div>
+
+            <!-- 5.3 nn.Module -->
+            <div style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+                <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">5.3 nn.Module: Assembling the MLP</h3>
+                <p style="margin-top: 0; margin-bottom: 10px;">Declare layers with <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">nn.Linear</code> and wire them together in <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">forward()</code> &mdash; the Input &rarr; Hidden &rarr; Output structure from Part 1, now runnable. An <strong>optimizer</strong> automates the "nudge every weight against its gradient" step.</p>
+                <pre style="background-color: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 6px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 13px; margin: 10px 0;"><code>class SentimentMLP(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.hidden = nn.Linear(3, 4)
+        self.output = nn.Linear(4, 1)
+
+    def forward(self, x):
+        x = torch.relu(self.hidden(x))
+        return torch.sigmoid(self.output(x))</code></pre>
+                <p style="margin: 10px 0 0; color: #666;">Full example: <code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">code/03_mlp_training.py</code> &mdash; retrains Module 03's sentiment example (same vocabulary: <em>amazing / bad / the</em>, same test sentence) with <strong>learned weights</strong> instead of hand-counted word probabilities. Run it and compare the verdict to Module 03's Naive Bayes output.</p>
+            </div>
+
+            <p style="margin-top: 15px; background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 12px; color: #856404;">
+                <strong>5.4 Why This Matters Next:</strong> Every architecture from here forward &mdash; Attention (Midterm Lesson 1), full GPT-2 &mdash; is built from exactly these three pieces: tensors, autograd, and <code style="background-color: #ffffff; padding: 2px 4px; border-radius: 3px;">nn.Module</code>. The spreadsheet assignments showed you the <em>math</em>; this module gives you the <em>tool</em> to actually run it.</p>
+        </div>
+
+        <!-- References -->
+        <div style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+            <h2 style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">References & Further Reading</h2>
+            <ol style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 10px;"><strong>Rumelhart, D. E., et al. (1986)</strong>. <em>Learning representations by back-propagating errors</em>. Nature, 323, 533-536. (The seminal paper on backpropagation.)</li>
+                <li style="margin-bottom: 10px;"><strong>Goldberg, Y. (2017)</strong>. <em>Neural Network Methods in Natural Language Processing</em>. Morgan & Claypool.</li>
+                <li style="margin-bottom: 10px;"><strong>Goodfellow, I., et al. (2016)</strong>. <em>Deep Learning</em>. MIT Press. (Chapter 6: Deep Feedforward Networks.)</li>
+                <li style="margin-bottom: 10px;"><strong>Collobert, R., et al. (2011)</strong>. <em>Natural Language Processing (Almost) from Scratch</em>. Journal of Machine Learning Research.</li>
+                <li style="margin-bottom: 0;"><strong>PyTorch Team</strong>. <em>PyTorch: An Imperative Style, High-Performance Deep Learning Library</em> (NeurIPS 2019); official tutorials at <a href="https://pytorch.org/tutorials/" style="color: #0056b3; text-decoration: none;">pytorch.org/tutorials</a>.</li>
+            </ol>
+        </div>
+
+        <!-- Final Thoughts -->
+        <div style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 8px; padding: 25px; text-align: center;">
+            <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 22px;">Final Thoughts</h2>
+            <p style="margin: 0; font-size: 16px; line-height: 1.8;">You've now seen backpropagation from both sides: by hand, cell by cell, in the ANN Simulation assignment — and automated, in three lines of PyTorch. Every model from here on (Attention, GPT-2) is the same two ideas, tensors and autograd, scaled up.</p>
+            <p style="margin-top: 15px; margin-bottom: 0; font-size: 14px; color: #0056b3;"><strong>Next stop: Midterm Lesson 1, Transformer Architecture — attention, built from the same tensors and autograd you just used.</strong></p>
+            <p style="margin-top: 10px; margin-bottom: 0; font-size: 13px; color: #0056b3;">Curious about RNNs/GRUs, the sequence models Transformers replaced? See <a href="../../self-study/rnns-grus/transcript.md" style="color: #0056b3;">self-study: RNNs &amp; GRUs</a> (optional background reading, not required).</p>
+        </div>
+
+        <p style="margin: 20px 0 0; text-align: center;"><a href="../../../index.html" style="color: #563d7c; text-decoration: none; font-weight: bold;">&larr; Back to Course Hub</a></p>
+
+    </div>
+</body>
+</html>

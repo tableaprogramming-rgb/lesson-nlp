@@ -1,0 +1,163 @@
+<div
+    style="max-width: 900px; margin: 20px auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f8f9fa; padding: 20px; border-radius: 10px;">
+
+    <!-- Header Banner -->
+    <div
+        style="background-color: #563d7c; color: #ffffff; padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: 0.5px;">Midterm - Lesson 3: Large Language Models</h1>
+        <p style="margin: 10px 0 0; font-size: 18px; opacity: 0.9;">Architecture, Generation, and Inference Optimization</p>
+        <p style="margin: 10px 0 0; font-size: 14px; opacity: 0.85; font-style: italic;">Based on Stanford University's CME 295 Course</p>
+    </div>
+
+    <!-- Overview Section -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📖 Overview</h2>
+        <p style="margin: 0; color: #666; line-height: 1.8;">
+            This lecture provides a comprehensive introduction to Large Language Models (LLMs), covering their architecture, training techniques, and optimization strategies. You'll explore Mixture of Experts for scaling, various text generation strategies from greedy decoding to sampling methods, advanced prompting techniques to improve model outputs, and critical inference optimizations like KV caching and speculative decoding that make LLMs practical.
+        </p>
+    </div>
+
+    <!-- Learning Objectives -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            🎯 Learning Objectives</h2>
+        <p style="margin-bottom: 15px;">By completing this lesson, you will:</p>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Understand LLM Architectures:</strong> Learn the differences between encoder-only, encoder-decoder, and decoder-only models, and why decoder-only is the standard for modern LLMs</li>
+            <li style="margin-bottom: 10px;"><strong>Master Mixture of Experts:</strong> Understand how MoE scales models efficiently by routing tokens to specialized subnetworks and the routing mechanisms involved</li>
+            <li style="margin-bottom: 10px;"><strong>Generate High-Quality Text:</strong> Compare generation strategies (greedy, beam search, sampling) and learn advanced techniques like top-K, top-P, and temperature scaling</li>
+            <li style="margin-bottom: 10px;"><strong>Optimize LLM Inference:</strong> Learn practical techniques like KV caching, speculative decoding, and paged attention that make LLM deployment feasible at scale</li>
+        </ul>
+    </div>
+
+    <!-- Key Concepts -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            💡 Key Concepts You'll Learn</h2>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Mixture of Experts (MoE)</h3>
+            <p style="margin: 0; color: #004085;">How to scale models to enormous sizes by using sparse routing: only activating a fraction of parameters per token, dramatically reducing computational cost while maintaining model capacity.</p>
+        </div>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Text Generation Strategies</h3>
+            <p style="margin: 0; color: #004085;">From greedy decoding for speed to diverse sampling methods (top-K, top-P), temperature control, beam search, and guided decoding for structured outputs like JSON. Understanding trade-offs between quality and diversity.</p>
+        </div>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Inference Optimization</h3>
+            <p style="margin: 0; color: #004085;">KV caching to reduce redundant computations, paged attention and multi-layer attention for memory efficiency, and speculative decoding using smaller draft models to accelerate generation.</p>
+        </div>
+    </div>
+
+    <!-- Lecture Outline -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📍 Lecture Timeline</h2>
+        <p style="margin-top: 0; margin-bottom: 15px; color: #666;">Use these timestamps to jump to specific topics while watching the video:</p>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:00:00 - 0:03:43</strong> - Introduction and Recap</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Review of Transformer-based models: encoder-decoder, encoder-only (BERT), and decoder-only (GPT) architectures</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:03:43 - 0:07:37</strong> - LLM Definition</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Defining modern LLMs as large, decoder-only models focused on text generation</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:07:37 - 0:36:35</strong> - Mixture of Experts (MoE)</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Dense vs. sparse models, integrating experts into Feed-Forward Networks, and routing mechanisms for expert selection</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:36:35 - 1:07:07</strong> - Response Generation & Sampling</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Greedy decoding, beam search, sampling-based methods (Top-K, Top-P, Temperature), and guided decoding for structured outputs</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>1:07:07 - 1:25:00</strong> - Prompting Strategies</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Context length, needle in a haystack problem, in-context learning (zero-shot vs. few-shot), chain-of-thought, and self-consistency</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>1:25:00 - 1:48:45</strong> - Inference Optimizations</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">KV Cache, Paged Attention and Multi-Layer Attention (MLA), and speculative decoding using draft models</p>
+        </div>
+    </div>
+
+    <!-- Resources & Materials -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📚 Resources & Materials</h2>
+
+        <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">📺 Primary Resource: Lecture Video</h3>
+        <div
+            style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 6px; padding: 15px; margin-bottom: 20px;">
+            <p style="margin: 8px 0; color: #333;"><strong>Watch:</strong> <a
+                    href="https://youtu.be/Q5baLehv5So?si=jIqAKlHT38U7Z4YF"
+                    style="color: #0056b3; text-decoration: none; font-weight: bold;">Large Language Models (Full Lecture)</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>Duration:</strong> ~1.8 hours</p>
+            <p style="margin: 8px 0; color: #004085;"><strong>Instructors:</strong> Afshine Amidi & Shervine Amidi</p>
+            <p style="margin: 8px 0; color: #666;"><strong>Source:</strong> <a href="https://cme295.stanford.edu/syllabus/" style="color: #0056b3; text-decoration: none; font-weight: bold;">Stanford University CME 295 Course</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>What you'll learn:</strong> MoE architecture, generation strategies, prompting techniques, and critical inference optimizations</p>
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 10px; font-size: 16px;">💡 How to Get the Most from This Lecture</h3>
+        <ul style="margin: 0 0 20px; padding-left: 20px;">
+            <li style="margin-bottom: 8px;">The inference optimizations section (1:25:00) is practical and immediately applicable—take detailed notes</li>
+            <li style="margin-bottom: 8px;">Understand why different sampling strategies exist and when to use each one</li>
+            <li style="margin-bottom: 8px;">Pay attention to the MoE explanation—it's how state-of-the-art models achieve massive scale efficiently</li>
+            <li style="margin-bottom: 0;">Connect these concepts to models you use: ChatGPT, Claude, etc. are all variants of these core ideas</li>
+        </ul>
+    </div>
+
+    <!-- Important Note -->
+    <div
+        style="background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+        <p style="margin: 0; color: #856404;"><strong>📌 Important Note:</strong> This lesson assumes understanding of Transformer architecture from Lessons 1-2. The inference optimization techniques are particularly valuable for anyone building or deploying LLM applications in production.</p>
+    </div>
+
+    <!-- Next Steps -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            🚀 What to Do Next</h2>
+        <ol style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 12px;"><strong>Review Lessons 1-2:</strong> Ensure you understand basic Transformer architecture</li>
+            <li style="margin-bottom: 12px;"><strong>Watch the Lecture:</strong> Set aside ~110 minutes for this comprehensive lesson</li>
+            <li style="margin-bottom: 12px;"><strong>Focus on Inference:</strong> The optimization techniques (KV caching, speculative decoding) are crucial for practical LLM work</li>
+            <li style="margin-bottom: 12px;"><strong>Experiment with Generation:</strong> Try different temperature and sampling parameters in a real LLM API</li>
+            <li style="margin-bottom: 0;"><strong>Prepare for Lesson 4:</strong> Next lesson covers how to train and fine-tune these massive models</li>
+        </ol>
+    </div>
+
+    <!-- Final Encouragement -->
+    <div
+        style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 8px; padding: 25px; text-align: center;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 20px;">You're Now Understanding State-of-the-Art! 🚀</h2>
+        <p style="margin: 0; color: #004085; font-size: 14px;">These are the core concepts behind GPT-4, Claude, LLaMA, and every major LLM. You're learning how the technology that's reshaping AI actually works under the hood.</p>
+    </div>
+
+    <!-- Attribution Footer -->
+    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #dee2e6; text-align: center;">
+        <p style="margin: 0; color: #999; font-size: 12px;">
+            <strong>Attribution:</strong> This lesson is based on content from <a href="https://cme295.stanford.edu/syllabus/" style="color: #0056b3; text-decoration: none;">Stanford University's CME 295: Large Language Models</a> course, taught by Afshine Amidi and Shervine Amidi. Used for educational purposes.
+        </p>
+    </div>
+
+</div>

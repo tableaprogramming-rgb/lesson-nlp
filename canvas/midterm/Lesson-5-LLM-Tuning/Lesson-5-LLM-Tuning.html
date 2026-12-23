@@ -1,0 +1,173 @@
+<div
+    style="max-width: 900px; margin: 20px auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f8f9fa; padding: 20px; border-radius: 10px;">
+
+    <!-- Header Banner -->
+    <div
+        style="background-color: #563d7c; color: #ffffff; padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: 0.5px;">Midterm - Lesson 5: LLM Tuning</h1>
+        <p style="margin: 10px 0 0; font-size: 18px; opacity: 0.9;">Aligning Models with Human Preferences</p>
+        <p style="margin: 10px 0 0; font-size: 14px; opacity: 0.85; font-style: italic;">Based on Stanford University's CME 295 Course</p>
+    </div>
+
+    <!-- Overview Section -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📖 Overview</h2>
+        <p style="margin: 0; color: #666; line-height: 1.8;">
+            This lecture focuses on LLM tuning, moving beyond basic next-token prediction to align models with human preferences and improve their behavior. You'll explore how to collect preference data, understand Reinforcement Learning from Human Feedback (RLHF) with reward modeling and Proximal Policy Optimization, and learn about cutting-edge alternatives like Direct Preference Optimization (DPO) and simpler approaches like best-of-N. These techniques transform pre-trained models into helpful, harmless, and honest AI assistants.
+        </p>
+    </div>
+
+    <!-- Learning Objectives -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            🎯 Learning Objectives</h2>
+        <p style="margin-bottom: 15px;">By completing this lesson, you will:</p>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Master Preference-Based Learning:</strong> Understand how to collect human preference data and use it to guide model behavior beyond simple supervised training</li>
+            <li style="margin-bottom: 10px;"><strong>Implement RLHF Pipeline:</strong> Learn reward modeling with Bradley-Terry formulation and Proximal Policy Optimization (PPO) for training models to maximize reward while staying stable</li>
+            <li style="margin-bottom: 10px;"><strong>Explore Modern Alternatives:</strong> Understand Direct Preference Optimization (DPO) as a simpler, more direct approach to preference tuning without separate reward models or RL</li>
+            <li style="margin-bottom: 10px;"><strong>Apply Practical Methods:</strong> Learn simpler approaches like best-of-N that achieve strong results without complex RL machinery</li>
+        </ul>
+    </div>
+
+    <!-- Key Concepts -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            💡 Key Concepts You'll Learn</h2>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Reinforcement Learning from Human Feedback (RLHF)</h3>
+            <p style="margin: 0; color: #004085;">Traditional RL with reward models and PPO training. Understand the complete pipeline: collecting preferences, training reward models, and using policy optimization to improve model outputs while maintaining stability.</p>
+        </div>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Direct Preference Optimization (DPO)</h3>
+            <p style="margin: 0; color: #004085;">A newer, simpler approach that directly optimizes model weights from preference data without needing a separate reward model or RL framework. More stable and efficient than RLHF.</p>
+        </div>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Practical Alignment Methods</h3>
+            <p style="margin: 0; color: #004085;">Best-of-N sampling as a simple but effective alternative, challenges in on-policy vs. off-policy learning, and the importance of diversity in generated completions for meaningful preference signals.</p>
+        </div>
+    </div>
+
+    <!-- Lecture Outline -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📍 Lecture Timeline</h2>
+        <p style="margin-top: 0; margin-bottom: 15px; color: #666;">Use these timestamps to jump to specific topics while watching the video:</p>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:00:00 - 0:11:31</strong> - Introduction to Preference Tuning</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Why tuning is necessary after pretraining and SFT to make models helpful, honest, and harmless</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:11:31 - 0:17:43</strong> - Data Collection for Preferences</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Techniques for gathering data based on human feedback to determine which outputs are better than others</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:17:43 - 0:28:24</strong> - RLHF Overview</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Introduction to RLHF and mapping to traditional RL concepts (agent, environment, policy, reward)</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:28:24 - 0:46:02</strong> - Reward Modeling</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Training a model to output scores based on Bradley-Terry formulation for pairwise preferences</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:46:02 - 1:16:20</strong> - Reinforcement Learning (PPO)</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Proximal Policy Optimization including advantages, value functions, clipping, and KL-penalty for training stability</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>1:16:20 - 1:22:43</strong> - Challenges in RLHF</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">On-policy vs. off-policy learning issues and the need for diversity in generated completions</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>1:22:43 - 1:29:47</strong> - Best-of-N</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">A simpler alternative where multiple outputs are generated, scored, and the highest-scoring one is selected</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>1:29:47 - End</strong> - Direct Preference Optimization (DPO)</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Introduction to DPO as a direct method to optimize model weights from preference data without separate reward models or RL</p>
+        </div>
+    </div>
+
+    <!-- Resources & Materials -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📚 Resources & Materials</h2>
+
+        <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">📺 Primary Resource: Lecture Video</h3>
+        <div
+            style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 6px; padding: 15px; margin-bottom: 20px;">
+            <p style="margin: 8px 0; color: #333;"><strong>Watch:</strong> <a
+                    href="https://youtu.be/PmW_TMQ3l0I?si=XqadVWl6FC8ycXyX"
+                    style="color: #0056b3; text-decoration: none; font-weight: bold;">LLM Tuning (Full Lecture)</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>Duration:</strong> ~1.75 hours</p>
+            <p style="margin: 8px 0; color: #004085;"><strong>Instructors:</strong> Afshine Amidi & Shervine Amidi</p>
+            <p style="margin: 8px 0; color: #666;"><strong>Source:</strong> <a href="https://cme295.stanford.edu/syllabus/" style="color: #0056b3; text-decoration: none; font-weight: bold;">Stanford University CME 295 Course</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>What you'll learn:</strong> Complete alignment pipeline from preference collection through RLHF, reward modeling, PPO, and modern alternatives like DPO</p>
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 10px; font-size: 16px;">💡 How to Get the Most from This Lecture</h3>
+        <ul style="margin: 0 0 20px; padding-left: 20px;">
+            <li style="margin-bottom: 8px;">This is the final critical step that makes LLMs useful and safe—understanding alignment is crucial</li>
+            <li style="margin-bottom: 8px;">PPO is complex; don't worry if you need to watch that section (0:46:02) twice. Focus on the intuition first</li>
+            <li style="margin-bottom: 8px;">DPO (at the end) is newer and simpler than RLHF—pay attention to why it's becoming preferred</li>
+            <li style="margin-bottom: 0;">Best-of-N is pragmatic: even if you don't use full RLHF, sampling and ranking is effective</li>
+        </ul>
+    </div>
+
+    <!-- Important Note -->
+    <div
+        style="background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+        <p style="margin: 0; color: #856404;"><strong>📌 Important Note:</strong> This is the final lesson of the midterm series, building on all previous lessons (1-4). If you're fuzzy on any concepts from earlier lessons, this is the time to review before moving to the final exam review.</p>
+    </div>
+
+    <!-- Next Steps -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            🚀 What to Do Next</h2>
+        <ol style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 12px;"><strong>Review All Previous Lessons:</strong> Ensure you have solid understanding of the complete LLM pipeline (architecture → training → inference → alignment)</li>
+            <li style="margin-bottom: 12px;"><strong>Watch This Final Lesson:</strong> Set aside ~105 minutes for the alignment lecture</li>
+            <li style="margin-bottom: 12px;"><strong>Focus on DPO:</strong> Modern approaches like DPO are simpler and increasingly adopted over full RLHF</li>
+            <li style="margin-bottom: 12px;"><strong>Connect the Dots:</strong> Think about how all 5 lessons connect to create modern LLMs like GPT-4, Claude, Llama</li>
+            <li style="margin-bottom: 0;"><strong>Prepare for Final Exam:</strong> You now understand the complete journey from Transformers to aligned LLMs. Use the remaining time for review and practice</li>
+        </ol>
+    </div>
+
+    <!-- Final Encouragement -->
+    <div
+        style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 8px; padding: 25px; text-align: center;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 20px;">You've Completed the Full Journey! 🎓</h2>
+        <p style="margin: 0; color: #004085; font-size: 14px;">From mathematical foundations through Transformers, LLM architecture, training, and alignment—you now understand how the most advanced AI systems are built and made to be helpful, harmless, and honest. This knowledge is the foundation for everything in modern AI. Congratulations!</p>
+    </div>
+
+    <!-- Attribution Footer -->
+    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #dee2e6; text-align: center;">
+        <p style="margin: 0; color: #999; font-size: 12px;">
+            <strong>Attribution:</strong> This lesson is based on content from <a href="https://cme295.stanford.edu/syllabus/" style="color: #0056b3; text-decoration: none;">Stanford University's CME 295: Large Language Models</a> course, taught by Afshine Amidi and Shervine Amidi. Used for educational purposes.
+        </p>
+    </div>
+
+</div>

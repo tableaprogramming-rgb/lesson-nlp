@@ -1,0 +1,797 @@
+<div
+    style="max-width: 900px; margin: 20px auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f8f9fa; padding: 20px; border-radius: 10px;">
+
+    <!-- Header Banner -->
+    <div
+        style="background-color: #563d7c; color: #ffffff; padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: 0.5px;">Artificial Neural Network
+            Simulation</h1>
+        <p style="margin: 10px 0 0; font-size: 18px; opacity: 0.9;">Understanding the Learning Process Through
+            Spreadsheet Simulation</p>
+    </div>
+
+    <!-- Video Companion Guide - NEW PROMINENT SECTION -->
+    <div
+        style="background-color: #e7f3ff; border: 3px solid #0056b3; border-radius: 8px; padding: 25px; margin-bottom: 25px;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 20px; font-size: 22px;">🎥 Video Companion Guide (WATCH
+            THESE FIRST!)</h2>
+
+        <p style="margin-top: 0; margin-bottom: 15px; color: #004085;"><strong>These three videos are your primary
+                guides for this assignment. Each video covers key concepts you'll implement in your
+                spreadsheet.</strong></p>
+
+        <!-- Video 1 -->
+        <div
+            style="background-color: #ffffff; border: 2px solid #0056b3; border-radius: 6px; padding: 15px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">📺 Video 1: Neural Networks
+                Fundamentals</h3>
+            <p style="margin: 8px 0; color: #333;"><strong>Watch:</strong> <a
+                    href="https://www.youtube.com/watch?v=NPDcVImm9fg&list=PL_MEvh1PoBvvfL5zoIyR5Un93FGptdvtJ&index=11"
+                    style="color: #0056b3; text-decoration: none; font-weight: bold;">Neural Networks Fundamentals (Part
+                    11)</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>What you'll learn:</strong> How neurons work, network
+                architecture (layers), weights, biases, and the overall structure</p>
+            <p style="margin: 8px 0; color: #004085;"><strong>Use this for:</strong> <span
+                    style="background-color: #fff3cd; padding: 2px 6px; border-radius: 3px;">Step 2 (Network
+                    Design)</span></p>
+        </div>
+
+        <!-- Video 2 -->
+        <div
+            style="background-color: #ffffff; border: 2px solid #0056b3; border-radius: 6px; padding: 15px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">📺 Video 2: Forward
+                Propagation Explained</h3>
+            <p style="margin: 8px 0; color: #333;"><strong>Watch:</strong> <a
+                    href="https://www.youtube.com/watch?v=t3VBY9OisCo&t=284s"
+                    style="color: #0056b3; text-decoration: none; font-weight: bold;">Forward Propagation Explained</a>
+            </p>
+            <p style="margin: 8px 0; color: #666;"><strong>What you'll learn:</strong> How data flows from input →
+                hidden layer → output layer. How predictions are calculated using weights and biases</p>
+            <p style="margin: 8px 0; color: #004085;"><strong>Use this for:</strong> <span
+                    style="background-color: #fff3cd; padding: 2px 6px; border-radius: 3px;">Step 3 (Forward
+                    Pass)</span> and <span style="background-color: #fff3cd; padding: 2px 6px; border-radius: 3px;">Step
+                    4 (Loss)</span></p>
+        </div>
+
+        <!-- Video 3 -->
+        <div
+            style="background-color: #ffffff; border: 2px solid #0056b3; border-radius: 6px; padding: 15px; margin-bottom: 0;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">📺 Video 3: Backpropagation
+                Deep Dive</h3>
+            <p style="margin: 8px 0; color: #333;"><strong>Watch:</strong> <a
+                    href="https://www.youtube.com/watch?v=fjfZZ6S1ad4&list=PLDs5gxU1J5CIt5kIiQLC3RBOAKnUAo412"
+                    style="color: #0056b3; text-decoration: none; font-weight: bold;">Backpropagation Deep Dive</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>What you'll learn:</strong> How errors flow backwards through
+                the network, how we calculate deltas, and how weights are updated using gradient descent</p>
+            <p style="margin: 8px 0; color: #004085;"><strong>Use this for:</strong> <span
+                    style="background-color: #fff3cd; padding: 2px 6px; border-radius: 3px;">Step 5
+                    (Backpropagation)</span> and <span
+                    style="background-color: #fff3cd; padding: 2px 6px; border-radius: 3px;">Step 6 (Training
+                    Loop)</span></p>
+        </div>
+    </div>
+
+    <!-- Learning Objectives -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📚 Learning Objectives</h2>
+        <p style="margin-bottom: 15px;">By completing this assignment, you will:</p>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Understand Neural Network Architecture:</strong> Learn how neurons,
+                layers, and connections form the structure of an ANN</li>
+            <li style="margin-bottom: 10px;"><strong>Grasp the Forward Pass:</strong> See how data flows through the
+                network and produces predictions</li>
+            <li style="margin-bottom: 10px;"><strong>Explore Backpropagation:</strong> Understand how errors are
+                calculated and weights are updated</li>
+            <li style="margin-bottom: 10px;"><strong>Observe Learning in Action:</strong> Watch the network's loss
+                decrease as it learns from mistakes</li>
+            <li style="margin-bottom: 10px;"><strong>Appreciate Computational Complexity:</strong> Experience why neural
+                networks need GPUs with large datasets</li>
+        </ul>
+    </div>
+
+    <!-- What You Need -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            🛠️ What You Need</h2>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 10px; font-size: 16px;">Spreadsheet Tools (Choose
+            One)</h3>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 8px;"><strong>Google Sheets (Recommended):</strong> Free, cloud-based, easy
+                collaboration. Access at <a href="https://sheets.google.com"
+                    style="color: #0056b3; text-decoration: none;">sheets.google.com</a></li>
+            <li style="margin-bottom: 8px;"><strong>Microsoft Excel:</strong> Desktop or online version works equally
+                well</li>
+            <li style="margin-bottom: 8px;"><strong>LibreOffice Calc:</strong> Free, open-source alternative</li>
+        </ul>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 10px; font-size: 16px;">Dataset</h3>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 8px;"><strong>Iris Dataset:</strong> Download from <a
+                    href="https://www.kaggle.com/datasets/himanshunakrani/iris-dataset"
+                    style="color: #0056b3; text-decoration: none;">Kaggle - Iris Dataset</a></li>
+            <li style="margin-bottom: 8px;">Contains 150 flower samples with 4 features (sepal length, sepal width,
+                petal length, petal width)</li>
+            <li style="margin-bottom: 8px;">3 classes: Setosa, Versicolor, Virginica</li>
+        </ul>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 10px; font-size: 16px;">Reference Videos (Watch
+            Before Starting)</h3>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 8px;"><a
+                    href="https://www.youtube.com/watch?v=NPDcVImm9fg&list=PL_MEvh1PoBvvfL5zoIyR5Un93FGptdvtJ&index=11"
+                    style="color: #0056b3; text-decoration: none;">Neural Networks Fundamentals (Part 11)</a> -
+                Architecture and basic concepts</li>
+            <li style="margin-bottom: 8px;"><a href="https://www.youtube.com/watch?v=t3VBY9OisCo&t=284s"
+                    style="color: #0056b3; text-decoration: none;">Forward Propagation Explained</a> - How data moves
+                through the network</li>
+            <li style="margin-bottom: 8px;"><a
+                    href="https://www.youtube.com/watch?v=fjfZZ6S1ad4&list=PLDs5gxU1J5CIt5kIiQLC3RBOAKnUAo412"
+                    style="color: #0056b3; text-decoration: none;">Backpropagation Deep Dive</a> - How weights are
+                updated</li>
+        </ul>
+    </div>
+
+    <!-- Important Note -->
+    <div
+        style="background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+        <p style="margin: 0; color: #856404;"><strong>⚠️ Important Note on Accuracy:</strong> This is a <strong>learning
+                simulation</strong>, not a production model. We're working with just 10-20 samples and a few epochs.
+            Your network will NOT achieve high accuracy, and that's completely fine! The goal is to understand the
+            <strong>flow of data and learning</strong>, not to build a perfect classifier.</p>
+    </div>
+
+    <!-- Video-to-Steps Timeline -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📍 How Videos Map to Assignment Steps</h2>
+
+        <p style="margin-top: 0; margin-bottom: 20px; color: #666;">Here's how to use the videos alongside each step of
+            this assignment:</p>
+
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr style="background-color: #563d7c;">
+                <th style="border: 1px solid #dee2e6; padding: 12px; color: #ffffff; text-align: left;">Step</th>
+                <th style="border: 1px solid #dee2e6; padding: 12px; color: #ffffff; text-align: left;">Task</th>
+                <th style="border: 1px solid #dee2e6; padding: 12px; color: #ffffff; text-align: left;">Video Reference
+                </th>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Step 1</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Data Preparation</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Get familiar with dataset structure (from all
+                    videos)</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Step 2</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Design Network (weights, biases)</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">👉 <a
+                        href="https://www.youtube.com/watch?v=NPDcVImm9fg&list=PL_MEvh1PoBvvfL5zoIyR5Un93FGptdvtJ&index=11"
+                        style="color: #0056b3; text-decoration: none;"><strong>Video 1: Architecture</strong></a></td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Step 3</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Forward Propagation</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">👉 <a
+                        href="https://www.youtube.com/watch?v=t3VBY9OisCo&t=284s"
+                        style="color: #0056b3; text-decoration: none;"><strong>Video 2: Forward Pass</strong></a></td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Step 4</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Loss Calculation</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">👉 <a
+                        href="https://www.youtube.com/watch?v=t3VBY9OisCo&t=284s"
+                        style="color: #0056b3; text-decoration: none;"><strong>Video 2: Loss Function</strong></a></td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Step 5</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Backpropagation (MOST IMPORTANT)</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">👉 <a
+                        href="https://www.youtube.com/watch?v=fjfZZ6S1ad4&list=PLDs5gxU1J5CIt5kIiQLC3RBOAKnUAo412"
+                        style="color: #0056b3; text-decoration: none;"><strong>Video 3: Backpropagation</strong></a>
+                    (Watch 2-3x!)</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Step 6</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Training Loop (weight updates)</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">👉 <a
+                        href="https://www.youtube.com/watch?v=fjfZZ6S1ad4&list=PLDs5gxU1J5CIt5kIiQLC3RBOAKnUAo412"
+                        style="color: #0056b3; text-decoration: none;"><strong>Video 3: Gradient Descent</strong></a>
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Step 7</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Testing & Analysis</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Review all 3 videos; summarize learnings</td>
+            </tr>
+        </table>
+
+        <p
+            style="margin-top: 15px; margin-bottom: 0; padding-top: 15px; border-top: 1px solid #dee2e6; color: #666; font-size: 13px;">
+            <strong>💡 Tip:</strong> You'll watch Video 3 (Backpropagation) multiple times throughout Steps 5-6 as you
+            implement weight updates. This is normal and encouraged!</p>
+    </div>
+
+    <!-- Step-by-Step Guide -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            🎯 Step-by-Step Simulation Guide</h2>
+
+        <!-- Step 1 -->
+        <div
+            style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Step 1: Prepare Your Data
+                (15 minutes)</h3>
+            <ol style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;">Download the Iris dataset from Kaggle</li>
+                <li style="margin-bottom: 8px;">Create a new Google Sheet or Excel file named
+                    "ANN_Simulation_[YourName]"</li>
+                <li style="margin-bottom: 8px;">Copy the first 20 samples from the Iris dataset into your spreadsheet
+                </li>
+                <li style="margin-bottom: 8px;"><strong>Normalize the features:</strong> For each feature (sepal length,
+                    sepal width, petal length, petal width), divide each value by the maximum value in that column
+                    <ul style="margin-top: 8px; margin-bottom: 0;">
+                        <li>This scales all values between 0 and 1</li>
+                        <li>Formula example: <code
+                                style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">=A2/MAX($A$2:$A$21)</code>
+                        </li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 8px;"><strong>Encode the target:</strong> Convert flower classes to numbers
+                    <ul style="margin-top: 8px; margin-bottom: 0;">
+                        <li>Setosa = 0, Versicolor = 1, Virginica = 2</li>
+                        <li>Or use one-hot encoding: Create 3 columns with 0s and 1s</li>
+                    </ul>
+                </li>
+            </ol>
+            <p style="margin-top: 10px; background-color: #e7f3ff; padding: 10px; border-radius: 4px; color: #004085;">
+                <strong>💡 Tip:</strong> Keep a "Raw Data" sheet and a "Processed Data" sheet for easy reference</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div
+            style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+            <div
+                style="background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 10px; margin-bottom: 15px; border-radius: 3px;">
+                <p style="margin: 0; color: #856404; font-size: 13px;"><strong>📺 REFERENCE VIDEO:</strong> Watch <a
+                        href="https://www.youtube.com/watch?v=NPDcVImm9fg&list=PL_MEvh1PoBvvfL5zoIyR5Un93FGptdvtJ&index=11"
+                        style="color: #0056b3; text-decoration: none;">Video 1: Neural Networks Fundamentals</a> to
+                    understand network architecture before starting this step</p>
+            </div>
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Step 2: Design Your Network
+                (10 minutes)</h3>
+            <p style="margin-top: 0; margin-bottom: 10px;">Create a simple 3-layer network:</p>
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+                <tr style="background-color: #563d7c;">
+                    <th style="border: 1px solid #dee2e6; padding: 10px; color: #ffffff; text-align: left;">Layer</th>
+                    <th style="border: 1px solid #dee2e6; padding: 10px; color: #ffffff; text-align: left;">Neurons</th>
+                    <th style="border: 1px solid #dee2e6; padding: 10px; color: #ffffff; text-align: left;">Purpose</th>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;"><strong>Input Layer</strong></td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">4</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">4 features (sepal length, sepal width, petal
+                        length, petal width)</td>
+                </tr>
+                <tr style="background-color: #f8f9fa;">
+                    <td style="border: 1px solid #dee2e6; padding: 10px;"><strong>Hidden Layer</strong></td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">6-8</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">Learn abstract features; experiment with
+                        different sizes</td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;"><strong>Output Layer</strong></td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">3</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">3 classes (Setosa, Versicolor, Virginica)</td>
+                </tr>
+            </table>
+
+            <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 8px;">Create Sheets for Network Components:</h4>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;"><strong>"Weights_H1":</strong> 4×8 matrix of weights (input → hidden)
+                </li>
+                <li style="margin-bottom: 8px;"><strong>"Bias_H1":</strong> 8 values for hidden layer biases</li>
+                <li style="margin-bottom: 8px;"><strong>"Weights_Out":</strong> 8×3 matrix of weights (hidden → output)
+                </li>
+                <li style="margin-bottom: 8px;"><strong>"Bias_Out":</strong> 3 values for output layer biases</li>
+            </ul>
+            <p style="margin-top: 10px; background-color: #e7f3ff; padding: 10px; border-radius: 4px; color: #004085;">
+                <strong>💡 Tip:</strong> Initialize weights with small random values (e.g., between -0.5 and 0.5). You
+                can use <code
+                    style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">=RAND()-0.5</code> in Excel
+            </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div
+            style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+            <div
+                style="background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 10px; margin-bottom: 15px; border-radius: 3px;">
+                <p style="margin: 0; color: #856404; font-size: 13px;"><strong>📺 REFERENCE VIDEO:</strong> Watch <a
+                        href="https://www.youtube.com/watch?v=t3VBY9OisCo&t=284s"
+                        style="color: #0056b3; text-decoration: none;">Video 2: Forward Propagation Explained</a> to see
+                    how data flows through the network. Pay attention to how weights and inputs are multiplied!</p>
+            </div>
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Step 3: Implement Forward
+                Propagation (30 minutes)</h3>
+            <p style="margin-top: 0; margin-bottom: 10px;">This is the "thinking" phase where the network makes a
+                prediction. Create a "Forward_Pass" sheet:</p>
+
+            <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 8px;">For Each Training Sample:</h4>
+            <ol style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 12px;">
+                    <strong>Hidden Layer Activation:</strong>
+                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                        <li>Calculate: <code
+                                style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">z_hidden = (input · weights_H1) + bias_H1</code>
+                        </li>
+                        <li>Example formula: <code
+                                style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">=SUMPRODUCT($A$2:$D$2, Weights_H1!$A$1:$A$4) + Bias_H1!A1</code>
+                            (Column A holds all 4 weights for hidden neuron 1)</li>
+                        <li>Apply activation function (ReLU): <code
+                                style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">=MAX(0, z_hidden)</code>
+                        </li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 12px;">
+                    <strong>Output Layer Activation:</strong>
+                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                        <li>Calculate: <code
+                                style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">z_output = (hidden_activation · weights_Out) + bias_Out</code>
+                        </li>
+                        <li>Apply Softmax for probabilities (or sigmoid for binary)</li>
+                        <li><strong>Simplified:</strong> Just use the raw output for this simulation</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 0;">
+                    <strong>Make Prediction:</strong> The neuron with the highest output value "wins" (argmax)
+                </li>
+            </ol>
+
+            <p style="margin-top: 15px; background-color: #e7f3ff; padding: 10px; border-radius: 4px; color: #004085;">
+                <strong>💡 Tip:</strong> Create separate rows for each step: z_hidden, a_hidden, z_output, a_output,
+                prediction. This makes debugging much easier!</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div
+            style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Step 4: Calculate Loss (15
+                minutes)</h3>
+            <p style="margin-top: 0; margin-bottom: 10px;">Measure how wrong the network's prediction is:</p>
+
+            <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 8px;">Simple Mean Squared Error (MSE):</h4>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;"><strong>Formula:</strong> <code
+                        style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">Loss = (1/n) × Σ(predicted - actual)²</code>
+                </li>
+                <li style="margin-bottom: 8px;"><strong>Example:</strong> If the network predicts [0.1, 0.8, 0.2] and
+                    the true label is [0, 1, 0]:</li>
+                <li style="margin-bottom: 8px;">Loss = ((0.1-0)² + (0.8-1)² + (0.2-0)²) / 3 = (0.01 + 0.04 + 0.04) / 3 =
+                    0.03</li>
+            </ul>
+
+            <p style="margin-top: 15px; background-color: #e7f3ff; padding: 10px; border-radius: 4px; color: #004085;">
+                <strong>💡 Tip:</strong> Create a "Losses" sheet to track loss for each epoch. You should see the loss
+                decreasing over time!</p>
+        </div>
+
+        <!-- Step 5 -->
+        <div
+            style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+            <div
+                style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 12px; margin-bottom: 15px; border-radius: 3px;">
+                <p style="margin: 0; color: #004085; font-size: 13px;"><strong>🔑 CRITICAL VIDEO:</strong> Watch <a
+                        href="https://www.youtube.com/watch?v=fjfZZ6S1ad4&list=PLDs5gxU1J5CIt5kIiQLC3RBOAKnUAo412"
+                        style="color: #0056b3; text-decoration: none;">Video 3: Backpropagation Deep Dive</a>
+                    <strong>multiple times</strong> before this step. This is the hardest part! Pay special attention
+                    to:
+                <ul style="margin: 8px 0 0; padding-left: 20px; color: #004085;">
+                    <li>How error flows backward through the network</li>
+                    <li>The chain rule for calculating deltas</li>
+                    <li>How each weight gets adjusted based on its contribution to the error</li>
+                </ul>
+                </p>
+            </div>
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Step 5: Backpropagation &
+                Weight Updates (45 minutes) ⭐ MOST IMPORTANT</h3>
+            <p style="margin-top: 0; margin-bottom: 10px;"><strong>This is where the learning happens!</strong> The
+                network calculates how much each weight contributed to the error and adjusts it.</p>
+
+            <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 8px;">Simplified Backpropagation Process:</h4>
+            <ol style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 12px;">
+                    <strong>Calculate Output Layer Error (δ_output):</strong>
+                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                        <li><code
+                                style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">δ_output = predicted_output - actual_output</code>
+                        </li>
+                        <li>This tells us: "How far off were we?"</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 12px;">
+                    <strong>Calculate Hidden Layer Error (δ_hidden):</strong>
+                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                        <li><code
+                                style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">δ_hidden = (δ_output · weights_Outᵀ) × ReLU_derivative(z_hidden)</code>
+                        </li>
+                        <li>This propagates the error backward through the network</li>
+                        <li><strong>Simplified:</strong> <code
+                                style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">δ_hidden = δ_output · weights_Outᵀ</code>
+                        </li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 12px;">
+                    <strong>Update Weights (Using Gradient Descent):</strong>
+                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                        <li><code
+                                style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">new_weight = old_weight - (learning_rate × δ × activation)</code>
+                        </li>
+                        <li><strong>Learning Rate:</strong> How big the updates are (e.g., 0.01 or 0.1). Try different
+                            values!</li>
+                        <li><strong>Example:</strong> If a weight was 0.5, δ was 0.1, activation was 0.8, and
+                            learning_rate was 0.1, then: new_weight = 0.5 - (0.1 × 0.1 × 0.8) = 0.492</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 0;">
+                    <strong>Update Biases:</strong>
+                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                        <li><code
+                                style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">new_bias = old_bias - (learning_rate × δ)</code>
+                        </li>
+                    </ul>
+                </li>
+            </ol>
+
+            <p
+                style="margin-top: 15px; background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 12px; color: #856404;">
+                <strong>🔑 Key Insight:</strong> Notice how weights and biases are adjusted in the direction that
+                <strong>reduces the error</strong>. This is how the network "learns" without being explicitly
+                programmed!</p>
+        </div>
+
+        <!-- Step 6 -->
+        <div
+            style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Step 6: Complete Training
+                Loop (Iterations/Epochs) (30+ minutes)</h3>
+            <p style="margin-top: 0; margin-bottom: 10px;">Repeat Steps 3-5 for multiple epochs (iterations):</p>
+
+            <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 8px;">Training Plan:</h4>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;"><strong>Number of Epochs:</strong> 5-10 iterations through all training
+                    samples</li>
+                <li style="margin-bottom: 8px;"><strong>Batch Size:</strong> Process all 20 samples in each epoch (full
+                    batch gradient descent)</li>
+                <li style="margin-bottom: 8px;"><strong>What to Track:</strong> Record the loss for each epoch in your
+                    "Losses" sheet</li>
+            </ul>
+
+            <table style="width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 15px;">
+                <tr style="background-color: #563d7c;">
+                    <th style="border: 1px solid #dee2e6; padding: 10px; color: #ffffff; text-align: left;">Epoch</th>
+                    <th style="border: 1px solid #dee2e6; padding: 10px; color: #ffffff; text-align: left;">Average Loss
+                    </th>
+                    <th style="border: 1px solid #dee2e6; padding: 10px; color: #ffffff; text-align: left;">What's
+                        Happening?</th>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">1</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">High (random guesses)</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">Network is learning initial patterns</td>
+                </tr>
+                <tr style="background-color: #f8f9fa;">
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">3-5</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">Lower (improving)</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">Weights are refining; loss decreases</td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">10+</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">Plateaus or fluctuates</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">Overfitting or convergence reached</td>
+                </tr>
+            </table>
+
+            <p style="margin-top: 10px; background-color: #e7f3ff; padding: 10px; border-radius: 4px; color: #004085;">
+                <strong>💡 Tip:</strong> Create a simple line graph showing loss over epochs. Seeing the loss go down is
+                incredibly motivating!</p>
+        </div>
+
+        <!-- Step 7 -->
+        <div
+            style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Step 7: Test & Analyze
+                Results (20 minutes)</h3>
+            <p style="margin-top: 0; margin-bottom: 10px;">See how well your trained network performs on unseen data:
+            </p>
+
+            <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 8px;">Testing Process:</h4>
+            <ol style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;">Take 5-10 samples that your network hasn't seen during training</li>
+                <li style="margin-bottom: 8px;">Run forward propagation on each test sample using the final trained
+                    weights</li>
+                <li style="margin-bottom: 8px;">Compare predictions to actual labels</li>
+                <li style="margin-bottom: 8px;">Calculate accuracy: <code
+                        style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">Accuracy = (correct predictions / total) × 100%</code>
+                </li>
+            </ol>
+
+            <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 8px;">Analysis Questions to Document:</h4>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;">Did the loss decrease over epochs? Why or why not?</li>
+                <li style="margin-bottom: 8px;">Which flowers did the network predict correctly? Which were confused?
+                </li>
+                <li style="margin-bottom: 8px;">What would happen if you increased the learning rate? Decreased it?</li>
+                <li style="margin-bottom: 8px;">What if you used more hidden neurons? Fewer?</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Deliverables -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📋 What to Submit</h2>
+
+        <div
+            style="background-color: #e7f3ff; border: 2px solid #0056b3; border-left: 5px solid #0056b3; border-radius: 4px; padding: 20px; margin-bottom: 20px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 12px; font-size: 16px;">🔗 Google Sheets Submission (REQUIRED)</h3>
+            <p style="margin-top: 0; margin-bottom: 12px; color: #004085;"><strong>Use Google Sheets for this assignment and submit your link with proper sharing permissions.</strong></p>
+            <ol style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 10px;">Create your spreadsheet in <a href="https://sheets.google.com" style="color: #0056b3; text-decoration: none; font-weight: bold;">Google Sheets</a></li>
+                <li style="margin-bottom: 10px;">Name it: <code style="background-color: #ffffff; padding: 3px 6px; border-radius: 3px; border: 1px solid #0056b3;">ANN_Simulation_[FirstName]_[LastName]</code></li>
+                <li style="margin-bottom: 10px;"><strong>Share with EDIT access to:</strong> <code style="background-color: #ffffff; padding: 3px 6px; border-radius: 3px; border: 1px solid #0056b3; color: #d9534f; font-weight: bold;">evm@usjr.edu.ph</code></li>
+                <li style="margin-bottom: 0;">Submit the shareable link to the assignment submission portal</li>
+            </ol>
+            <p style="margin-top: 12px; margin-bottom: 0; color: #004085; font-size: 13px;"><strong>💡 How to Share:</strong> Click "Share" button → Enter <code style="background-color: #ffffff; padding: 2px 4px;">evm@usjr.edu.ph</code> → Select "Editor" access → "Share"</p>
+        </div>
+
+        <div
+            style="background-color: #f8f9fa; border-left: 4px solid #0056b3; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">Spreadsheet Contents</h3>
+            <p style="margin: 0 0 10px;"><strong>Your Google Sheet must include these tabs:</strong></p>
+            <ul style="margin-top: 0; margin-bottom: 0; padding-left: 20px;">
+                <li style="margin-bottom: 6px;">Raw Data (original 20 Iris samples)</li>
+                <li style="margin-bottom: 6px;">Processed Data (normalized features + encoded targets)</li>
+                <li style="margin-bottom: 6px;">Weights_H1, Bias_H1, Weights_Out, Bias_Out (network architecture)</li>
+                <li style="margin-bottom: 6px;">Forward_Pass (calculations for each epoch)</li>
+                <li style="margin-bottom: 6px;">Losses (loss for each epoch)</li>
+                <li style="margin-bottom: 6px;">Test_Results (predictions on unseen data)</li>
+                <li style="margin-bottom: 0;">Analysis (written reflection, at least 300 words)</li>
+            </ul>
+        </div>
+
+        <div style="background-color: #f8f9fa; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">Written Analysis (300+
+                words)</h3>
+            <p style="margin-top: 0; margin-bottom: 10px;">Include a sheet tab or embedded text that answers:</p>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;"><strong>Learning Observations:</strong> Did your network learn? How do
+                    you know?</li>
+                <li style="margin-bottom: 8px;"><strong>Architecture Choices:</strong> Why did you pick the number of
+                    hidden neurons you did?</li>
+                <li style="margin-bottom: 8px;"><strong>Training Insights:</strong> What was the hardest part to
+                    understand? Where did you struggle?</li>
+                <li style="margin-bottom: 8px;"><strong>Hyperparameter Experiments:</strong> Describe at least 2
+                    experiments you tried (different learning rate, epochs, etc.) and what happened</li>
+                <li style="margin-bottom: 8px;"><strong>Real-World Connection:</strong> How does this manual simulation
+                    help you understand how GPUs train models on millions of samples?</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Grading Rubric -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            ⭐ Grading Rubric (100 points)</h2>
+
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr style="background-color: #563d7c;">
+                <th style="border: 1px solid #dee2e6; padding: 12px; color: #ffffff; text-align: left;">Criteria</th>
+                <th style="border: 1px solid #dee2e6; padding: 12px; color: #ffffff; text-align: center;">Points</th>
+                <th style="border: 1px solid #dee2e6; padding: 12px; color: #ffffff; text-align: left;">What We're
+                    Looking For</th>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Data Preparation</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px; text-align: center;">10</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Correct normalization and encoding; organized
+                    sheets</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Network Architecture</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px; text-align: center;">15</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Clear weight/bias sheets; sensible neuron count;
+                    documented choices</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Forward Propagation</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px; text-align: center;">20</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Correct formulas; proper activation functions;
+                    clear calculations</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Backpropagation</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px; text-align: center;">20</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Correct error calculations; proper weight updates;
+                    evidence of learning</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Loss Tracking</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px; text-align: center;">10</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Loss calculated correctly; visible decrease over
+                    epochs</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Testing & Accuracy</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px; text-align: center;">10</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Test predictions computed; accuracy calculated;
+                    reasonable results for small dataset</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Written Analysis</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px; text-align: center;">15</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Thoughtful reflection; 300+ words; demonstrates
+                    understanding; experiments documented</td>
+            </tr>
+        </table>
+
+        <p style="margin-top: 20px; margin-bottom: 0; padding-top: 15px; border-top: 1px solid #dee2e6; color: #666;">
+            <strong>Note:</strong> <em>Accuracy is NOT graded!</em> We're evaluating your understanding of the process
+            and the quality of your work, not how well your network performs.</p>
+    </div>
+
+    <!-- FAQ -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            ❓ Frequently Asked Questions</h2>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: Do I have to use all 150 Iris samples?
+            </h3>
+            <p style="margin: 0; color: #666;">No! We recommend starting with 10-20 samples. More samples = more
+                calculations in your spreadsheet. The point is understanding the process, not having a production-ready
+                model.</p>
+        </div>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: My loss isn't decreasing. What did I do
+                wrong?</h3>
+            <p style="margin: 0; color: #666;">Check these common issues: (1) Learning rate too high or too low (try
+                0.01 or 0.1), (2) Weight initialization wrong (use random values, not zeros), (3) Formulas have errors
+                (double-check SUMPRODUCT and delta calculations), (4) Not all weights being updated (ensure you're
+                updating both layers).</p>
+        </div>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: Should I use softmax or sigmoid or
+                something else?</h3>
+            <p style="margin: 0; color: #666;">For this simulation, keep it simple! You can skip fancy activation
+                functions for the output layer. Just use the raw output values and pick the highest one as your
+                prediction. If you want to challenge yourself, try softmax (converts outputs to probabilities that sum
+                to 1).</p>
+        </div>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: How many epochs should I run?</h3>
+            <p style="margin: 0; color: #666;">Start with 5-10 epochs. If loss is still decreasing significantly, try
+                20. If it's flat or going up, you might be overfitting. The sweet spot is when loss stops improving
+                noticeably.</p>
+        </div>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: This is a lot of manual work. Why not just
+                write Python code?</h3>
+            <p style="margin: 0; color: #666;">Great question! By doing this manually, you see every single number
+                change. When you use a library like TensorFlow, thousands of these calculations happen invisibly. This
+                spreadsheet version makes the "magic" tangible and helps you truly understand what's happening under the
+                hood.</p>
+        </div>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: I watched the videos but I'm still
+                confused. What should I do?</h3>
+            <p style="margin: 0; color: #666;">This is completely normal! The videos cover abstract concepts that are
+                hard to grasp at first. Strategy: (1) Watch the relevant video again, (2) Pause and try to implement
+                what you saw, (3) If stuck, watch the video one more time focusing on that specific part, (4) Ask your
+                teacher or classmates for help. Understanding comes through repetition.</p>
+        </div>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: The videos use different notation than
+                your instructions. Why?</h3>
+            <p style="margin: 0; color: #666;">Great observation! Math textbooks and YouTube videos often use different
+                notation (z vs. a, w vs. W, etc.). Don't get hung up on the exact symbols. Focus on the
+                <strong>concept</strong> - what the calculation is doing, not what it's called. Our instructions use
+                practical spreadsheet notation; the videos use mathematical notation. Both are correct!</p>
+        </div>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: How do I translate what the videos show
+                into spreadsheet formulas?</h3>
+            <p style="margin: 0; color: #666;">The key is recognizing patterns: (1) When video shows "matrix
+                multiplication," use SUMPRODUCT in Excel, (2) When video shows "element-wise operations," create
+                separate rows for each, (3) When video shows "loop over epochs," copy your formulas down.</p>
+        </div>
+
+        <div style="margin-bottom: 0; padding-bottom: 0;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: Video 3 is really hard. Should I keep
+                rewatching it?</h3>
+            <p style="margin: 0; color: #666;">YES! Backpropagation is genuinely difficult. Even experienced data
+                scientists found it confusing the first time. Watch it 2-3 times, and especially rewatch specific
+                sections as you code. When you see your loss decrease for the first time, everything will click into
+                place. That "aha" moment is worth it!</p>
+        </div>
+    </div>
+
+    <!-- Tips for Success -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            💪 Tips for Success</h2>
+
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Keep It Simple First</h3>
+            <p style="margin: 0; color: #004085;">Start with just 1 sample to verify your forward and backward pass
+                logic. Then add more samples once you're confident. It's easier to debug 1 row than 20!</p>
+        </div>
+
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Use Helpful Formulas</h3>
+            <p style="margin: 0; color: #004085;">Google Sheets and Excel formulas like SUMPRODUCT, MAX, and ABS are
+                your friends. Learn them! Also: Absolute references ($A$1) vs. relative references (A1) are critical for
+                copying formulas.</p>
+        </div>
+
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Color-Code Your Sheets</h3>
+            <p style="margin: 0; color: #004085;">Use different colors for input values (blue), weights (green),
+                activations (yellow), errors (red), etc. Makes it much easier to follow the flow visually.</p>
+        </div>
+
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Document as You Go</h3>
+            <p style="margin: 0; color: #004085;">Write comments in cells explaining what each calculation does. Future
+                you (and your grader) will be grateful! Use cell comments (right-click → Insert Comment in
+                Excel/Sheets).</p>
+        </div>
+
+        <div style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Don't Skip the Analysis
+            </h3>
+            <p style="margin: 0; color: #004085;">The written reflection is where you prove you understand what
+                happened. Take time to think deeply about your results and what they mean.</p>
+        </div>
+    </div>
+
+    <!-- Final Thoughts -->
+    <div
+        style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 8px; padding: 25px; text-align: center;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 22px;">🚀 Final Thoughts</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.8;">You're about to do something most people never do:
+            manually train a neural network. This is hard, tedious work—and that's exactly why it's valuable! Every
+            machine learning engineer started here, understanding the fundamentals before using frameworks.</p>
+        <p style="margin-top: 15px; margin-bottom: 0; font-size: 14px; color: #0056b3;"><strong>Remember: The goal is
+                understanding, not perfection. Have fun with it! 🎓</strong></p>
+    </div>
+
+</div>

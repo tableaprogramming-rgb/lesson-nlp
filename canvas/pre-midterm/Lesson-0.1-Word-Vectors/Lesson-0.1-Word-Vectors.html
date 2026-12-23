@@ -1,0 +1,196 @@
+<div
+    style="max-width: 900px; margin: 20px auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f8f9fa; padding: 20px; border-radius: 10px;">
+
+    <!-- Header Banner -->
+    <div
+        style="background-color: #563d7c; color: #ffffff; padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: 0.5px;">Lesson 0.1: Word Vectors & Embeddings</h1>
+        <p style="margin: 10px 0 0; font-size: 18px; opacity: 0.9;">How Machines Learn What Words Mean</p>
+        <p style="margin: 10px 0 0; font-size: 14px; opacity: 0.85; font-style: italic;">Based on Stanford University's CS224N: Natural Language Processing with Deep Learning</p>
+    </div>
+
+    <!-- Overview Section -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📖 Overview</h2>
+        <p style="margin: 0; color: #666; line-height: 1.8;">
+            Before we can talk about Transformers, attention, or Large Language Models, we need to answer a much more basic question: how does a computer represent the <em>meaning</em> of a word? Computers only understand numbers, so somehow we have to turn words like "cat," "dog," and "king" into numerical vectors—and we want those vectors to actually capture meaning, so that "cat" and "dog" end up mathematically closer together than "cat" and "airplane." This lecture introduces <strong>word vectors (word embeddings)</strong> and the classic <strong>word2vec</strong> algorithm, which learns these representations directly from raw text. This is the conceptual bedrock for everything that follows in this course: every Transformer, every LLM, and every embedding model builds on the same core idea introduced here.
+        </p>
+    </div>
+
+    <!-- Learning Objectives -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            🎯 Learning Objectives</h2>
+        <p style="margin-bottom: 15px;">By completing this lesson, you will:</p>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Understand Why We Need Word Vectors:</strong> Learn why naive representations like one-hot encoding fail to capture meaning, and why we need dense, learned representations instead</li>
+            <li style="margin-bottom: 10px;"><strong>Grasp the Distributional Hypothesis:</strong> Understand the core linguistic idea that "you shall know a word by the company it keeps"—that meaning comes from context</li>
+            <li style="margin-bottom: 10px;"><strong>Learn How word2vec Works:</strong> Follow the Skip-gram model as it predicts context words from a center word, and see how this simple prediction task produces rich semantic representations</li>
+            <li style="margin-bottom: 10px;"><strong>Explore Embedding Spaces:</strong> Discover how word vectors capture relationships and analogies (e.g., king − man + woman ≈ queen) geometrically in high-dimensional space</li>
+            <li style="margin-bottom: 0;"><strong>Connect to the Bigger Picture:</strong> See how these foundational embeddings evolved into the contextual embeddings used inside modern Transformer architectures</li>
+        </ul>
+    </div>
+
+    <!-- Key Concepts -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            💡 Key Concepts You'll Learn</h2>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Why We Need Word Vectors</h3>
+            <p style="margin: 0; color: #004085;">Naive symbolic representations like one-hot encodings treat every word as an isolated, unrelated symbol—"cat" and "dog" are mathematically just as different as "cat" and "airplane." One-hot vectors also have no notion of similarity built in and scale terribly with vocabulary size. We need dense vectors that place semantically related words near each other in space.</p>
+        </div>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Distributional Similarity</h3>
+            <p style="margin: 0; color: #004085;">The guiding principle behind word2vec: "you shall know a word by the company it keeps." A word's meaning is defined by the contexts it repeatedly appears in. Instead of hand-coding definitions, the model learns meaning statistically by observing which words tend to co-occur across millions of real sentences.</p>
+        </div>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">The Word2Vec Skip-gram Architecture</h3>
+            <p style="margin: 0; color: #004085;">Introduced by Google in 2013, Skip-gram trains a model to predict surrounding context words given a center word, using dense vectors and a negative log-likelihood objective. Interestingly, each word actually learns <strong>two</strong> vectors during training—one for when it acts as the center word (V) and one for when it acts as a context word (U)—and gradient descent with the chain rule and backpropagation is used to update both sets of vectors until they capture meaningful structure.</p>
+        </div>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">From Static Embeddings to Transformers</h3>
+            <p style="margin: 0; color: #004085;">word2vec produces one fixed vector per word, regardless of context—the word "bank" gets the same vector in "river bank" and "bank account." Researchers even explored combining these static vectors into sentence embeddings via weighted averaging and PCA, but that still doesn't solve the core limitation. This exact problem is what motivates the contextual embeddings you'll learn about in Lesson 1: Introduction to Transformers.</p>
+        </div>
+    </div>
+
+    <!-- Lecture Outline -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📍 Lecture Timeline</h2>
+        <p style="margin-top: 0; margin-bottom: 15px; color: #666;">The video begins at <strong>14:02</strong>. Use these timestamps to jump to specific topics while watching:</p>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:09:06 - 0:11:43</strong> - Limitations of Symbolic Representations</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Why one-hot encodings fail to capture word relationships—every word looks equally "different" from every other word, with no built-in notion of similarity</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:13:46 - 0:15:36</strong> - Distributional Similarity</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">The core idea that a word's meaning comes from its context: "you shall know a word by the company it keeps"</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:22:25 - 0:30:12</strong> - The Word2Vec Skip-gram Model</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Introduced by Google in 2013: predicting context words from a center word using dense vectors and a negative log-likelihood objective</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:34:33 - 0:35:30</strong> - The Two-Vector System</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Why every word actually learns two separate vectors during training—one as a center word (V) and one as a context word (U)</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:42:39 - 0:46:57</strong> - Sentence Embeddings Research</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Early approaches to combining individual word vectors into sentence-level representations using weighted averaging and PCA</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:47:18 - 0:51:39 & 1:13:12 - 1:13:42</strong> - Optimization via Gradient Descent</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">How the chain rule and backpropagation are used to compute gradients and update the word vectors so they gradually capture meaningful structure</p>
+        </div>
+    </div>
+
+    <!-- Resources & Materials -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📚 Resources & Materials</h2>
+
+        <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">📺 Primary Resource: Lecture Video</h3>
+        <div
+            style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 6px; padding: 15px; margin-bottom: 20px;">
+            <p style="margin: 8px 0; color: #333;"><strong>Watch:</strong> <a
+                    href="https://www.youtube.com/watch?v=ERibwqs9p38&t=842s"
+                    style="color: #0056b3; text-decoration: none; font-weight: bold;">Word Vector Representations: word2vec (starts at 14:02)</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>Segment Duration:</strong> ~65-70 minutes (from the 14:02 mark to the end)</p>
+            <p style="margin: 8px 0; color: #004085;"><strong>Instructor:</strong> Christopher Manning</p>
+            <p style="margin: 8px 0; color: #666;"><strong>Source:</strong> <a href="http://web.stanford.edu/class/cs224n/" style="color: #0056b3; text-decoration: none; font-weight: bold;">Stanford University CS224N: Natural Language Processing with Deep Learning</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>What you'll learn:</strong> Why words need numerical representations, the distributional hypothesis, and how the word2vec algorithm learns semantic word vectors from raw text</p>
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 10px; font-size: 16px;">💡 How to Get the Most from This Lecture</h3>
+        <ul style="margin: 0 0 20px; padding-left: 20px;">
+            <li style="margin-bottom: 8px;">Make sure to start the video at the <strong>14:02</strong> timestamp linked above—the segment before this covers course logistics that aren't part of this lesson</li>
+            <li style="margin-bottom: 8px;">Don't worry about memorizing the math on the first pass. Focus on building intuition: words that show up in similar contexts should end up with similar vectors</li>
+            <li style="margin-bottom: 8px;">Pause around the two-vector explanation (0:34:33) and make sure you understand why each word needs a separate "center" and "context" vector</li>
+            <li style="margin-bottom: 0;">If the phrase "distributional hypothesis" is new to you, rewind and rewatch that section—it's the single idea the entire lesson is built on</li>
+        </ul>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 10px; font-size: 16px;">📖 Recommended Readings</h3>
+        <p style="margin: 0 0 15px; color: #666;">Deepen your understanding of word vectors with these carefully selected readings. Start with the McCormick blog post for an accessible walkthrough, then move to the research papers for deeper insights:</p>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 12px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>1. Word2vec Explained: Deriving Mikolov et al.'s Negative-Sampling Word-Embedding Method</strong></p>
+            <p style="margin: 0 0 8px; color: #666;"><a href="http://mccormickml.com/2016/04/19/word2vec-tutorial-the-skip-gram-model/" style="color: #0056b3; text-decoration: none; font-weight: bold;">Read the Blog Post by Chris McCormick</a></p>
+            <p style="margin: 0; color: #666; font-size: 13px;"><strong>Why:</strong> An excellent intuitive explanation of the Skip-gram model with clear diagrams. This blog post makes the math accessible and is perfect for building intuition before diving into the papers.</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 12px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>2. A Simple But Tough-to-Beat Baseline for Sentence Embeddings</strong></p>
+            <p style="margin: 0 0 8px; color: #666;"><a href="448_a_simple_but_tough_to_beat_bas.pdf" style="color: #0056b3; text-decoration: none; font-weight: bold;">Download PDF</a> — Arora et al., 2017</p>
+            <p style="margin: 0; color: #666; font-size: 13px;"><strong>Why:</strong> Shows how to combine word vectors into sentence-level representations using weighted averaging and simple PCA—exactly the research direction mentioned in the video at 0:42:39.</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 12px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>3. Distributed Representations of Words and Phrases and Their Compositionality</strong></p>
+            <p style="margin: 0 0 8px; color: #666;"><a href="NIPS-2013-distributed-representations-of-words-and-phrases-and-their-compositionality-Paper.pdf" style="color: #0056b3; text-decoration: none; font-weight: bold;">Download PDF</a> — Mikolov et al., NIPS 2013</p>
+            <p style="margin: 0; color: #666; font-size: 13px;"><strong>Why:</strong> The seminal word2vec paper that introduced the Skip-gram model. This is the official source material—relatively readable for a research paper, especially the motivation and approach sections.</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>4. Efficient Estimation of Word Representations in Vector Space</strong></p>
+            <p style="margin: 0 0 8px; color: #666;"><a href="1301.3781v3.pdf" style="color: #0056b3; text-decoration: none; font-weight: bold;">Download PDF</a> — Mikolov et al., arXiv 2013</p>
+            <p style="margin: 0; color: #666; font-size: 13px;"><strong>Why:</strong> The original word2vec preprint with additional technical depth on the Skip-gram and CBOW models. This version includes more detail on the optimization and negative sampling techniques.</p>
+        </div>
+    </div>
+
+    <!-- Important Note -->
+    <div
+        style="background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+        <p style="margin: 0; color: #856404;"><strong>📌 Important Note:</strong> This lesson comes <em>before</em> Lesson 1: Introduction to Transformers for a reason—word vectors are the foundation that everything else in this course is built on. You don't need to master the underlying math of word2vec's objective function to move forward, but you should walk away with a solid intuition for what a word vector <em>is</em> and why "similar words get similar vectors." That intuition will make the embeddings section of Lesson 1 click much faster.</p>
+    </div>
+
+    <!-- Next Steps -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            🚀 What to Do Next</h2>
+        <ol style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 12px;"><strong>Watch the Lecture:</strong> Set aside about 70 minutes and watch from the 14:02 timestamp to the end, using the timeline above to navigate</li>
+            <li style="margin-bottom: 12px;"><strong>Take Notes:</strong> Write down the distributional hypothesis in your own words, and sketch what you think an embedding space "looks like"</li>
+            <li style="margin-bottom: 12px;"><strong>Try a Mental Example:</strong> Pick three words (e.g., "happy," "joyful," "car") and reason about which two should be closer together in vector space, and why</li>
+            <li style="margin-bottom: 12px;"><strong>Trace the Two-Vector System:</strong> Revisit the 0:34:33 segment and make sure you can explain why each word ends up with both a center vector (V) and a context vector (U)</li>
+            <li style="margin-bottom: 0;"><strong>Move On to Lesson 1:</strong> Once you're comfortable with what a word vector is and why it captures meaning, you're ready for Lesson 1: Introduction to Transformers, where these ideas get extended into contextual embeddings and attention</li>
+        </ol>
+    </div>
+
+    <!-- Final Encouragement -->
+    <div
+        style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 8px; padding: 25px; text-align: center;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 20px;">Every Great Model Starts with a Great Representation! 🚀</h2>
+        <p style="margin: 0; color: #004085; font-size: 14px;">Word vectors might seem like a small idea, but they're the spark that ignited the deep learning revolution in NLP. Every embedding inside GPT, Claude, and every other modern language model traces its lineage back to the ideas you're learning right now. Take your time with this one—it pays off for the rest of the course.</p>
+    </div>
+
+    <!-- Attribution Footer -->
+    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #dee2e6; text-align: center;">
+        <p style="margin: 0; color: #999; font-size: 12px;">
+            <strong>Attribution:</strong> This lesson is based on content from <a href="http://web.stanford.edu/class/cs224n/" style="color: #0056b3; text-decoration: none;">Stanford University's CS224N: Natural Language Processing with Deep Learning</a> course, taught by Christopher Manning. Used for educational purposes.
+        </p>
+    </div>
+
+</div>

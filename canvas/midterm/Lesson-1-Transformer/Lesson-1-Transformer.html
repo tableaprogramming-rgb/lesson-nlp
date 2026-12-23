@@ -1,0 +1,163 @@
+<div
+    style="max-width: 900px; margin: 20px auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f8f9fa; padding: 20px; border-radius: 10px;">
+
+    <!-- Header Banner -->
+    <div
+        style="background-color: #563d7c; color: #ffffff; padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: 0.5px;">Midterm - Lesson 1: Introduction to Transformers</h1>
+        <p style="margin: 10px 0 0; font-size: 18px; opacity: 0.9;">Foundations of NLP and the Transformer Architecture</p>
+        <p style="margin: 10px 0 0; font-size: 14px; opacity: 0.85; font-style: italic;">Based on Stanford University's CME 295 Course</p>
+    </div>
+
+    <!-- Overview Section -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📖 Overview</h2>
+        <p style="margin: 0; color: #666; line-height: 1.8;">
+            This lecture provides a comprehensive introduction to Natural Language Processing (NLP) and the foundational Transformer architecture that powers modern Large Language Models. You'll start with the basics of NLP tasks and tokenization, then progress through embeddings and sequence modeling, and finally explore the revolutionary Transformer architecture with its attention mechanisms. The lecture concludes with a detailed step-by-step example showing how text flows through a real NLP system.
+        </p>
+    </div>
+
+    <!-- Learning Objectives -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            🎯 Learning Objectives</h2>
+        <p style="margin-bottom: 15px;">By completing this lesson, you will:</p>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Understand NLP Fundamentals:</strong> Learn the core tasks of NLP (classification, structured extraction, and generation) and how they're applied in real-world systems</li>
+            <li style="margin-bottom: 10px;"><strong>Master Tokenization & Embeddings:</strong> Understand how text is broken into tokens and converted into meaningful numerical vectors that machines can process</li>
+            <li style="margin-bottom: 10px;"><strong>Grasp the Transformer Architecture:</strong> Learn how attention mechanisms and self-attention solve the limitations of previous sequence models like RNNs and LSTMs</li>
+            <li style="margin-bottom: 10px;"><strong>See It in Action:</strong> Follow a detailed walkthrough of how text flows through tokenization, embedding, and encoding/decoding in a real NLP system</li>
+        </ul>
+    </div>
+
+    <!-- Key Concepts -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            💡 Key Concepts You'll Learn</h2>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Tokenization & Embeddings</h3>
+            <p style="margin: 0; color: #004085;">Text must be converted into numbers before a neural network can process it. You'll learn how tokenization breaks text into chunks and how embeddings convert those tokens into meaningful numerical representations (vectors) that capture semantic meaning.</p>
+        </div>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Sequence Modeling: RNNs to Transformers</h3>
+            <p style="margin: 0; color: #004085;">Traditional sequence models like RNNs and LSTMs process text word-by-word in order, which causes long-range dependencies to fade (vanishing gradient problem). Transformers solve this by processing all tokens at once using attention mechanisms.</p>
+        </div>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Attention & Self-Attention</h3>
+            <p style="margin: 0; color: #004085;">The revolutionary breakthrough of Transformers. Attention mechanisms allow the model to dynamically focus on relevant parts of the input. Self-attention lets tokens "look at" all other tokens simultaneously, enabling the model to learn long-range relationships directly.</p>
+        </div>
+    </div>
+
+    <!-- Lecture Outline -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📍 Lecture Timeline</h2>
+        <p style="margin-top: 0; margin-bottom: 15px; color: #666;">Use these timestamps to jump to specific topics while watching the video:</p>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:00:00 - 0:09:40</strong> - Introduction & Logistics</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Instructors introduce themselves and course structure</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:09:40 - 0:22:57</strong> - NLP Overview & Core Tasks</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Definition of NLP and its main tasks: classification, structured extraction, and generation</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:22:57 - 0:53:23</strong> - Tokenization & Word Representation</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Breaking text into tokens (0:22:57), converting to embeddings (0:30:28), and learning embeddings with Word2vec (0:37:41)</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:53:23 - 1:06:47</strong> - Sequence Modeling (RNNs & LSTMs)</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Sequential processing of text, understanding the vanishing gradient problem, and why we needed a better approach</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>1:06:47 - 1:29:53</strong> - The Transformer Architecture</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Attention mechanism (1:06:47), self-attention (1:08:50), and detailed breakdown of encoder/decoder stacks (1:13:53)</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>1:29:53 - End</strong> - Detailed Example Walkthrough</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Step-by-step demonstration of tokenization, embedding, and encoding/decoding for machine translation (1:30:10)</p>
+        </div>
+    </div>
+
+    <!-- Resources & Materials -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📚 Resources & Materials</h2>
+
+        <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">📺 Primary Resource: Lecture Video</h3>
+        <div
+            style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 6px; padding: 15px; margin-bottom: 20px;">
+            <p style="margin: 8px 0; color: #333;"><strong>Watch:</strong> <a
+                    href="https://www.youtube.com/watch?v=Ub3GoFaUcds&t=1823s"
+                    style="color: #0056b3; text-decoration: none; font-weight: bold;">Transformers and Large Language Models (Full Lecture)</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>Duration:</strong> ~1.5 hours</p>
+            <p style="margin: 8px 0; color: #004085;"><strong>Instructors:</strong> Afshine Amidi & Shervine Amidi</p>
+            <p style="margin: 8px 0; color: #666;"><strong>Source:</strong> <a href="https://cme295.stanford.edu/syllabus/" style="color: #0056b3; text-decoration: none; font-weight: bold;">Stanford University CME 295 Course</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>What you'll learn:</strong> Complete introduction to NLP, tokenization, embeddings, RNNs, and the Transformer architecture with a detailed walkthrough example</p>
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 10px; font-size: 16px;">💡 How to Get the Most from This Lecture</h3>
+        <ul style="margin: 0 0 20px; padding-left: 20px;">
+            <li style="margin-bottom: 8px;">Watch the video in one sitting if possible, or break it into sections using the timestamps above</li>
+            <li style="margin-bottom: 8px;">Take notes on key concepts, especially the attention mechanism and self-attention sections</li>
+            <li style="margin-bottom: 8px;">Pause at the detailed example (1:29:53) and try to understand each step before the instructors explain it</li>
+            <li style="margin-bottom: 0;">Watch the Transformer architecture section (1:06:47 - 1:29:53) a second time—it's the most important part</li>
+        </ul>
+    </div>
+
+    <!-- Important Note -->
+    <div
+        style="background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+        <p style="margin: 0; color: #856404;"><strong>📌 Important Note:</strong> This is a foundational lecture covering a lot of ground in ~90 minutes. Don't worry if everything doesn't click immediately—that's normal! The concepts build on each other, and they'll make more sense as you work through assignments and code examples.</p>
+    </div>
+
+    <!-- Next Steps -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            🚀 What to Do Next</h2>
+        <ol style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 12px;"><strong>Watch the Lecture:</strong> Set aside ~90 minutes and watch the full video, or break it into sections using the timestamps</li>
+            <li style="margin-bottom: 12px;"><strong>Take Notes:</strong> Jot down key concepts and any questions that come up</li>
+            <li style="margin-bottom: 12px;"><strong>Rewatch Key Sections:</strong> The Transformer architecture and self-attention sections are crucial—watch them again if needed</li>
+            <li style="margin-bottom: 12px;"><strong>Review the Example:</strong> Study the detailed walkthrough at the end (1:29:53) carefully</li>
+            <li style="margin-bottom: 0;"><strong>Get Ready for Assignments:</strong> Check the assignments folder for hands-on exercises related to this lesson</li>
+        </ol>
+    </div>
+
+    <!-- Final Encouragement -->
+    <div
+        style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 8px; padding: 25px; text-align: center;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 20px;">You're Starting an Amazing Journey! 🚀</h2>
+        <p style="margin: 0; color: #004085; font-size: 14px;">Understanding Transformers is the foundation for everything in modern NLP and LLMs. The concepts in this lesson will unlock how GPT, Claude, and other large language models actually work. Stick with it!</p>
+    </div>
+
+    <!-- Attribution Footer -->
+    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #dee2e6; text-align: center;">
+        <p style="margin: 0; color: #999; font-size: 12px;">
+            <strong>Attribution:</strong> This lesson is based on content from <a href="https://cme295.stanford.edu/syllabus/" style="color: #0056b3; text-decoration: none;">Stanford University's CME 295: Large Language Models</a> course, taught by Afshine Amidi and Shervine Amidi. Used for educational purposes.
+        </p>
+    </div>
+
+</div>

@@ -1,0 +1,554 @@
+<div style="max-width: 900px; margin: 20px auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f8f9fa; padding: 20px;">
+
+    <!-- Banner -->
+    <div style="background: linear-gradient(135deg, #563d7c 0%, #0056b3 100%); color: white; padding: 40px 30px; border-radius: 8px; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); text-align: center;">
+        <h1 style="font-size: 32px; margin-bottom: 10px; font-weight: 600;">🔬 Methodology Section Revision Guide</h1>
+        <p style="font-size: 16px; opacity: 0.95; margin: 0;">Refine Your NLP Project Draft for IEEE Publishable Quality</p>
+    </div>
+
+    <!-- Overview -->
+    <div style="background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2 style="color: #563d7c; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; margin-bottom: 20px; font-size: 24px; margin-top: 0;">📌 About This Guide</h2>
+
+        <p>Your draft has introduced a valuable NLP project. Now it's time to strengthen the <strong>Methodology section</strong>—the heart of your paper. This section must explain HOW you'll solve the problem with such clarity that another researcher could replicate your work.</p>
+
+        <div style="border-radius: 4px; padding: 15px; margin-bottom: 20px; border-left: 4px solid; background-color: #f0f4ff; border-left-color: #0056b3; color: #0056b3;">
+            <strong>Key Insight:</strong> Methodology differs significantly depending on whether you're using <strong>classical NLP</strong> (rule-based, statistical models) or <strong>neural network approaches</strong> (deep learning, transformers). This guide shows you the distinct paths.
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">What This Guide Covers:</h3>
+        <ul style="margin-left: 20px; margin-bottom: 15px;">
+            <li style="margin-bottom: 8px;">How to structure methodology differently for <strong>classical vs. neural approaches</strong></li>
+            <li style="margin-bottom: 8px;">Finding and describing <strong>real, existing datasets</strong> (no synthetic data)</li>
+            <li style="margin-bottom: 8px;">Writing <strong>algorithmic descriptions</strong> (not code) for IEEE format</li>
+            <li style="margin-bottom: 8px;">Implementing <strong>comprehensive evaluation metrics</strong> beyond simple accuracy</li>
+            <li style="margin-bottom: 8px;">Common weaknesses in existing drafts and how to fix them</li>
+            <li style="margin-bottom: 8px;">A revision checklist to verify completeness</li>
+        </ul>
+    </div>
+
+    <!-- Two-Part Requirement: Diagram + Text -->
+    <div style="background: white; border: 2px solid #28a745; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        <h2 style="color: #28a745; border-bottom: 2px solid #28a745; padding-bottom: 10px; margin-bottom: 20px; font-size: 24px; margin-top: 0;">📊 REQUIRED: Diagram + Text Presentation</h2>
+
+        <p style="font-size: 15px; line-height: 1.8; margin-bottom: 15px;"><strong>Your Conceptual Framework / Methodology section MUST include TWO complementary presentations:</strong></p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+            <!-- Diagram Part -->
+            <div style="background-color: #f8f9fa; border-left: 4px solid #0056b3; padding: 15px; border-radius: 6px;">
+                <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">📈 Part 1: Visual Diagram</h3>
+                <p style="font-size: 13px; margin-bottom: 10px;">A visual representation showing:</p>
+                <ul style="margin: 0 0 0 20px; font-size: 13px;">
+                    <li>Data flow (input → processing → output)</li>
+                    <li>All major processing steps</li>
+                    <li>Model components and their interactions</li>
+                    <li>Decision points (if applicable)</li>
+                </ul>
+            </div>
+
+            <!-- Text Part -->
+            <div style="background-color: #f8f9fa; border-left: 4px solid #28a745; padding: 15px; border-radius: 6px;">
+                <h3 style="color: #28a745; margin-top: 0; margin-bottom: 10px; font-size: 16px;">📝 Part 2: Text Explanation</h3>
+                <p style="font-size: 13px; margin-bottom: 10px;">Written paragraphs describing:</p>
+                <ul style="margin: 0 0 0 20px; font-size: 13px;">
+                    <li>Dataset selection and preprocessing</li>
+                    <li>Feature engineering approaches</li>
+                    <li>Model architecture and justification</li>
+                    <li>Training and evaluation methods</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 15px; border-radius: 4px;">
+            <p style="margin: 0 0 10px 0;"><strong>📌 For creating your DIAGRAM, refer to:</strong></p>
+            <p style="margin: 0 0 10px 0;">
+                <a href="https://tableaprogramming-rgb.github.io/methodology-diagram-guide/index.html" target="_blank" style="color: #28a745; text-decoration: none; font-weight: bold; font-size: 15px;">
+                    → Open Methodology Diagram Guide →
+                </a>
+            </p>
+            <p style="font-size: 13px; margin: 0; color: #555;">
+                This guide provides step-by-step instructions, real examples (classical NLP, BERT, LSTM), design best practices, and a checklist to ensure your diagram is publication-ready.
+            </p>
+        </div>
+
+        <p style="font-size: 13px; color: #666; margin-top: 15px; margin-bottom: 0;"><strong>Together:</strong> Diagram + Text creates a complete, professional methodology section that is both visually clear and technically detailed.</p>
+    </div>
+
+    <!-- Section 1: Two Paths -->
+    <div style="background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2 style="color: #563d7c; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; margin-bottom: 20px; font-size: 24px; margin-top: 0;">1️⃣ Classical vs. Neural: Two Different Methodologies</h2>
+
+        <div style="border-radius: 4px; padding: 15px; margin-bottom: 20px; border-left: 4px solid; background-color: #f0f4ff; border-left-color: #0056b3; color: #0056b3;">
+            <strong>Critical Distinction:</strong> Classical and neural approaches differ in architecture, hyperparameters, and evaluation. Your methodology must reflect these differences.
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 13px;">
+            <tr style="background-color: #563d7c;">
+                <th style="padding: 12px; border: 1px solid #dee2e6; text-align: left; color: white; font-weight: 600;">Aspect</th>
+                <th style="padding: 12px; border: 1px solid #dee2e6; text-align: left; color: white; font-weight: 600;">Classical NLP (e.g., Naive Bayes, SVM, Logistic Regression)</th>
+                <th style="padding: 12px; border: 1px solid #dee2e6; text-align: left; color: white; font-weight: 600;">Neural Networks (e.g., LSTM, BERT, Transformer)</th>
+            </tr>
+            <tr>
+                <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>Feature Engineering</strong></td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">Explicit: TF-IDF, word counts, n-grams, POS tags</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">Learned: embeddings (Word2Vec, GloVe, BERT)</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>Model Hyperparameters</strong></td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">Fewer, simpler (kernel type, regularization C, penalty)</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">Many (learning rate, batch size, epochs, dropout, attention heads)</td>
+            </tr>
+            <tr>
+                <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>Training Process</strong></td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">Single-pass or iterative; closed-form solutions possible</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">Gradient descent, backpropagation, multiple epochs</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>Architecture Description</strong></td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">Algorithm (e.g., "We use Multinomial Naive Bayes with Laplace smoothing")</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">Network structure (layers, activation functions, dimensionality)</td>
+            </tr>
+            <tr>
+                <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>Regularization</strong></td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">L1/L2 penalties, smoothing constants</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">Dropout, batch normalization, weight decay</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>Typical Metrics</strong></td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">Accuracy, Precision, Recall, F1-score, AUC</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">All above + training/validation curves, learning rate schedules</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Section 2: Classical Path -->
+    <div style="background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2 style="color: #563d7c; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; margin-bottom: 20px; font-size: 24px; margin-top: 0;">2️⃣ Classical NLP Methodology Structure</h2>
+
+        <p>If using classical ML (Naive Bayes, SVM, Logistic Regression, Decision Trees, etc.):</p>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">Subsection 1: Feature Engineering & Representation</h3>
+        <div style="background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; padding: 15px; margin: 15px 0; font-size: 13px;">
+            <strong>What to describe:</strong>
+            <ul style="margin: 10px 0 0 20px;">
+                <li>Text preprocessing steps (tokenization, lemmatization, lowercase, stop-word removal)</li>
+                <li>Feature extraction method (TF-IDF, word counts, n-grams, custom features)</li>
+                <li>Feature dimensionality and selection (if applicable)</li>
+                <li>Any domain-specific features (e.g., sentiment lexicons, special markers)</li>
+            </ul>
+        </div>
+
+        <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 12px; margin: 10px 0; border-radius: 4px;">
+            <strong>✅ Strong Example:</strong><br>
+            "Text preprocessing includes: (1) lowercasing all input, (2) tokenization using NLTK, (3) removal of English stop words from NLTK's standard list, and (4) lemmatization using WordNet. Features are extracted using TF-IDF (Term Frequency-Inverse Document Frequency) with a maximum of 5,000 features, minimum document frequency of 2, and maximum document frequency of 0.95 (to exclude very common terms). We additionally include a custom binary feature indicating presence of exclamation marks or question marks, as these are emotionally significant. The final feature vector has dimensionality 5,001."
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">Subsection 2: Algorithm Selection & Justification</h3>
+        <div style="background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; padding: 15px; margin: 15px 0; font-size: 13px;">
+            <strong>What to describe:</strong>
+            <ul style="margin: 10px 0 0 20px;">
+                <li>Which classical algorithm(s) you chose (Naive Bayes, SVM, Logistic Regression, etc.)</li>
+                <li>Why this algorithm is suitable for your task</li>
+                <li>Key hyperparameters and their values</li>
+                <li>If comparing multiple algorithms, state this explicitly</li>
+            </ul>
+        </div>
+
+        <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 12px; margin: 10px 0; border-radius: 4px;">
+            <strong>✅ Strong Example:</strong><br>
+            "We implement two baseline classifiers: Multinomial Naive Bayes and Support Vector Machine (SVM). Naive Bayes is chosen for its computational efficiency and suitability for high-dimensional text data [citation]. SVM with linear kernel is chosen because it achieves strong performance on text classification tasks with explicit feature vectors [citation]. For SVM, we use C=1.0 (regularization parameter), kernel='linear', and max_iter=1000. For Naive Bayes, we apply Laplace smoothing (alpha=1.0) to handle zero-frequency features."
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">Subsection 3: Training & Validation Procedure</h3>
+        <div style="background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; padding: 15px; margin: 15px 0; font-size: 13px;">
+            <strong>What to describe:</strong>
+            <ul style="margin: 10px 0 0 20px;">
+                <li>Data splits (train/validation/test percentages)</li>
+                <li>Cross-validation strategy (if used)</li>
+                <li>Class balancing techniques (if applicable)</li>
+                <li>Any hyperparameter tuning method (grid search, random search)</li>
+            </ul>
+        </div>
+
+        <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 12px; margin: 10px 0; border-radius: 4px;">
+            <strong>✅ Strong Example:</strong><br>
+            "The dataset is split into 70% training (3,500 samples), 15% validation (750 samples), and 15% test (750 samples) using stratified random sampling to maintain class distribution. For hyperparameter tuning, we use 5-fold cross-validation on the training set to evaluate learning rate (C=[0.1, 1.0, 10.0]) and kernel type (linear, rbf). The configuration with highest cross-validation F1-score is selected and evaluated on the held-out test set."
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">Subsection 4: Evaluation Metrics & Success Criteria</h3>
+        <div style="background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; padding: 15px; margin: 15px 0; font-size: 13px;">
+            <strong>What to describe:</strong>
+            <ul style="margin: 10px 0 0 20px;">
+                <li>Primary metric (accuracy, F1-score, AUC) and why it's chosen</li>
+                <li>Secondary metrics (precision, recall, confusion matrix analysis)</li>
+                <li>How you'll handle class imbalance (if relevant)</li>
+                <li>Success threshold and comparison baselines</li>
+            </ul>
+        </div>
+
+        <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 12px; margin: 10px 0; border-radius: 4px;">
+            <strong>✅ Strong Example:</strong><br>
+            "Performance is evaluated using macro-averaged F1-score as the primary metric because the 5 intent categories are imbalanced (Support: 45%, Billing: 30%, Technical: 15%, Refund: 7%, Other: 3%). We also report precision and recall per class to diagnose where the model struggles. A confusion matrix is generated to analyze misclassification patterns. Success criterion: macro F1-score ≥ 0.80 on test set. We compare against random baseline (F1 = 0.33 for uniform prediction) and a simple keyword-matching baseline."
+        </div>
+    </div>
+
+    <!-- Section 3: Neural Path -->
+    <div style="background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2 style="color: #563d7c; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; margin-bottom: 20px; font-size: 24px; margin-top: 0;">3️⃣ Neural Network Methodology Structure</h2>
+
+        <p>If using deep learning (LSTM, CNN, Transformers, BERT, etc.):</p>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">Subsection 1: Embedding & Representation</h3>
+        <div style="background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; padding: 15px; margin: 15px 0; font-size: 13px;">
+            <strong>What to describe:</strong>
+            <ul style="margin: 10px 0 0 20px;">
+                <li>Embedding choice (pre-trained or learned) and dimensionality</li>
+                <li>Tokenization method compatible with your embeddings</li>
+                <li>Sequence length handling (padding, truncation)</li>
+                <li>Vocabulary size (if training from scratch)</li>
+            </ul>
+        </div>
+
+        <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 12px; margin: 10px 0; border-radius: 4px;">
+            <strong>✅ Strong Example (BERT):</strong><br>
+            "We use bert-base-uncased pre-trained embeddings from Hugging Face. Input text is tokenized using the BERT tokenizer, which produces 30,522 tokens from its WordPiece vocabulary. Each token is mapped to a 768-dimensional embedding vector. To handle variable-length inputs, we pad or truncate sequences to a maximum length of 128 tokens (chosen as the 95th percentile of sequence lengths in the training data). The [CLS] token at the start represents the entire sequence for classification purposes."
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">Subsection 2: Network Architecture Description</h3>
+        <div style="background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; padding: 15px; margin: 15px 0; font-size: 13px;">
+            <strong>What to describe:</strong>
+            <ul style="margin: 10px 0 0 20px;">
+                <li>Layer-by-layer architecture (no code, just description)</li>
+                <li>Activation functions and dimensionality at each layer</li>
+                <li>Regularization techniques (dropout, batch norm)</li>
+                <li>Output layer structure (softmax for classification, sigmoid for multi-label, etc.)</li>
+            </ul>
+        </div>
+
+        <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 12px; margin: 10px 0; border-radius: 4px;">
+            <strong>✅ Strong Example (BERT-based):</strong><br>
+            "The architecture consists of: (1) BERT encoder (12 layers, 768 hidden units, 12 attention heads) producing contextualized token embeddings, (2) mean pooling across all tokens to create a document-level representation (768 dimensions), (3) a dropout layer (rate = 0.1) for regularization, (4) a dense layer with ReLU activation (256 hidden units), (5) another dropout layer (rate = 0.1), and (6) a softmax output layer with 10 neurons (one per intent category). The BERT encoder weights are fine-tuned during training."
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">Subsection 3: Training Procedure & Hyperparameters</h3>
+        <div style="background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; padding: 15px; margin: 15px 0; font-size: 13px;">
+            <strong>What to describe:</strong>
+            <ul style="margin: 10px 0 0 20px;">
+                <li>Optimizer (Adam, SGD, etc.) and learning rate</li>
+                <li>Loss function (cross-entropy, focal loss, etc.)</li>
+                <li>Batch size and number of epochs</li>
+                <li>Early stopping criteria (if used)</li>
+                <li>Class weights or sampling strategy for imbalance</li>
+            </ul>
+        </div>
+
+        <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 12px; margin: 10px 0; border-radius: 4px;">
+            <strong>✅ Strong Example:</strong><br>
+            "The model is trained using Adam optimizer with initial learning rate 2e-5 (selected via grid search). The loss function is categorical cross-entropy with class weights to handle class imbalance [class weights: 1.0 for Support, 1.5 for Billing, 2.5 for Technical, 4.0 for Refund, 1.2 for Other]. Batch size is 32. Training runs for a maximum of 20 epochs with early stopping: if validation F1-score does not improve for 3 consecutive epochs, training terminates and the best model is restored."
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">Subsection 4: Evaluation Metrics & Analysis</h3>
+        <div style="background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; padding: 15px; margin: 15px 0; font-size: 13px;">
+            <strong>What to describe:</strong>
+            <ul style="margin: 10px 0 0 20px;">
+                <li>Primary metric and why it's chosen for your task</li>
+                <li>Secondary metrics (per-class precision/recall, F1, AUC)</li>
+                <li>Visualization of results (learning curves, confusion matrix)</li>
+                <li>Success criteria and baseline comparisons</li>
+            </ul>
+        </div>
+
+        <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 12px; margin: 10px 0; border-radius: 4px;">
+            <strong>✅ Strong Example:</strong><br>
+            "Performance is evaluated on the held-out test set using: (1) macro-averaged F1-score (primary metric due to class imbalance), (2) per-class precision and recall, (3) confusion matrix to identify misclassification patterns, and (4) learning curves (training loss vs. epoch) to diagnose overfitting. Success criterion: macro F1 ≥ 0.85 on test set. We compare against: (a) BERT-base model without fine-tuning (frozen embeddings only), and (b) a Naive Bayes baseline on TF-IDF features."
+        </div>
+    </div>
+
+    <!-- Section 4: Datasets -->
+    <div style="background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2 style="color: #563d7c; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; margin-bottom: 20px; font-size: 24px; margin-top: 0;">4️⃣ Finding & Documenting Real Datasets</h2>
+
+        <div style="border-radius: 4px; padding: 15px; margin-bottom: 20px; border-left: 4px solid; background-color: #fff3cd; border-left-color: #ffc107; color: #856404;">
+            <strong>⚠️ Important:</strong> Synthetic or mock datasets are <strong>NOT allowed</strong>. You must use real, publicly available datasets or collect real data yourself. This applies to all methodologies.
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">Where to Find Real Datasets for NLP:</h3>
+
+        <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 10px; font-size: 14px;">General NLP Datasets:</h4>
+        <ul style="margin-left: 20px; margin-bottom: 15px;">
+            <li style="margin-bottom: 8px;"><strong>UCI Machine Learning Repository</strong> (archive.ics.uci.edu) - Text classification, sentiment, spam</li>
+            <li style="margin-bottom: 8px;"><strong>Kaggle Datasets</strong> (kaggle.com/datasets) - Customer reviews, tweets, product feedback, etc.</li>
+            <li style="margin-bottom: 8px;"><strong>HuggingFace Datasets</strong> (huggingface.co/datasets) - GLUE, SuperGLUE, multilingual collections</li>
+            <li style="margin-bottom: 8px;"><strong>Google Dataset Search</strong> (datasetsearch.research.google.com) - Search across academic data repos</li>
+            <li style="margin-bottom: 8px;"><strong>GitHub Repository Collections</strong> - Many NLP papers include linked datasets</li>
+        </ul>
+
+        <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 10px; font-size: 14px;">Domain-Specific Datasets:</h4>
+        <table style="width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 13px;">
+            <tr style="background-color: #563d7c;">
+                <th style="padding: 12px; border: 1px solid #dee2e6; text-align: left; color: white; font-weight: 600;">Task / Domain</th>
+                <th style="padding: 12px; border: 1px solid #dee2e6; text-align: left; color: white; font-weight: 600;">Dataset Examples</th>
+                <th style="padding: 12px; border: 1px solid #dee2e6; text-align: left; color: white; font-weight: 600;">Source</th>
+            </tr>
+            <tr>
+                <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>Sentiment Analysis</strong></td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">Movie Reviews, Product Reviews (Amazon, Yelp), Twitter Sentiment</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">Kaggle, HuggingFace, UCI</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>Intent Classification / Dialogue</strong></td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">ATIS Intent Dataset, CLINC150, Banking77</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">HuggingFace, GitHub (NLU research repos)</td>
+            </tr>
+            <tr>
+                <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>Named Entity Recognition</strong></td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">CoNLL 2003, OntoNotes, WikiNER</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">GitHub, ACL Anthology, HuggingFace</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>Topic Modeling</strong></td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">20 Newsgroups, Reuters Corpus, ACM Abstracts</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">UCI, NIST, HuggingFace</td>
+            </tr>
+            <tr>
+                <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>Text Summarization</strong></td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">CNN/DailyMail, Gigaword, SAMSum</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">HuggingFace, GitHub</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>Question Answering</strong></td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">SQuAD, MS MARCO, Natural Questions</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">HuggingFace, Google</td>
+            </tr>
+            <tr>
+                <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>Spam / Abuse Detection</strong></td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">SMS Spam Collection, Toxic Comments (Kaggle)</td>
+                <td style="padding: 12px; border: 1px solid #dee2e6;">UCI, Kaggle</td>
+            </tr>
+        </table>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">How to Document Your Dataset in Methodology:</h3>
+
+        <div style="background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; padding: 15px; margin: 15px 0; font-size: 13px;">
+            <strong>Essential information to include:</strong>
+            <ul style="margin: 10px 0 0 20px;">
+                <li>Dataset name and source (with URL or citation)</li>
+                <li>Total samples and label distribution</li>
+                <li>Sample text length and statistics (mean, median, max)</li>
+                <li>Number of classes/categories</li>
+                <li>Any data preprocessing applied (removal of duplicates, filtering)</li>
+                <li>Train/validation/test split strategy</li>
+            </ul>
+        </div>
+
+        <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 12px; margin: 10px 0; border-radius: 4px;">
+            <strong>✅ Strong Example:</strong><br>
+            "The dataset is the <strong>ATIS Intent Detection benchmark</strong> [1], containing 13,949 sentences labeled across 150 intent categories. The dataset was originally collected from users interacting with an airline booking system [citation]. Label distribution is imbalanced: the top 5 intents account for 60% of samples, while 50+ intents have fewer than 50 samples. Average text length is 11.2 words (std: 4.3). No preprocessing is applied to maintain dataset integrity; we use it as published. Data splits follow the official train/test split: 10,989 training samples (79%) and 4,960 test samples (21%). For development, we randomly partition the training set into 80% training (8,791) and 20% validation (2,198) using stratified sampling."
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">If You Collect Your Own Data:</h3>
+
+        <div style="background-color: #e7f3ff; border-left: 4px solid #2196F3; padding: 12px; margin: 10px 0; border-radius: 4px; font-size: 13px;">
+            If collecting your own dataset (e.g., scraping customer reviews, surveys), you must document:
+            <ul style="margin: 10px 0 0 20px;">
+                <li><strong>Collection method</strong> (web scraping, API, manual labeling, crowd-sourcing)</li>
+                <li><strong>Ethical considerations</strong> (privacy, consent, licenses)</li>
+                <li><strong>Annotation process</strong> (inter-annotator agreement, quality control)</li>
+                <li><strong>Final size and label distribution</strong></li>
+                <li><strong>Any cleaning/filtering applied</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 5: Evaluation -->
+    <div style="background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2 style="color: #563d7c; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; margin-bottom: 20px; font-size: 24px; margin-top: 0;">5️⃣ Comprehensive Evaluation Framework</h2>
+
+        <div style="border-radius: 4px; padding: 15px; margin-bottom: 20px; border-left: 4px solid; background-color: #f0f4ff; border-left-color: #0056b3; color: #0056b3;">
+            <strong>Key Point:</strong> Simple accuracy is insufficient for publishable work. You must analyze multiple dimensions of performance.
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">Beyond Accuracy: Essential Metrics</h3>
+
+        <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 10px; font-size: 14px;">1. Classification Task Metrics (Multi-class):</h4>
+        <table style="width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 12px;">
+            <tr style="background-color: #563d7c;">
+                <th style="padding: 10px; border: 1px solid #dee2e6; text-align: left; color: white; font-weight: 600;">Metric</th>
+                <th style="padding: 10px; border: 1px solid #dee2e6; text-align: left; color: white; font-weight: 600;">Formula / Definition</th>
+                <th style="padding: 10px; border: 1px solid #dee2e6; text-align: left; color: white; font-weight: 600;">When to Use</th>
+                <th style="padding: 10px; border: 1px solid #dee2e6; text-align: left; color: white; font-weight: 600;">Interpretation</th>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #dee2e6;"><strong>Accuracy</strong></td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">(TP+TN) / (TP+TN+FP+FN)</td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">Balanced datasets</td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">% of correct predictions (can be misleading with imbalance)</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="padding: 10px; border: 1px solid #dee2e6;"><strong>Precision (per-class)</strong></td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">TP / (TP+FP)</td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">When false positives are costly</td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">Of predicted positive, how many are correct?</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #dee2e6;"><strong>Recall (per-class)</strong></td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">TP / (TP+FN)</td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">When false negatives are costly</td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">Of actual positive, how many did we find?</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="padding: 10px; border: 1px solid #dee2e6;"><strong>F1-Score (per-class)</strong></td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">2 × (Precision × Recall) / (Precision + Recall)</td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">Imbalanced datasets (MOST COMMON)</td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">Harmonic mean of precision and recall</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #dee2e6;"><strong>Macro-F1</strong></td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">Average F1 across all classes (unweighted)</td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">When all classes are equally important</td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">Per-class F1, then average (gives equal weight to each class)</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="padding: 10px; border: 1px solid #dee2e6;"><strong>Weighted-F1</strong></td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">Average F1 across all classes (weighted by class frequency)</td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">When class frequency should affect score</td>
+                <td style="padding: 10px; border: 1px solid #dee2e6;">Per-class F1, weighted by support (accounts for imbalance)</td>
+            </tr>
+        </table>
+
+        <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 12px; margin: 10px 0; border-radius: 4px;">
+            <strong>✅ Strong Example:</strong><br>
+            "Performance comparison (macro-averaged F1-score):<br>
+            - Random baseline: 0.33<br>
+            - Keyword matching baseline: 0.62<br>
+            - Naive Bayes (TF-IDF features): 0.78<br>
+            - Fine-tuned BERT (our approach): 0.87<br>
+            <br>
+            Our approach achieves 26% absolute improvement over the Naive Bayes baseline and 40% improvement over random prediction."
+        </div>
+    </div>
+
+    <!-- Section 6: Common Weaknesses -->
+    <div style="background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2 style="color: #563d7c; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; margin-bottom: 20px; font-size: 24px; margin-top: 0;">6️⃣ Common Weaknesses in Existing Drafts</h2>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">Weakness 1: Vague Model Description</h3>
+        <div style="background-color: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 10px 0; border-radius: 4px;">
+            <strong>❌ Weak:</strong> "We use a neural network with BERT for sentiment analysis."
+        </div>
+        <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 12px; margin: 10px 0; border-radius: 4px;">
+            <strong>✅ Strong:</strong> "We use bert-base-uncased from Hugging Face, fine-tuned with a classification head consisting of: (1) mean pooling of BERT's final layer (768 dimensions), (2) a dropout layer (0.1), (3) a dense layer with ReLU (128 units), and (4) a softmax output (2 classes: positive/negative)."
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">Weakness 2: Synthetic Datasets</h3>
+        <div style="background-color: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 10px 0; border-radius: 4px;">
+            <strong>❌ Weak:</strong> "We created a synthetic dataset of 1,000 fake customer reviews."
+        </div>
+        <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 12px; margin: 10px 0; border-radius: 4px;">
+            <strong>✅ Strong:</strong> "We use the Amazon Reviews Multi-Language Dataset [citation], selecting the English product reviews subset containing 400,000 reviews with 1-5 star ratings from Kaggle."
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">Weakness 3: Only Reporting Accuracy</h3>
+        <div style="background-color: #f8d7da; border-left: 4px solid #dc3545; padding: 12px; margin: 10px 0; border-radius: 4px;">
+            <strong>❌ Weak:</strong> "Our model achieves 92% accuracy on the test set."
+        </div>
+        <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 12px; margin: 10px 0; border-radius: 4px;">
+            <strong>✅ Strong:</strong> "Our model achieves 87% macro-averaged F1-score on the test set. Per-class performance: positive reviews (F1=0.91), negative reviews (F1=0.83). Precision and recall are balanced (0.88 and 0.86 respectively)."
+        </div>
+    </div>
+
+    <!-- Section 7: Checklist -->
+    <div style="background: white; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2 style="color: #563d7c; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; margin-bottom: 20px; font-size: 24px; margin-top: 0;">✅ Methodology Revision Checklist</h2>
+
+        <p>Use this checklist to verify your revised Methodology section is complete and publishable.</p>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">Data & Dataset Section:</h3>
+        <ul style="list-style: none; padding-left: 0; margin-bottom: 15px;">
+            <li style="padding: 10px 0 10px 35px; position: relative; border-bottom: 1px solid #f0f4ff;">
+                <span style="position: absolute; left: 0; color: #0056b3; font-size: 16px;">☐</span>
+                Dataset name and source clearly identified (not synthetic/mock)
+            </li>
+            <li style="padding: 10px 0 10px 35px; position: relative; border-bottom: 1px solid #f0f4ff;">
+                <span style="position: absolute; left: 0; color: #0056b3; font-size: 16px;">☐</span>
+                Number of samples and class distribution documented
+            </li>
+            <li style="padding: 10px 0 10px 35px; position: relative; border-bottom: 1px solid #f0f4ff;">
+                <span style="position: absolute; left: 0; color: #0056b3; font-size: 16px;">☐</span>
+                Text statistics provided (length, vocabulary size, etc.)
+            </li>
+            <li style="padding: 10px 0 10px 35px; position: relative; border-bottom: 1px solid #f0f4ff;">
+                <span style="position: absolute; left: 0; color: #0056b3; font-size: 16px;">☐</span>
+                Train/validation/test split strategy described
+            </li>
+            <li style="padding: 10px 0 10px 35px; position: relative; border-bottom: 1px solid #f0f4ff;">
+                <span style="position: absolute; left: 0; color: #0056b3; font-size: 16px;">☐</span>
+                Any data cleaning or preprocessing documented
+            </li>
+            <li style="padding: 10px 0 10px 35px; position: relative;">
+                <span style="position: absolute; left: 0; color: #0056b3; font-size: 16px;">☐</span>
+                Citation provided for dataset (if published)
+            </li>
+        </ul>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">Evaluation Metrics Section:</h3>
+        <ul style="list-style: none; padding-left: 0; margin-bottom: 15px;">
+            <li style="padding: 10px 0 10px 35px; position: relative; border-bottom: 1px solid #f0f4ff;">
+                <span style="position: absolute; left: 0; color: #0056b3; font-size: 16px;">☐</span>
+                Primary metric chosen and justified (not just accuracy)
+            </li>
+            <li style="padding: 10px 0 10px 35px; position: relative; border-bottom: 1px solid #f0f4ff;">
+                <span style="position: absolute; left: 0; color: #0056b3; font-size: 16px;">☐</span>
+                Multiple metrics reported (precision, recall, F1-score minimum)
+            </li>
+            <li style="padding: 10px 0 10px 35px; position: relative; border-bottom: 1px solid #f0f4ff;">
+                <span style="position: absolute; left: 0; color: #0056b3; font-size: 16px;">☐</span>
+                At least 2 baselines identified for comparison
+            </li>
+            <li style="padding: 10px 0 10px 35px; position: relative;">
+                <span style="position: absolute; left: 0; color: #0056b3; font-size: 16px;">☐</span>
+                Success criterion clearly stated (e.g., "F1 ≥ 0.85")
+            </li>
+        </ul>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 15px; font-size: 16px;">Overall Completeness:</h3>
+        <ul style="list-style: none; padding-left: 0;">
+            <li style="padding: 10px 0 10px 35px; position: relative; border-bottom: 1px solid #f0f4ff;">
+                <span style="position: absolute; left: 0; color: #0056b3; font-size: 16px;">☐</span>
+                Methodology is replicable from description alone
+            </li>
+            <li style="padding: 10px 0 10px 35px; position: relative; border-bottom: 1px solid #f0f4ff;">
+                <span style="position: absolute; left: 0; color: #0056b3; font-size: 16px;">☐</span>
+                Rationale provided for major choices
+            </li>
+            <li style="padding: 10px 0 10px 35px; position: relative; border-bottom: 1px solid #f0f4ff;">
+                <span style="position: absolute; left: 0; color: #0056b3; font-size: 16px;">☐</span>
+                No placeholder text or TBD sections
+            </li>
+            <li style="padding: 10px 0 10px 35px; position: relative;">
+                <span style="position: absolute; left: 0; color: #0056b3; font-size: 16px;">☐</span>
+                Professional tone throughout (no casual language or code)
+            </li>
+        </ul>
+    </div>
+
+    <!-- Final Encouragement -->
+    <div style="border-radius: 4px; padding: 15px; margin-bottom: 20px; border-left: 4px solid; background-color: #d4edda; border-left-color: #28a745; color: #155724;">
+        <strong>✨ You've Got This!</strong><br><br>
+        Revising the Methodology section requires careful attention to detail, but it's the foundation of publishable research. Your effort here will elevate the entire paper. Focus on:
+        <ul style="margin: 10px 0 0 20px;">
+            <li><strong>Real data:</strong> Use public datasets; avoid synthetic/mock</li>
+            <li><strong>Comprehensive metrics:</strong> Go beyond accuracy; analyze multiple dimensions</li>
+            <li><strong>Clarity:</strong> Write so another researcher can replicate your work</li>
+            <li><strong>Justification:</strong> Explain WHY you made each design choice</li>
+        </ul>
+    </div>
+
+    <!-- Contact -->
+    <div style="background-color: #f0f4ff; border-left: 4px solid #0056b3; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px;">
+        <h2 style="color: #0056b3; border: none; padding-bottom: 0; margin-top: 0; margin-bottom: 15px; font-size: 22px;">❓ Questions About Your Methodology?</h2>
+        <p>Review this guide, cross-check the Methodology Revision Checklist, and reach out if you need clarification. Post in Canvas discussions or attend office hours.</p>
+        <p><strong>Email:</strong> evm@usjr.edu.ph</p>
+    </div>
+
+</div>

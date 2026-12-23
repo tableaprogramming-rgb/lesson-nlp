@@ -1,0 +1,662 @@
+<div
+    style="max-width: 900px; margin: 20px auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f8f9fa; padding: 20px; border-radius: 10px;">
+
+    <!-- Header Banner -->
+    <div
+        style="background-color: #563d7c; color: #ffffff; padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: 0.5px;">Spreadsheets Are All You Need</h1>
+        <p style="margin: 10px 0 0; font-size: 18px; opacity: 0.9;">Understanding GPT-2 Through Spreadsheet Implementation</p>
+    </div>
+
+    <!-- Key Concept Banner -->
+    <div
+        style="background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+        <p style="margin: 0; color: #856404; font-size: 15px;"><strong>Core Idea:</strong> GPT-2 is just mathematics. By implementing a simplified version in a spreadsheet, you'll demystify how the largest AI models in the world actually work. Every attention score, every token prediction, every logit—it's all just numbers in cells. Once you see it, you can't unsee it.</p>
+    </div>
+
+    <!-- Video Companion Guide -->
+    <div
+        style="background-color: #e7f3ff; border: 3px solid #0056b3; border-radius: 8px; padding: 25px; margin-bottom: 25px;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 20px; font-size: 22px;">Required Video Series: "Spreadsheets Are All You Need"</h2>
+        <p style="margin-top: 0; margin-bottom: 15px; color: #004085;"><strong>Watch all 3 videos in order.</strong> Each builds on the previous one, walking you through the complete GPT-2 forward pass in a spreadsheet.</p>
+
+        <!-- Video 1 -->
+        <div
+            style="background-color: #ffffff; border: 2px solid #0056b3; border-radius: 6px; padding: 15px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">VIDEO 1 (START HERE): Demystifying How GPT Works</h3>
+            <p style="margin: 8px 0; color: #333;"><strong>Watch:</strong> <a
+                    href="https://www.youtube.com/watch?v=FyeN5tXMnJ8"
+                    style="color: #0056b3; text-decoration: none; font-weight: bold;">Lesson 1: Demystifying how GPT works: From Architecture to Excel</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>Duration:</strong> ~10 minutes | <strong>Channel:</strong> Spreadsheets are all you need</p>
+            <p style="margin: 8px 0; color: #666;"><strong>What you'll learn:</strong> Complete overview of GPT-2 architecture, how the spreadsheet is organized into tabs, and where each component lives in Google Sheets.</p>
+            <p style="margin: 8px 0; color: #004085;"><strong>Key sections to focus on:</strong> Attention mechanism walkthrough, Query/Key/Value matrices, softmax calculations, and the final prediction step.</p>
+            <p style="margin: 8px 0; color: #856404;"><strong>Mandatory:</strong> Watch this first. It's your roadmap for the other two videos.</p>
+        </div>
+
+        <!-- Video 2 -->
+        <div
+            style="background-color: #ffffff; border: 2px solid #0056b3; border-radius: 6px; padding: 15px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">VIDEO 2: Byte Pair Encoding in AI Explained</h3>
+            <p style="margin: 8px 0; color: #333;"><strong>Watch:</strong> <a
+                    href="https://www.youtube.com/watch?v=PvZN3-WqAOI"
+                    style="color: #0056b3; text-decoration: none; font-weight: bold;">Lesson 2: Byte Pair Encoding in AI Explained with a Spreadsheet</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>Duration:</strong> ~35 minutes | <strong>Channel:</strong> Spreadsheets are all you need</p>
+            <p style="margin: 8px 0; color: #666;"><strong>What you'll learn:</strong> Deep dive into tokenization. How raw text is converted into token IDs using byte-pair encoding (BPE)—the algorithm that breaks words into subword pieces.</p>
+            <p style="margin: 8px 0; color: #004085;"><strong>Key sections:</strong> How BPE merges frequent character pairs, building vocabulary incrementally, and mapping words to token IDs in the spreadsheet.</p>
+            <p style="margin: 8px 0; color: #856404;"><strong>Use for:</strong> Step 2 (Tokenization) and Step 3 (Embeddings) of your spreadsheet exploration.</p>
+        </div>
+
+        <!-- Video 3 -->
+        <div
+            style="background-color: #ffffff; border: 2px solid #0056b3; border-radius: 6px; padding: 15px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">VIDEO 3: Understanding Word Embeddings in AI</h3>
+            <p style="margin: 8px 0; color: #333;"><strong>Watch:</strong> <a
+                    href="https://www.youtube.com/watch?v=v6yD5SOxOXI"
+                    style="color: #0056b3; text-decoration: none; font-weight: bold;">Lesson 3: Understanding Word Embeddings in AI and LLMs</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>Duration:</strong> ~46 minutes | <strong>Channel:</strong> Spreadsheets are all you need</p>
+            <p style="margin: 8px 0; color: #666;"><strong>What you'll learn:</strong> How tokens are converted to embedding vectors (768-dimensional in GPT-2 Small). How embeddings encode semantic meaning and can be used to find similar words.</p>
+            <p style="margin: 8px 0; color: #004085;"><strong>Key sections:</strong> Embedding lookup tables, cosine similarity between vectors, positional embeddings, and how to visualize embeddings using clustering/dimensionality reduction.</p>
+            <p style="margin: 8px 0; color: #856404;"><strong>Use for:</strong> Step 3 (Embeddings) and understanding the "Tokens to Embeddings" sheet in your spreadsheet.</p>
+        </div>
+
+        <!-- Supporting Articles -->
+        <div style="background-color: #f8f9fa; border-left: 4px solid #0056b3; padding: 15px; margin-top: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Additional Reference Articles</h3>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;"><strong><a href="https://www.3blue1brown.com/lessons/attention" style="color: #0056b3; text-decoration: none;">Attention in Transformers</a> by 3Blue1Brown:</strong> Visual intuition for how attention works. Read alongside Video 1.</li>
+                <li style="margin-bottom: 0;"><strong><a href="https://jalammar.github.io/illustrated-transformer/" style="color: #0056b3; text-decoration: none;">The Illustrated Transformer</a> by Jay Alammar:</strong> Comprehensive reference guide for all transformer components. Bookmark for lookup.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Learning Objectives -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            Learning Objectives</h2>
+        <p style="margin-bottom: 15px;">By completing this assignment, you will:</p>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Understand Tokenization:</strong> See how language gets converted to numerical tokens that models can process</li>
+            <li style="margin-bottom: 10px;"><strong>Explore Embeddings:</strong> Trace how each token maps to a 768-dimensional vector that encodes semantic meaning</li>
+            <li style="margin-bottom: 10px;"><strong>Implement Self-Attention:</strong> Calculate Query/Key/Value matrices and attention weights to see which words the model "pays attention to"</li>
+            <li style="margin-bottom: 10px;"><strong>Trace Prediction:</strong> Follow logits through softmax to see how the model generates its next-token predictions</li>
+            <li style="margin-bottom: 10px;"><strong>Connect Theory to Practice:</strong> Understand how abstract math (matrices, softmax, gradients) becomes tangible cell calculations</li>
+        </ul>
+    </div>
+
+    <!-- What You Need -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            What You Need</h2>
+
+        <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">Spreadsheet Software (Required)</h3>
+        <ul style="margin: 0 0 20px; padding-left: 20px;">
+            <li style="margin-bottom: 8px;"><strong>Google Sheets:</strong> Free, cloud-based, easy collaboration and sharing. Access at <a href="https://sheets.google.com"
+                    style="color: #0056b3; text-decoration: none;">sheets.google.com</a>. This is the only platform you should use for this assignment.</li>
+        </ul>
+
+        <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">Reference Project</h3>
+        <ul style="margin: 0 0 20px; padding-left: 20px;">
+            <li style="margin-bottom: 8px;"><strong>Spreadsheets are all you need:</strong> The original GPT-2 implementation in Google Sheets. The video walks through this in detail.</li>
+            <li style="margin-bottom: 8px;">You can recreate a simplified version following the video, or clone their reference Google Sheets</li>
+        </ul>
+
+        <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">Your Prompt</h3>
+        <ul style="margin: 0 0 20px; padding-left: 20px;">
+            <li style="margin-bottom: 8px;">You will NOT choose your own prompt. After group registration closes, your group will be assigned <strong>one sentence, exactly 8 tokens long</strong>, from the course Sentence Bank (see Step 2)</li>
+            <li style="margin-bottom: 8px;">Every sentence in the bank follows the same simple pattern — a name, a short description, and a pronoun referring back to that name — so every group's workload is identical</li>
+        </ul>
+
+        <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">GPT-2 Tokenizer & Vocabulary</h3>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 8px;">GPT-2 uses byte-pair encoding (BPE) with a 50,257-token vocabulary</li>
+            <li style="margin-bottom: 8px;">You'll look up your assigned sentence's token IDs using an online tokenizer tool (see Step 2)</li>
+            <li style="margin-bottom: 8px;">Or use a pre-tokenized example from the video/reference project</li>
+        </ul>
+    </div>
+
+    <!-- Important Note -->
+    <div
+        style="background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+        <p style="margin: 0; color: #856404;"><strong>Scope Note:</strong> This is a simplified GPT-2 exploration, not a full training pipeline. You'll trace ONE forward pass (one prompt → one prediction), not retraining the model. We focus on understanding the inference architecture: how a pre-trained model processes tokens and generates predictions. The goal is <strong>comprehension, not reconstruction</strong>.</p>
+    </div>
+
+    <!-- Team Requirements -->
+    <div
+        style="background-color: #e7f3ff; border: 2px solid #0056b3; border-left: 5px solid #0056b3; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Team Requirements</h2>
+        <p style="margin-top: 0; margin-bottom: 15px; color: #004085;"><strong>You can work on this assignment:</strong></p>
+        <ul style="margin: 0 0 15px; padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Solo (1 person):</strong> Complete the entire assignment yourself</li>
+            <li style="margin-bottom: 10px;"><strong>Pair (2 people):</strong> Work together, share one Google Sheet</li>
+            <li style="margin-bottom: 0;"><strong>Group (3 people max):</strong> Collaborate as a team, share one Google Sheet</li>
+        </ul>
+        <p style="margin-bottom: 0; color: #856404;"><strong>Important:</strong> Groups larger than 3 are NOT permitted. Choose your team by [DATE] and submit via [FORM/EMAIL].</p>
+    </div>
+
+    <!-- Group Registration -->
+    <div
+        style="background-color: #e7f3ff; border: 2px solid #0056b3; border-left: 5px solid #0056b3; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Group Registration (Required Before Starting)</h2>
+        <p style="margin-top: 0; margin-bottom: 12px; color: #004085;">Before you begin, register your group here: <a href="https://docs.google.com/spreadsheets/d/1ItJ782xEd_G9KQkldJZIu0ldm3TdUrpGX7SMPY05Qak/edit?usp=sharing" style="color: #0056b3; text-decoration: none; font-weight: bold;">Group Registration Sheet</a></p>
+        <ul style="margin: 0 0 12px; padding-left: 20px;">
+            <li style="margin-bottom: 8px;"><strong>One row per group.</strong> Enter each member's name in the row.</li>
+            <li style="margin-bottom: 0;"><strong>Working solo or in a pair?</strong> Leave the remaining member cell(s) in your row blank.</li>
+        </ul>
+        <p style="margin-top: 0; margin-bottom: 0; color: #856404; background-color: #fff3cd; border-radius: 4px; padding: 10px;"><strong>After registration closes, each group will be assigned one sentence to work with</strong> from the course Sentence Bank (see Step 2 below). You will not choose your own prompt — this keeps every group's workload identical and fair.</p>
+    </div>
+
+    <!-- Step-by-Step Guide -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            Step-by-Step Exploration Guide</h2>
+
+        <!-- Step 1: Watch All Videos -->
+        <div
+            style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Step 1: Watch All 3 Videos in Sequence (~90 minutes total)</h3>
+            <ol style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 12px;"><strong>VIDEO 1 (10 min):</strong> "Demystifying how GPT works" - Get the big picture overview. Pause to understand:
+                    <ul style="margin-top: 6px;">
+                        <li>How the spreadsheet tabs map to GPT-2 components</li>
+                        <li>The flow: Tokens → Embeddings → Attention Blocks → Output</li>
+                        <li>Where to find attention scores and softmax calculations</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 12px;"><strong>VIDEO 2 (35 min):</strong> "Byte Pair Encoding" - Deep dive into tokenization. Understand:
+                    <ul style="margin-top: 6px;">
+                        <li>How BPE merges character pairs to build a vocabulary</li>
+                        <li>How the video's example words map to token IDs (you'll apply the same process to your own assigned sentence)</li>
+                        <li>Why some words split into multiple tokens</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 12px;"><strong>VIDEO 3 (46 min):</strong> "Understanding Word Embeddings" - Learn how embeddings work. Focus on:
+                    <ul style="margin-top: 6px;">
+                        <li>Why tokens need to become 768-dimensional vectors</li>
+                        <li>How embeddings capture semantic meaning</li>
+                        <li>Positional embeddings and why position matters</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 10px;">Read <strong>3Blue1Brown's "Attention in Transformers"</strong> to build visual intuition alongside Video 1.</li>
+                <li style="margin-bottom: 0;">Reference <strong>"The Illustrated Transformer"</strong> as needed for clarification on any component.</li>
+            </ol>
+            <p style="margin-top: 15px; background-color: #e7f3ff; padding: 10px; border-radius: 4px; color: #004085;">
+                <strong>Strategy:</strong> Watch Video 1 first for context. Then watch Videos 2 & 3 in the order that makes sense for your learning (Tokenization first OR Embeddings first—both work). You'll understand the connections better once you've watched at least 2 of them.</p>
+        </div>
+
+        <!-- Step 2: Tokenization -->
+        <div
+            style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Step 2: Tokenize Your Assigned Sentence (15 minutes)</h3>
+            <p style="margin-top: 0; margin-bottom: 10px;"><strong>Use the single sentence your group was assigned</strong> after registering (see "Group Registration" above). Every sentence in the course Sentence Bank is exactly 8 tokens long and follows the same pattern — a name, a short description, and a pronoun that refers back to the name. For example, one possible assignment looks like:</p>
+            <p style="margin: 0 0 15px; padding: 10px; background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 4px;"><code>"Tom is proud. He builds robots."</code></p>
+            <p style="margin-bottom: 10px;">Create a spreadsheet with a "Tokenization" sheet. Here's the worked example for the sentence above (yours will use different words, but the same process):</p>
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+                <tr style="background-color: #563d7c;">
+                    <th style="border: 1px solid #dee2e6; padding: 10px; color: #ffffff; text-align: left;">Position</th>
+                    <th style="border: 1px solid #dee2e6; padding: 10px; color: #ffffff; text-align: left;">Token</th>
+                    <th style="border: 1px solid #dee2e6; padding: 10px; color: #ffffff; text-align: left;">Token ID</th>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">0</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">Tom</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">13787</td>
+                </tr>
+                <tr style="background-color: #f8f9fa;">
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">1</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">is</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">318</td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">2</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">proud</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">6613</td>
+                </tr>
+                <tr style="background-color: #f8f9fa;">
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">3</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">.</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">13</td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">4</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">He</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">679</td>
+                </tr>
+                <tr style="background-color: #f8f9fa;">
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">5</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">builds</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">12188</td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">6</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">robots</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">14193</td>
+                </tr>
+                <tr style="background-color: #f8f9fa;">
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">7</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">.</td>
+                    <td style="border: 1px solid #dee2e6; padding: 10px;">13</td>
+                </tr>
+            </table>
+            <p style="margin-bottom: 10px;"><strong>How to find token IDs for your own assigned sentence:</strong></p>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;">Use <a href="https://tiktokenizer.vercel.app/?model=gpt2"
+                        style="color: #0056b3; text-decoration: none;">Tiktokenizer (gpt2 model)</a> — type your sentence and it shows each token and its ID (online, free)</li>
+                <li style="margin-bottom: 8px;">Or use the example tokenizations from the "Spreadsheets are all you need" video</li>
+            </ul>
+            <p style="margin-top: 10px; background-color: #e7f3ff; padding: 10px; border-radius: 4px; color: #004085;">
+                <strong>Note:</strong> Every sentence in this assignment's Sentence Bank was deliberately built so each word maps to exactly one token (no sub-word splitting) — this keeps every group's workload identical. That is NOT how GPT-2 always works: many real words (e.g., "running" → "run" + "ning") split into multiple sub-word pieces, which is exactly what Video 2 (Byte Pair Encoding) demonstrates. Your own sentence just happens to avoid it by design.</p>
+        </div>
+
+        <!-- Step 3: Token Embeddings -->
+        <div
+            style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Step 3: Retrieve Token Embeddings (20 minutes)</h3>
+            <p style="margin-top: 0; margin-bottom: 10px;">Each token ID maps to a <strong>768-dimensional embedding vector</strong> (in GPT-2 Small). This vector encodes the semantic meaning of the token.</p>
+
+            <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 8px;">Create a "Tokenization" sheet with embedding vectors:</h4>
+            <p style="margin-bottom: 10px;">You have two options:</p>
+            <ul style="margin: 0 0 15px; padding-left: 20px;">
+                <li style="margin-bottom: 10px;">
+                    <strong>Option A (Simplified - Recommended for most students):</strong>
+                    <ul style="margin-top: 6px;">
+                        <li>Download a pre-extracted embedding matrix from the reference project</li>
+                        <li>Or manually type 3-5 embedding dimensions per token (instead of all 768) to show the concept</li>
+                        <li>Label these as "Embedding[0]", "Embedding[1]", "Embedding[2]", etc.</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 0;">
+                    <strong>Option B (Advanced):</strong>
+                    <ul style="margin-top: 6px;">
+                        <li>Use the HuggingFace Transformers Python library to extract full embeddings</li>
+                        <li>Import into your spreadsheet (copy-paste the numbers)</li>
+                        <li>This gives you the "real" GPT-2 embeddings, but it's more technical</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 8px;">Include in your spreadsheet:</h4>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;">A row for each token showing its ID, word, and embedding vector (at least first 5-10 dimensions)</li>
+                <li style="margin-bottom: 8px;">A note explaining: "These 768 values encode the semantic meaning of the token"</li>
+            </ul>
+
+            <p style="margin-top: 10px; background-color: #e7f3ff; padding: 10px; border-radius: 4px; color: #004085;">
+                <strong>Key Insight:</strong> Embeddings are learned during pre-training. They position words in semantic space—similar words have similar vectors. You're not calculating them; you're just retrieving and using them.</p>
+        </div>
+
+        <!-- Step 4: Positional Encoding -->
+        <div
+            style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Step 4: Add Positional Encoding (15 minutes)</h3>
+            <p style="margin-top: 0; margin-bottom: 10px;"><strong>Why?</strong> Tokens are processed in parallel, so the model needs to know their position in the sequence. Positional encodings use sine/cosine waves to inject position information.</p>
+
+            <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 8px;">Formula (simplified):</h4>
+            <p style="margin: 0 0 10px; color: #666;"><code style="background-color: #e9ecef; padding: 4px 8px; border-radius: 3px;">PE(pos, 2i) = sin(pos / 10000^(2i/768))</code></p>
+            <p style="margin: 0 0 10px; color: #666;"><code style="background-color: #e9ecef; padding: 4px 8px; border-radius: 3px;">PE(pos, 2i+1) = cos(pos / 10000^(2i/768))</code></p>
+            <p style="margin: 0; color: #666;"><small>where pos = position (0, 1, 2, ...), i = dimension index (0, 1, 2, ..., 384)</small></p>
+
+            <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 8px;">Create a "Positional_Encoding" sheet:</h4>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;">Calculate positional encodings for each position in your sequence (e.g., positions 0, 1, 2)</li>
+                <li style="margin-bottom: 8px;">Show at least the first 5 dimensions of each position's encoding</li>
+                <li style="margin-bottom: 8px;">Add these positional encodings to the token embeddings to create <strong>contextualized embeddings</strong></li>
+            </ul>
+
+            <p style="margin-top: 10px; background-color: #e7f3ff; padding: 10px; border-radius: 4px; color: #004085;">
+                <strong>Why it matters:</strong> Without positional encoding, "Tom is proud" and "proud is Tom" would look identical to the model — same three tokens, just reordered. Position tells the model that order carries meaning.</p>
+        </div>
+
+        <!-- Step 5: Self-Attention -->
+        <div
+            style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+            <div
+                style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 12px; margin-bottom: 15px; border-radius: 3px;">
+                <p style="margin: 0; color: #004085; font-size: 13px;"><strong>CRITICAL SECTION:</strong> Self-attention is the heart of transformers. This is where "attention" actually happens. Each token learns to attend to other tokens based on semantic relevance. Watch the video multiple times, focusing on how Query/Key/Value matrices work.</p>
+            </div>
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Step 5: Calculate Self-Attention (45-60 minutes) - MOST IMPORTANT</h3>
+            <p style="margin-top: 0; margin-bottom: 10px;">This is where the "magic" happens. The model learns which tokens are relevant to each other.</p>
+
+            <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 8px;">Self-Attention Process (Simplified):</h4>
+            <ol style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 12px;">
+                    <strong>Project embeddings to Query (Q), Key (K), and Value (V) spaces:</strong>
+                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                        <li><code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">Q = Embedding × W_Q</code> (matrix multiplication)</li>
+                        <li><code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">K = Embedding × W_K</code></li>
+                        <li><code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">V = Embedding × W_V</code></li>
+                        <li>W_Q, W_K, W_V are weight matrices learned during pre-training (use simplified matrices for this exercise)</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 12px;">
+                    <strong>Calculate Attention Scores (scaled dot product):</strong>
+                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                        <li><code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">scores = Q × K^T / √(d_k)</code></li>
+                        <li>This measures similarity between Query and Key vectors</li>
+                        <li>Example: In "Tom is proud. He builds robots.", "He" (token 4) refers back to "Tom" (token 0). With <strong>real pre-trained GPT-2 weights</strong>, you'd expect "He" to show a high attention score toward "Tom" — the model has learned this kind of pronoun reference.</li>
+                        <li><strong>Important:</strong> If you use simplified/random weight matrices (see FAQ), your attention scores will NOT show this pattern — they'll look essentially random, because random weights haven't learned anything. That's expected, not a mistake.</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 12px;">
+                    <strong>Apply Softmax to Attention Scores:</strong>
+                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                        <li><code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">attention_weights = softmax(scores)</code></li>
+                        <li>Converts scores to probabilities (each row sums to 1)</li>
+                        <li>These weights tell you: "What percentage of attention should each token receive?"</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 0;">
+                    <strong>Combine Value Vectors with Attention Weights:</strong>
+                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                        <li><code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">output = attention_weights × V</code></li>
+                        <li>This creates a weighted sum of value vectors, focusing on the most relevant tokens</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 8px;">Create sheets for attention:</h4>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;"><strong>"Attention_Scores":</strong> Show the raw similarity scores between all pairs of tokens</li>
+                <li style="margin-bottom: 8px;"><strong>"Attention_Weights":</strong> Show the softmax-normalized weights (should sum to 1 per row)</li>
+                <li style="margin-bottom: 8px;"><strong>"Attention_Output":</strong> Show the final weighted-sum output</li>
+            </ul>
+
+            <p
+                style="margin-top: 15px; background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 12px; color: #856404;">
+                <strong>Key Insight:</strong> Attention is a learned mechanism for <strong>context-dependent representation</strong>. Different positions in the sequence pay attention to different other positions. This is how the model captures relationships between words without hand-coded grammar rules.</p>
+        </div>
+
+        <!-- Step 6: Feed-Forward Network -->
+        <div
+            style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Step 6: Apply Feed-Forward Network (20 minutes)</h3>
+            <p style="margin-top: 0; margin-bottom: 10px;">After attention, each token's representation passes through a small neural network to add more expressive power.</p>
+
+            <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 8px;">Simplified Feed-Forward:</h4>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;"><code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">hidden = ReLU(attention_output × W_1 + b_1)</code></li>
+                <li style="margin-bottom: 8px;"><code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">output = hidden × W_2 + b_2</code></li>
+                <li style="margin-bottom: 8px;">ReLU = max(0, x) - kills negative values</li>
+            </ul>
+
+            <p style="margin-top: 10px; background-color: #e7f3ff; padding: 10px; border-radius: 4px; color: #004085;">
+                <strong>Tip:</strong> For simplicity, you can use a tiny feed-forward network (e.g., a 2-3 neuron hidden layer) instead of the full 3072-neuron layer used in real GPT-2.</p>
+        </div>
+
+        <!-- Step 7: Prediction -->
+        <div
+            style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Step 7: Generate Next-Token Prediction (20 minutes)</h3>
+            <p style="margin-top: 0; margin-bottom: 10px;">The final step: converting the last token's output into a probability distribution over possible next tokens.</p>
+
+            <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 8px;">Process:</h4>
+            <ol style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 12px;">
+                    <strong>Take the last token's output vector:</strong>
+                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                        <li>This is the model's understanding of context after seeing all input tokens</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 12px;">
+                    <strong>Project to vocabulary size (50,257 for GPT-2):</strong>
+                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                        <li><code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">logits = output × W_vocab + b_vocab</code></li>
+                        <li>Logits = raw, unnormalized scores for each possible token</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 12px;">
+                    <strong>Apply Softmax to convert logits to probabilities:</strong>
+                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                        <li><code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">probabilities = softmax(logits)</code></li>
+                        <li><code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">softmax(x_i) = exp(x_i) / sum(exp(x_j))</code></li>
+                        <li>Probabilities sum to 1 and represent the model's confidence in each possible next token</li>
+                    </ul>
+                </li>
+                <li style="margin-bottom: 0;">
+                    <strong>Pick the highest probability token (greedy decoding):</strong>
+                    <ul style="margin-top: 6px; margin-bottom: 0;">
+                        <li><code style="background-color: #e9ecef; padding: 2px 4px; border-radius: 3px;">next_token = argmax(probabilities)</code></li>
+                        <li>This is the model's prediction for the next word in the sequence</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h4 style="color: #0056b3; margin-top: 15px; margin-bottom: 8px;">Create sheets for prediction:</h4>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;"><strong>"Logits":</strong> Top 10 logits (for clarity, don't compute all 50,257)</li>
+                <li style="margin-bottom: 8px;"><strong>"Probabilities":</strong> Top 10 softmax probabilities (showing relative confidence)</li>
+                <li style="margin-bottom: 8px;"><strong>"Prediction":</strong> The final predicted next token and its probability</li>
+            </ul>
+
+            <p style="margin-top: 10px; background-color: #e7f3ff; padding: 10px; border-radius: 4px; color: #004085;">
+                <strong>This is generation!</strong> In real use, you'd take this predicted token, add it to your input, and repeat to generate multiple tokens. The video shows this iteratively.</p>
+        </div>
+    </div>
+
+    <!-- Deliverables -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            What to Submit</h2>
+
+        <div
+            style="background-color: #e7f3ff; border: 2px solid #0056b3; border-left: 5px solid #0056b3; border-radius: 4px; padding: 20px; margin-bottom: 20px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 12px; font-size: 16px;">Google Sheets Submission (REQUIRED)</h3>
+            <p style="margin-top: 0; margin-bottom: 12px; color: #004085;"><strong>Submit your spreadsheet with EDIT sharing permissions.</strong></p>
+            <ol style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 10px;">Create your spreadsheet in <a href="https://sheets.google.com" style="color: #0056b3; text-decoration: none; font-weight: bold;">Google Sheets</a></li>
+                <li style="margin-bottom: 10px;">
+                    <strong>Name your sheet:</strong><br>
+                    <strong>Solo:</strong> <code style="background-color: #ffffff; padding: 3px 6px; border-radius: 3px; border: 1px solid #0056b3;">GPT2_[FirstName]_[LastName]</code><br>
+                    <strong>Pair/Group:</strong> <code style="background-color: #ffffff; padding: 3px 6px; border-radius: 3px; border: 1px solid #0056b3;">GPT2_[Name1]_[Name2]</code> or <code style="background-color: #ffffff; padding: 3px 6px; border-radius: 3px; border: 1px solid #0056b3;">GPT2_[Name1]_[Name2]_[Name3]</code>
+                </li>
+                <li style="margin-bottom: 10px;"><strong>Add all team members as collaborators</strong> (if working in a group) and include a note at the top of the Analysis tab listing all contributors</li>
+                <li style="margin-bottom: 10px;"><strong>Share with EDIT access to:</strong> <code style="background-color: #ffffff; padding: 3px 6px; border-radius: 3px; border: 1px solid #0056b3; color: #d9534f; font-weight: bold;">evm@usjr.edu.ph</code></li>
+                <li style="margin-bottom: 0;">Submit the shareable link to the assignment submission portal (one link per team)</li>
+            </ol>
+            <p style="margin-top: 12px; margin-bottom: 0; color: #004085; font-size: 13px;"><strong>How to Share:</strong> Click "Share" button → Enter <code style="background-color: #ffffff; padding: 2px 4px;">evm@usjr.edu.ph</code> → Select "Editor" access → "Share"</p>
+        </div>
+
+        <div
+            style="background-color: #f8f9fa; border-left: 4px solid #0056b3; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">Spreadsheet Contents (Minimum Tabs)</h3>
+            <p style="margin: 0 0 10px;"><strong>Your Google Sheet must include these tabs:</strong></p>
+            <ul style="margin-top: 0; margin-bottom: 0; padding-left: 20px;">
+                <li style="margin-bottom: 6px;"><strong>Prompt_Analysis:</strong> Your group's assigned sentence and its tokenization (words → token IDs)</li>
+                <li style="margin-bottom: 6px;"><strong>Token_Embeddings:</strong> Token IDs and their embedding vectors (768 dims, or simplified subset)</li>
+                <li style="margin-bottom: 6px;"><strong>Positional_Encoding:</strong> Position embeddings for each token in the sequence</li>
+                <li style="margin-bottom: 6px;"><strong>Contextualized_Embeddings:</strong> Token embeddings + positional encodings</li>
+                <li style="margin-bottom: 6px;"><strong>Self_Attention:</strong> Query/Key/Value projections, attention scores, softmax weights</li>
+                <li style="margin-bottom: 6px;"><strong>Attention_Output:</strong> Weighted sum of values after attention</li>
+                <li style="margin-bottom: 6px;"><strong>Feed_Forward:</strong> Neural network transformation on attention output</li>
+                <li style="margin-bottom: 6px;"><strong>Logits_and_Softmax:</strong> Raw logits and probability distribution over next tokens</li>
+                <li style="margin-bottom: 0;"><strong>Analysis:</strong> Written reflection (see below)</li>
+            </ul>
+        </div>
+
+        <div style="background-color: #f8f9fa; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">Written Analysis & Report (400+ words)</h3>
+            <p style="margin-top: 0; margin-bottom: 10px;">Include a sheet tab or embedded document that answers:</p>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 8px;"><strong>Tokenization Insight:</strong> Explain how your assigned sentence was tokenized. Every word in it maps to exactly one token (no sub-word splitting) — why do you think that is? (Hint: think about which kinds of words GPT-2's vocabulary tends to store whole, vs. which kinds of words Video 2 shows splitting into pieces.)</li>
+                <li style="margin-bottom: 8px;"><strong>Embedding Space:</strong> What do you think embedding vectors represent? Why are they 768-dimensional?</li>
+                <li style="margin-bottom: 8px;"><strong>Attention Mechanism:</strong> Report your attention weight matrix. If you used simplified/random weight matrices, explain WHY the pattern is not expected to be semantically meaningful, and what you would expect to see instead if you used real pre-trained GPT-2 weights (e.g., your sentence's pronoun attending back to the name it refers to). If you used real weights (Option B), identify which token pairs attend most strongly and explain why that makes sense.</li>
+                <li style="margin-bottom: 8px;"><strong>Next-Token Prediction:</strong> Report your model's top 3 predicted next tokens. Note that with simplified/random weights, these are not expected to be meaningful — explain why (untrained weights, a single transformer block, a truncated vocabulary), rather than trying to argue the prediction "makes sense."</li>
+                <li style="margin-bottom: 8px;"><strong>Theory to Practice:</strong> Connect your spreadsheet cells back to the formulas you learned. How do the abstract equations become tangible calculations?</li>
+                <li style="margin-bottom: 8px;"><strong>Aha Moments:</strong> What was the hardest part to understand? What surprised you?</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Grading Rubric -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            Grading Rubric (100 points)</h2>
+
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr style="background-color: #563d7c;">
+                <th style="border: 1px solid #dee2e6; padding: 12px; color: #ffffff; text-align: left;">Criteria</th>
+                <th style="border: 1px solid #dee2e6; padding: 12px; color: #ffffff; text-align: center;">Points</th>
+                <th style="border: 1px solid #dee2e6; padding: 12px; color: #ffffff; text-align: left;">What We're Looking For</th>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Tokenization</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px; text-align: center;">10</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Correct token IDs; understanding of how language becomes numbers</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Embeddings & Positional Encoding</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px; text-align: center;">15</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Clear embedding values; correct positional encoding; explanation of why it's needed</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Self-Attention Calculation</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px; text-align: center;">35</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Correct Q/K/V projections; proper attention scores; softmax normalization; correct weighted output. This is the core of the assignment.</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Feed-Forward & Logits</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px; text-align: center;">15</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Correct feed-forward transformation; logits calculated properly; softmax applied correctly</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Organization & Clarity</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px; text-align: center;">10</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Well-labeled sheets; clear formulas with comments; easy to follow the flow</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="border: 1px solid #dee2e6; padding: 12px;"><strong>Written Analysis</strong></td>
+                <td style="border: 1px solid #dee2e6; padding: 12px; text-align: center;">15</td>
+                <td style="border: 1px solid #dee2e6; padding: 12px;">Thoughtful reflection (400+ words); demonstrates deep understanding; connections to theory; evidence of learning</td>
+            </tr>
+        </table>
+
+        <p style="margin-top: 20px; margin-bottom: 0; padding-top: 15px; border-top: 1px solid #dee2e6; color: #666;">
+            <strong>Note:</strong> <em>We are NOT grading whether your predicted token is "correct."</em> We're evaluating your understanding of the architecture and quality of your analysis. Even if the prediction doesn't make sense, full credit is possible if your calculations are correct and you explain the process clearly.</p>
+    </div>
+
+    <!-- FAQ -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            Frequently Asked Questions</h2>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: Do I need to understand the full 3072-neuron feed-forward network?</h3>
+            <p style="margin: 0; color: #666;">No! For this assignment, use a tiny feed-forward network (2-3 hidden neurons). The point is understanding the flow, not recreating the exact architecture. You can annotate: "In real GPT-2, this would have 3072 hidden neurons. Here we use 3 for simplicity."</p>
+        </div>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: Should I compute all 50,257 token predictions, or just the top 10?</h3>
+            <p style="margin: 0; color: #666;">Top 10 is fine for this assignment. Computing all 50,257 in a spreadsheet would be unwieldy. Show the concept by ranking the top predictions and explaining how softmax works on them.</p>
+        </div>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: Can I simplify the embedding size from 768 to something smaller?</h3>
+            <p style="margin: 0; color: #666;">Yes! Use 10-50 dimensions if you want. But note: (1) Real GPT-2 uses 768, (2) The spreadsheet will be faster with fewer dimensions, (3) Clearly label your choice. Example: "Embedding size: 20 dims (real GPT-2 uses 768 for comparison)"</p>
+        </div>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: The video shows multi-head attention, but you only mention single-head. Do I need multi-head?</h3>
+            <p style="margin: 0; color: #666;">No. Single-head attention is sufficient for understanding. If you want to challenge yourself, implement 2-3 attention heads and show how their outputs are concatenated. But it's optional and will make the spreadsheet quite complex.</p>
+        </div>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: How do I get the actual weight matrices (W_Q, W_K, W_V, etc.)?</h3>
+            <p style="margin: 0; color: #666;">You have two options: (1) Use the reference project's weights (if available), (2) Use small random matrices for demonstration (label clearly: "Random simplified weights for this exercise"), (3) Extract from HuggingFace's GPT-2 model if you're comfortable with Python. For this assignment, simplified random weights are fine.</p>
+        </div>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: My attention scores look weird (very negative or very positive). Is that wrong?</h3>
+            <p style="margin: 0; color: #666;">Not necessarily. Attention scores are just dot products—they can be any value. The softmax normalizes them into probabilities, which is what matters. However, if your scores are mostly the same or don't follow a pattern, double-check your Q·K^T calculation.</p>
+        </div>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: My attention weights and predictions don't seem to reflect the actual meaning of my sentence (e.g., the pronoun doesn't clearly attend to the name it refers to). Did I do something wrong?</h3>
+            <p style="margin: 0; color: #666;">Probably not. If you used simplified or random weight matrices (which this assignment permits — see the "weight matrices" FAQ below), meaningful patterns are NOT expected to emerge. Random weights haven't learned anything, so attention will look close to noise. That's the expected outcome, not an error. Meaningful, interpretable attention (like a pronoun attending to the name it refers to) only shows up if you use real pre-trained GPT-2 weights (Option B in Step 3). Either way, you're graded on whether your formulas and mechanics are correct — not on whether the output is semantically meaningful.</p>
+        </div>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: The video uses different notation (a_h, s_t, etc.). Should I match their notation exactly?</h3>
+            <p style="margin: 0; color: #666;">No need. Use notation that makes sense to you. The important thing is that your formulas are correct and your explanations are clear. You could use: attention_score, attention_weight, query_vector, etc. Just be consistent.</p>
+        </div>
+
+        <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e9ecef;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: Do I need to implement the full transformer stack (multiple layers)?</h3>
+            <p style="margin: 0; color: #666;">No! One transformer block (one attention layer + one feed-forward layer) is sufficient. GPT-2 has 12 such blocks, but showing one block demonstrates the concept.</p>
+        </div>
+
+        <div style="margin-bottom: 0; padding-bottom: 0;">
+            <h3 style="color: #0056b3; margin: 0 0 10px; font-size: 15px;">Q: What if I'm confused by the videos? Should I watch them multiple times?</h3>
+            <p style="margin: 0; color: #666;">Absolutely. The attention mechanism is genuinely subtle. Watch the video 2-3 times, pause frequently, take notes, and rewatch sections as you build your spreadsheet. Understanding comes through repetition and hands-on work. It's normal to be confused at first.</p>
+        </div>
+    </div>
+
+    <!-- Tips for Success -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            Tips for Success</h2>
+
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Start Simple, Build Up</h3>
+            <p style="margin: 0; color: #004085;">Don't try to build the whole thing at once. Start with one token's embedding. Then add positional encoding. Then attention on just two tokens. Build step-by-step, verifying each layer works before moving on.</p>
+        </div>
+
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Use Real Numbers from Real GPT-2</h3>
+            <p style="margin: 0; color: #004085;">If possible, download actual GPT-2 embeddings and weights from HuggingFace. Seeing "real" numbers makes it click more than random synthetic data. But if that's too technical, synthetic data is fine too.</p>
+        </div>
+
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Add Comments & Labels Everywhere</h3>
+            <p style="margin: 0; color: #004085;">Use cell comments (right-click → Insert comment) and labeled columns to explain what's happening. "This is Q·K^T, computing similarity between queries and keys." Graders (and future you) will love clarity.</p>
+        </div>
+
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Color-Code by Type</h3>
+            <p style="margin: 0; color: #004085;">Use colors to distinguish: embeddings (blue), attention scores (orange), weights (green), probabilities (purple), etc. Makes it visually easy to trace the flow.</p>
+        </div>
+
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Take Screenshots for Your Report</h3>
+            <p style="margin: 0; color: #004085;">As you build, take screenshots of key results (attention heatmaps, attention weights, final probabilities). Include these in your written analysis with captions explaining what they show.</p>
+        </div>
+
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Verify Your Math</h3>
+            <p style="margin: 0; color: #004085;">After each step, sanity-check: (1) Attention weights should sum to 1 per row, (2) Softmax probabilities should be between 0 and 1 and sum to 1, (3) Embedding sizes should be consistent. These checks catch formula errors early.</p>
+        </div>
+
+        <div style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Don't Skip the Written Analysis</h3>
+            <p style="margin: 0; color: #004085;">This is where you show you truly understand. Take time to reflect on what you built and connect it back to the videos and readings. This section is worth 15% of your grade for good reason.</p>
+        </div>
+    </div>
+
+    <!-- Final Thoughts -->
+    <div
+        style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 8px; padding: 25px; text-align: center;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 22px;">Final Thoughts</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.8;">You're about to trace the inner workings of one of the most powerful AI models in the world, cell by cell. Most people use GPT and have no idea how it works. You will. By building this spreadsheet, you'll demystify what felt like magic. Once you see how transformers actually compute—through matrix multiplication, softmax, and attention—you'll never look at AI the same way.</p>
+        <p style="margin-top: 15px; font-size: 16px; line-height: 1.8;">Every modern large language model (GPT-3, GPT-4, Claude, LLaMA, etc.) uses this exact same architecture, just scaled up massively. Understanding it here means you understand the foundation of modern AI.</p>
+        <p style="margin-top: 15px; margin-bottom: 0; font-size: 14px; color: #0056b3;"><strong>Embrace the confusion. Build with curiosity. Celebrate when it clicks. That moment will be unforgettable.</strong></p>
+    </div>
+
+</div>

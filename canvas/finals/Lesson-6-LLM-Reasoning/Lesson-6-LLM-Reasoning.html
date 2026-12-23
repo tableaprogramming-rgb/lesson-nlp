@@ -1,0 +1,153 @@
+<div
+    style="max-width: 900px; margin: 20px auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f8f9fa; padding: 20px; border-radius: 10px;">
+
+    <!-- Header Banner -->
+    <div
+        style="background-color: #563d7c; color: #ffffff; padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: 0.5px;">Final - Lesson 6: LLM Reasoning</h1>
+        <p style="margin: 10px 0 0; font-size: 18px; opacity: 0.9;">Teaching Models to Think Step-by-Step</p>
+        <p style="margin: 10px 0 0; font-size: 14px; opacity: 0.85; font-style: italic;">Based on Stanford University's CME 295 Course</p>
+    </div>
+
+    <!-- Overview Section -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📖 Overview</h2>
+        <p style="margin: 0; color: #666; line-height: 1.8;">
+            This lecture explores how to make Large Language Models better at complex problem-solving through reasoning. You'll learn about Chain of Thought prompting, evaluation benchmarks for reasoning (AIM, GSM8K, HumanEval), the Pass@k metric for assessing output variance, and GRPO (Group Relative Policy Optimization) for training reasoning models. The lecture concludes with a detailed look at DeepSeek R1's training pipeline, including cold start fine-tuning, RL training, and distillation strategies.
+        </p>
+    </div>
+
+    <!-- Learning Objectives -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            🎯 Learning Objectives</h2>
+        <p style="margin-bottom: 15px;">By completing this lesson, you will:</p>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Understand Reasoning Models:</strong> Learn how models can be designed to think through problems step-by-step using Chain of Thought (CoT) rather than jumping directly to answers</li>
+            <li style="margin-bottom: 10px;"><strong>Evaluate Reasoning Capabilities:</strong> Understand benchmarks for testing reasoning (coding, mathematics) and the Pass@k metric that accounts for output variance at different temperatures</li>
+            <li style="margin-bottom: 10px;"><strong>Master GRPO Training:</strong> Learn how Group Relative Policy Optimization trains models to produce correct, well-structured reasoning chains by comparing responses against peer baselines</li>
+            <li style="margin-bottom: 10px;"><strong>Apply State-of-the-Art Techniques:</strong> Understand the DeepSeek R1 training pipeline with cold start, RL training, and distillation for reasoning models</li>
+        </ul>
+    </div>
+
+    <!-- Key Concepts -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            💡 Key Concepts You'll Learn</h2>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Chain of Thought & Reasoning Models</h3>
+            <p style="margin: 0; color: #004085;">How to teach models to explicitly show their reasoning process before providing final answers. This transparency improves both interpretability and accuracy on complex problems.</p>
+        </div>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Pass@k Metric & Evaluation</h3>
+            <p style="margin: 0; color: #004085;">Understanding how to measure reasoning capabilities beyond simple accuracy. Pass@k estimates success probability across multiple attempts, accounting for the variance in model outputs at different temperatures.</p>
+        </div>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">GRPO & Distillation</h3>
+            <p style="margin: 0; color: #004085;">Group Relative Policy Optimization compares model responses against peer baselines rather than relying on separate value functions. Distillation transfers reasoning capabilities from larger models to smaller ones for efficiency.</p>
+        </div>
+    </div>
+
+    <!-- Lecture Outline -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📍 Lecture Timeline</h2>
+        <p style="margin-top: 0; margin-bottom: 15px; color: #666;">Use these timestamps to jump to specific topics while watching the video:</p>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:00:00 - 0:12:43</strong> - Reasoning Models Defined</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Introduction to step-by-step reasoning and Chain of Thought approach</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:12:43 - 0:46:17</strong> - Evaluation Benchmarks & Pass@k</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Coding (HumanEval, Codeforces) (0:27:49), Mathematics (AIM, GSM8K) (0:31:17), Pass@k metric (0:32:04), temperature variance (0:46:17)</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:48:07 - 1:06:14</strong> - Training via Reinforcement Learning</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Using RL to improve reasoning capabilities and GRPO (Group Relative Policy Optimization) algorithm explained</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>1:29:38 - End</strong> - DeepSeek R1 Recipe</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Cold start fine-tuning (1:31:27), RL training (1:32:29), and distillation (1:43:30)</p>
+        </div>
+    </div>
+
+    <!-- Resources & Materials -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📚 Resources & Materials</h2>
+
+        <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">📺 Primary Resource: Lecture Video</h3>
+        <div
+            style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 6px; padding: 15px; margin-bottom: 20px;">
+            <p style="margin: 8px 0; color: #333;"><strong>Watch:</strong> <a
+                    href="https://youtu.be/k5Fh-UgTuCo?si=3Ip7lYudUvn90toG"
+                    style="color: #0056b3; text-decoration: none; font-weight: bold;">LLM Reasoning (Full Lecture)</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>Duration:</strong> ~1.8 hours</p>
+            <p style="margin: 8px 0; color: #004085;"><strong>Instructors:</strong> Afshine Amidi & Shervine Amidi</p>
+            <p style="margin: 8px 0; color: #666;"><strong>Source:</strong> <a href="https://cme295.stanford.edu/syllabus/" style="color: #0056b3; text-decoration: none; font-weight: bold;">Stanford University CME 295 Course</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>What you'll learn:</strong> Reasoning models, evaluation benchmarks, GRPO training, and DeepSeek R1 architecture</p>
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 10px; font-size: 16px;">💡 How to Get the Most from This Lecture</h3>
+        <ul style="margin: 0 0 20px; padding-left: 20px;">
+            <li style="margin-bottom: 8px;">Understanding Pass@k is crucial—it explains why sampling multiple outputs matters for reasoning</li>
+            <li style="margin-bottom: 8px;">GRPO is the modern alternative to PPO—pay attention to how it simplifies the algorithm</li>
+            <li style="margin-bottom: 8px;">The DeepSeek R1 section shows a complete real-world implementation of these concepts</li>
+            <li style="margin-bottom: 0;">Think about how reasoning models differ from standard LLMs and why this matters for complex tasks</li>
+        </ul>
+    </div>
+
+    <!-- Important Note -->
+    <div
+        style="background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+        <p style="margin: 0; color: #856404;"><strong>📌 Important Note:</strong> This is part of the final exam series. Reasoning capabilities are one of the most important frontiers in LLM development. Models like OpenAI o1 and DeepSeek R1 represent this next generation of AI systems.</p>
+    </div>
+
+    <!-- Next Steps -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            🚀 What to Do Next</h2>
+        <ol style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 12px;"><strong>Watch the Lecture:</strong> Set aside ~110 minutes for this forward-looking content</li>
+            <li style="margin-bottom: 12px;"><strong>Study Pass@k Metric:</strong> This is different from standard accuracy—understand why it matters</li>
+            <li style="margin-bottom: 12px;"><strong>Understand GRPO:</strong> See how it's simpler and more practical than traditional PPO</li>
+            <li style="margin-bottom: 12px;"><strong>Analyze DeepSeek R1:</strong> Study the real-world implementation pipeline</li>
+            <li style="margin-bottom: 0;"><strong>Move to Lessons 7-9:</strong> Continue with agentic workflows, evaluation, and current trends</li>
+        </ol>
+    </div>
+
+    <!-- Final Encouragement -->
+    <div
+        style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 8px; padding: 25px; text-align: center;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 20px;">The Future of LLMs is Reasoning! 🧠</h2>
+        <p style="margin: 0; color: #004085; font-size: 14px;">Reasoning models represent the next frontier in AI. Understanding how to teach models to think step-by-step is key to solving more complex, real-world problems.</p>
+    </div>
+
+    <!-- Attribution Footer -->
+    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #dee2e6; text-align: center;">
+        <p style="margin: 0; color: #999; font-size: 12px;">
+            <strong>Attribution:</strong> This lesson is based on content from <a href="https://cme295.stanford.edu/syllabus/" style="color: #0056b3; text-decoration: none;">Stanford University's CME 295: Large Language Models</a> course, taught by Afshine Amidi and Shervine Amidi. Used for educational purposes.
+        </p>
+    </div>
+
+</div>

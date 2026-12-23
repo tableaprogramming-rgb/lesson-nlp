@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic NLP Application Ideas — Infinite Scroll</title>
+    <meta name="description" content="A dynamic, scrolling display of 40 Classic NLP application ideas for students.">
+    <link rel="stylesheet" href="../assets/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --marquee-duration: 60s;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 4rem 0 2rem;
+        }
+
+        .page-header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Marquee Styles */
+        .marquee-section {
+            margin: 2rem 0;
+            position: relative;
+            width: 100vw;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            overflow: hidden;
+        }
+
+        .marquee-container {
+            display: flex;
+            width: fit-content;
+            gap: 1.5rem;
+            padding: 1rem 0;
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 1.5rem;
+            animation: scroll var(--marquee-duration) linear infinite;
+        }
+
+        /* Reverse direction for second row */
+        .marquee-track.reverse {
+            animation: scroll-reverse var(--marquee-duration) linear infinite;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes scroll-reverse {
+            0% {
+                transform: translateX(-50%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* Pause on hover for readability */
+        .marquee-section:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .idea-card {
+            width: 350px;
+            flex-shrink: 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .idea-card:hover {
+            border-color: rgba(168, 85, 247, 0.5);
+            background: rgba(255, 255, 255, 0.08);
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .idea-number {
+            width: 30px;
+            height: 30px;
+            background: var(--accent-gradient);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .idea-card h4 {
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .idea-card .description {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .technique-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .tag {
+            padding: 0.2rem 0.6rem;
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            color: #d8b4fe;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Fade gradients on the sides of marquee */
+        .marquee-section::before,
+        .marquee-section::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 150px;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .marquee-section::before {
+            left: 0;
+            background: linear-gradient(to right, var(--bg-color), transparent);
+        }
+
+        .marquee-section::after {
+            right: 0;
+            background: linear-gradient(to left, var(--bg-color), transparent);
+        }
+
+        .summary-section {
+            margin-top: 6rem;
+            margin-bottom: 4rem;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .summary-table th {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 2px solid var(--glass-border);
+            color: #d8b4fe;
+        }
+
+        .summary-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .summary-table tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        h2.section-title {
+            text-align: center;
+            margin-top: 4rem;
+            font-size: 2rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" style="max-width: 1400px;">
+        <a href="../index.html" class="back-link">← Back to Course Home</a>
+
+        <header class="page-header">
+            <h1>Dynamic NLP Explorer</h1>
+            <p>A mesmerizing look at 40 application ideas. Hover over any card to pause the movement and explore the
+                details.</p>
+        </header>
+
+        <!-- Marquee Row 1 -->
+        <div class="marquee-section">
+            <div class="marquee-container">
+                <div class="marquee-track" id="track-1">
+                    <!-- Cards will be injected by JS or hardcoded -->
+                </div>
+                <!-- Duplicate for seamless scroll -->
+                <div class="marquee-track" id="track-1-copy"></div>
+            </div>
+        </div>
+
+        <!-- Marquee Row 2 (Reverse) -->
+        <div class="marquee-section">
+            <div class="marquee-container">
+                <div class="marquee-track reverse" id="track-2"></div>
+                <div class="marquee-track reverse" id="track-2-copy"></div>
+            </div>
+        </div>
+
+        <!-- Marquee Row 3 -->
+        <div class="marquee-section">
+            <div class="marquee-container">
+                <div class="marquee-track" id="track-3"></div>
+                <div class="marquee-track" id="track-3-copy"></div>
+            </div>
+        </div>
+
+        <section class="summary-section">
+            <div class="glass-card">
+                <h2 style="margin-bottom: 2rem;">Full Application Index</h2>
+                <div style="overflow-x: auto;">
+                    <table class="summary-table" id="summary-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Project Idea</th>
+                                <th>NLP Techniques</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Table rows will be injected -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Navigation footer -->
+    <div class="nav-footer">
+        <a href="nlp-applications.html" class="btn-secondary">Switch to Grid View</a>
+        <a href="../index.html" class="btn-secondary">Course Home</a>
+    </div>
+
+    <script>
+        const ideas = [
+            { id: 1, title: "Product Review Sentiment", desc: "Classify Amazon/Yelp reviews as positive, negative, or neutral.", tags: ["Sentiment", "TF-IDF", "Naive Bayes"] },
+            { id: 2, title: "Fake News Detection", desc: "Build a classifier to flag misleading or fabricated news articles.", tags: ["Classification", "TF-IDF"] },
+            { id: 3, title: "Email Spam Filtering", desc: "Classify emails as spam or ham using frequency-based features.", tags: ["BoW", "Naive Bayes"] },
+            { id: 4, title: "Mental Health Screening", desc: "Detect signs of anxiety or depression from social media posts.", tags: ["Sentiment", "Classication"] },
+            { id: 5, title: "App Store Review Analyzer", desc: "Categorize reviews by sentiment and automatically detect feature requests.", tags: ["Sentiment", "Keywords"] },
+            { id: 6, title: "Political Tone Classifier", desc: "Classify speeches by tone—aggressive, diplomatic, or populist.", tags: ["Classification", "TF-IDF"] },
+            { id: 7, title: "Market Trend Discovery", desc: "Apply LDA on financial news to uncover emerging investment themes.", tags: ["LDA", "TF-IDF"] },
+            { id: 8, title: "Academic Paper Clustering", desc: "Organize abstracts from arXiv or Google Scholar into subject clusters.", tags: ["Topic Modeling", "NMF"] },
+            { id: 9, title: "Complaint Categorization", desc: "Auto-group support tickets into billing, technical, or shipping.", tags: ["LDA", "Classification"] },
+            { id: 10, title: "Lyrics Genre Classifier", desc: "Cluster lyrics by genre based on thematic content and vocabulary.", tags: ["LDA", "Clustering"] },
+            { id: 11, title: "Subreddit Topic Explorer", desc: "Discover hidden themes and patterns across various subreddits.", tags: ["LDA", "Word Clouds"] },
+            { id: 12, title: "News Topic Tracker", desc: "Track how media coverage of specific topics evolves over many months.", tags: ["Topic Modeling", "Time-Series"] },
+            { id: 13, title: "Resume / CV Parser", desc: "Extract name, skills, and experience from resumes automatically.", tags: ["NER", "Regex"] },
+            { id: 14, title: "Medical Record Extraction", desc: "Identify diseases, medications, and symptoms from clinical notes.", tags: ["NER", "Rule-Based"] },
+            { id: 15, title: "Legal Clause Extractor", desc: "Parse contracts to extract liability, termination, and payment terms.", tags: ["NER", "Patterns"] },
+            { id: 16, title: "Recipe Ingredient Extractor", desc: "Extract structured ingredients and units from cooking recipes.", tags: ["NER", "Regex"] },
+            { id: 17, title: "Event Extraction", desc: "Extract structured who, what, where, and when data from news.", tags: ["NER", "Dependency Parsing"] },
+            { id: 18, title: "News Article Summarizer", desc: "Condense lengthy news into key bullet points using extractive methods.", tags: ["TextRank", "Summarization"] },
+            { id: 19, title: "Meeting Minutes Generator", desc: "Summarize transcripts into decisions, points, and action items.", tags: ["TextRank", "Keywords"] },
+            { id: 20, title: "Book Chapter Summarizer", desc: "Generate structured summaries for textbook chapters to aid study.", tags: ["TF-IDF", "TextRank"] },
+            { id: 21, title: "University FAQ Chatbot", desc: "Answer common enrollment and tuition questions for students.", tags: ["TF-IDF", "Retrieval"] },
+            { id: 22, title: "Restaurant Recommendation", desc: "A conversational system recommending restaurants via keyword matching.", tags: ["TF-IDF", "Keywords"] },
+            { id: 23, title: "Tech Support Troubleshooter", desc: "Guide users through troubleshooting steps for devices and software.", tags: ["Rule-Based", "TF-IDF"] },
+            { id: 24, title: "Plagiarism Detection Tool", desc: "Compare documents for overlap and flag potential plagiarism.", tags: ["TF-IDF", "Cosine Similarity"] },
+            { id: 25, title: "Job-Resume Matching", desc: "Score how well a candidate's resume matches a job description.", tags: ["TF-IDF", "Cosine Similarity"] },
+            { id: 26, title: "Similar Movie Finder", desc: "Recommend movies by comparing plot description similarity.", tags: ["TF-IDF", "Cosine Similarity"] },
+            { id: 27, title: "Duplicate Question Detector", desc: "Find duplicate questions in a Q&A forum like StackOverflow.", tags: ["TF-IDF", "Jaccard"] },
+            { id: 28, title: "Language Detection", desc: "Identify the language of a text snippet using n-gram analysis.", tags: ["N-grams", "Stats"] },
+            { id: 29, title: "Tagalog-English Switcher", desc: "Analyze code-switching patterns in social media text (Taglish).", tags: ["Tokenization", "Language ID"] },
+            { id: 30, title: "Readability Calculator", desc: "Score text difficulty using Flesch-Kincaid formulas.", tags: ["POS Tagging", "Stats"] },
+            { id: 31, title: "Formality Detector", desc: "Classify text as formal vs. informal writing for editing tools.", tags: ["N-grams", "Classification"] },
+            { id: 32, title: "Hashtag Trend Analyzer", desc: "Track and visualize trending topics using frequency analysis.", tags: ["Frequency", "Word Clouds"] },
+            { id: 33, title: "Search Query Analyzer", desc: "Analyze user queries to identify buying intent and categories.", tags: ["Text Mining", "Clustering"] },
+            { id: 34, title: "SEO Keyword Tracker", desc: "Analyze web pages for keyword frequency and emerging SEO trends.", tags: ["TF-IDF", "N-grams"] },
+            { id: 35, title: "Author Attribution", desc: "Determine the likely author by analyzing writing style fingerprints.", tags: ["Stylometry", "N-grams"] },
+            { id: 36, title: "Hate Speech Detector", desc: "Flag toxic or abusive comments in online forums and platforms.", tags: ["Classification", "TF-IDF"] },
+            { id: 37, title: "Auto-Tagging System", desc: "Automatically assign relevant tags to blog articles upon publishing.", tags: ["Keyword Extraction", "Multi-label"] },
+            { id: 38, title: "Court Outcome Predictor", desc: "Predict case outcomes based on features in legal filings.", tags: ["Classification", "Feature Eng"] },
+            { id: 39, title: "Customer Churn Predictor", desc: "Analyze chat logs to predict which customers are likely to leave.", tags: ["Sentiment", "Classification"] },
+            { id: 40, title: "Historical Digitization QA", desc: "Spell-check and validate OCR output from scanned documents.", tags: ["Edit Distance", "Spell Check"] }
+        ];
+
+        function createCard(idea) {
+            return `
+                <div class="idea-card">
+                    <div class="idea-number">${idea.id}</div>
+                    <h4>${idea.title}</h4>
+                    <p class="description">${idea.desc}</p>
+                    <div class="technique-tags">
+                        ${idea.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Distribute ideas into 3 tracks
+        const tracks = [
+            ideas.slice(0, 14),
+            ideas.slice(14, 27),
+            ideas.slice(27, 40)
+        ];
+
+        tracks.forEach((trackIdeas, index) => {
+            const trackNum = index + 1;
+            const trackEl = document.getElementById(`track-${trackNum}`);
+            const trackCopyEl = document.getElementById(`track-${trackNum}-copy`);
+
+            const cardsHtml = trackIdeas.map(idea => createCard(idea)).join('');
+            trackEl.innerHTML = cardsHtml;
+            trackCopyEl.innerHTML = cardsHtml;
+        });
+
+        // Populate Table
+        const tbody = document.querySelector('#summary-table tbody');
+        tbody.innerHTML = ideas.map(idea => `
+            <tr>
+                <td><strong>${idea.id}</strong></td>
+                <td>${idea.title}</td>
+                <td>${idea.tags.join(', ')}</td>
+            </tr>
+        `).join('');
+
+    </script>
+</body>
+
+</html>

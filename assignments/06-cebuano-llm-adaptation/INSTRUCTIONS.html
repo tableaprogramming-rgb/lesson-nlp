@@ -1,0 +1,351 @@
+<div
+    style="max-width: 900px; margin: 20px auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f8f9fa; padding: 20px; border-radius: 10px;">
+
+    <!-- Header Banner -->
+    <div
+        style="background-color: #563d7c; color: #ffffff; padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: 0.5px;">Teaching DistilGPT2 Cebuano</h1>
+        <p style="margin: 10px 0 0; font-size: 18px; opacity: 0.9;">Fine-Tuning, Decoding & Alignment — No GPU Required</p>
+    </div>
+
+    <!-- Key Concept Banner -->
+    <div
+        style="background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+        <p style="margin: 0; color: #856404; font-size: 15px;"><strong>Core Idea:</strong> In the spreadsheet assignment, you traced how a <em>pretrained</em> GPT-2 turns tokens into predictions. This project uses <strong>DistilGPT2</strong> — a distilled, lightweight sibling of GPT-2 with half the transformer layers but the same tokenizer and embedding size, small enough to fine-tune on your own laptop with no GPU. Like full GPT-2, it was trained almost entirely on English — it barely knows Cebuano exists. This project is about everything that happens <em>after</em> pretraining: adapting an existing model to a language it wasn't built for, choosing how it generates text, and shaping how it behaves. That's fine-tuning, decoding, and alignment — the parts of the LLM lifecycle the spreadsheet exercise didn't touch.</p>
+    </div>
+
+    <!-- At a Glance -->
+    <div
+        style="background-color: #ffffff; border: 2px solid #563d7c; border-radius: 8px; padding: 25px; margin-bottom: 25px;">
+        <h2 style="color: #563d7c; margin-top: 0; margin-bottom: 15px; font-size: 20px;">📋 At a Glance: Dataset & Outcome</h2>
+        <p style="margin: 0 0 12px; color: #333;"><strong>Dataset:</strong> Two real, licensed Cebuano datasets pulled directly from Hugging Face — <strong>CebuaNER</strong> (news-register text, reconstructed from NER-tagged tokens from 4,258 Cebuano news articles) and <strong>cebuano-readability</strong> (literary/pedagogical prose from Bloom Library, Let's Read Asia, and DepEd materials). No corpus file to request from the instructor, no scraping required.</p>
+        <p style="margin: 0; color: #333;"><strong>Outcome:</strong> By the end of this project, each group will have (1) a DistilGPT2 model adapted to Cebuano via LoRA fine-tuning, (2) a documented comparison of four text-generation strategies plus a measured KV-cache speedup, (3) one model behavior deliberately aligned via DPO using a preference dataset your group authors yourselves, and (4) a written comparison of DistilGPT2's architecture against modern alternatives. All of it lands in a <strong>GitHub repository</strong> (built up through incremental commits) and gets presented via a <strong>Canva slide deck</strong> at your oral defense.</p>
+    </div>
+
+    <!-- Why This Project -->
+    <div
+        style="background-color: #e7f3ff; border: 3px solid #0056b3; border-radius: 8px; padding: 25px; margin-bottom: 25px;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 15px; font-size: 22px;">Why This Project</h2>
+        <p style="margin-top: 0; margin-bottom: 15px; color: #004085;">Cebuano (Bisaya) is spoken by over 20 million people, yet almost every large language model treats it as an afterthought — if it appears in training data at all, it's a thin slice next to English, Tagalog, or Mandarin. That makes it a <strong>real low-resource NLP problem</strong>, not a toy one: the same kind of gap that researchers face with hundreds of other under-represented languages. You'll experience it firsthand and do something about it, using DistilGPT2, a lighter sibling of the same GPT-2 architecture you already dissected cell-by-cell.</p>
+        <p style="margin: 0; color: #004085;">Full pretraining of an LLM from scratch takes thousands of GPUs and months of time — not something any course project can do. What <em>is</em> within reach — on your own laptop, no GPU required — is <strong>adapting</strong> an already-pretrained model: fine-tuning it on Cebuano text, controlling how it generates, and steering its behavior with a small amount of preference data. That adaptation pipeline is exactly what Lessons 2 through 5 cover.</p>
+    </div>
+
+    <!-- Learning Objectives -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            Learning Objectives</h2>
+        <p style="margin-bottom: 15px;">This project is built to close out Lessons 2–5. Each deliverable maps to a specific lesson:</p>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Lesson 4 — Pretraining, Scaling Laws, Fine-Tuning & Adaptation:</strong> Apply LoRA (a parameter-efficient fine-tuning method) to adapt pretrained DistilGPT2 to Cebuano, and reason about why this sidesteps the compute costs that scaling laws predict for full pretraining</li>
+            <li style="margin-bottom: 10px;"><strong>Lesson 3 — Generation Strategies & Inference Optimization:</strong> Compare greedy, top-k, nucleus (top-p), and beam search decoding, and measure the real latency impact of KV-caching</li>
+            <li style="margin-bottom: 10px;"><strong>Lesson 5 — RLHF, DPO & Alignment:</strong> Run Direct Preference Optimization on a small set of Cebuano preference pairs to steer model behavior, and explain how DPO differs from full RLHF</li>
+            <li style="margin-bottom: 10px;"><strong>Lesson 2 — Position Embeddings & Architecture Tricks:</strong> Research and justify GPT-2-family architectural choices, which DistilGPT2 inherits unchanged (learned positional embeddings, decoder-only design) against newer alternatives (RoPE/ALiBi, encoder-only BERT-style models)</li>
+            <li style="margin-bottom: 0;"><strong>Connect Theory to Practice:</strong> Go from "I can trace GPT-2's math in a spreadsheet" to "I can adapt, control, and align a real pretrained model"</li>
+        </ul>
+    </div>
+
+    <!-- What You'll Be Given -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            What You'll Be Given</h2>
+        <p style="margin-bottom: 15px;">Unlike the spreadsheet assignment, this project involves real training runs — so the instructor is providing the pieces that would otherwise eat your two weeks before you even start:</p>
+
+        <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">Cebuano Corpus Sources (public datasets — pull these directly)</h3>
+        <p style="margin: 0 0 12px; color: #333;">No corpus file to download from the instructor — load both of these straight from the Hugging Face Hub with the <code>datasets</code> library. Together they give you two different registers of Cebuano: news and literary/pedagogical prose.</p>
+        <ul style="margin: 0 0 20px; padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong><a href="https://huggingface.co/datasets/josephimperial/CebuaNER" style="color: #0056b3; text-decoration: none;">josephimperial/CebuaNER</a></strong> — 188,291 tokens from 4,258 real Cebuano news articles (Yes the Best Dumaguete, Filipinas Bisaya, Sunstar Cebu), IOB-tagged for named entity recognition. You don't need the entity tags — reconstruct plain sentences by joining the tokens per article and discarding the NER labels. This gives you the <strong>news register</strong> of your corpus. License: CC BY-NC 4.0 (non-commercial — fine for classroom use, cite it in your report, don't repurpose commercially).</li>
+            <li style="margin-bottom: 0;"><strong><a href="https://huggingface.co/datasets/filbench/cebuano-readability" style="color: #0056b3; text-decoration: none;">filbench/cebuano-readability</a></strong> — 350 short passages (137 to ~22,800 characters each) sourced from Bloom Library, Let's Read Asia, and DepEd reading materials. The <code>text</code> field is ready-to-use plain prose — no reconstruction needed. This gives you the <strong>literary/pedagogical register</strong>. License: CC BY 4.0 (cite it in your report).</li>
+        </ul>
+        <p style="margin: 0 0 20px; color: #856404; background-color: #fff3cd; border-radius: 4px; padding: 10px;"><strong>Data-prep task (part of Step 1):</strong> write a short script that loads both datasets, turns CebuaNER's tagged tokens back into plain sentences, and concatenates everything with the readability passages into one <code>.txt</code> file — that file is what you'll fine-tune on. Document this step in your notebook; it's graded as part of Step 1.</p>
+
+        <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">Base Model & Tools</h3>
+        <ul style="margin: 0 0 20px; padding-left: 20px;">
+            <li style="margin-bottom: 8px;"><strong>Base model:</strong> <code>distilgpt2</code> (82M) via Hugging Face — a distilled version of GPT-2 small with half the transformer layers (6 instead of 12) but the same tokenizer, vocabulary, and 768-dimensional embeddings you already traced by hand in the spreadsheet assignment</li>
+            <li style="margin-bottom: 8px;"><strong>Libraries:</strong> <code>transformers</code>, <code>peft</code> (for LoRA), <code>trl</code> (for DPO), <code>datasets</code> (to load the two corpus sources above) — all installable with <code>pip</code> on your own machine</li>
+            <li style="margin-bottom: 0;"><strong>Compute:</strong> <code>distilgpt2</code> is intentionally small enough to fine-tune on a CPU-only laptop (8GB+ RAM recommended) — no GPU, Colab account, or paid compute required. If you do have access to a GPU (gaming laptop, Colab, Kaggle), training will simply run faster; it's a convenience, not a requirement.</li>
+        </ul>
+
+        <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">What You Provide</h3>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 8px;">Your own notebook (local Jupyter, Colab, or Kaggle — your choice), built from the provided starter cells (shared via the course drive)</li>
+            <li style="margin-bottom: 0;">Your group's own original preference-pairs dataset for the DPO step (there's no existing one to extend), and your written analysis throughout</li>
+        </ul>
+    </div>
+
+    <!-- Scope Note -->
+    <div
+        style="background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+        <p style="margin: 0; color: #856404;"><strong>Scope Note:</strong> This is <strong>adaptation, not pretraining</strong>. You are not training a language model from scratch — you're taking an existing pretrained DistilGPT2 and using LoRA (Low-Rank Adaptation) to teach it Cebuano with a small number of trainable parameters, which is why this fits on a laptop CPU in a few hours instead of a data center for weeks. The goal is to <strong>experience the fine-tuning → generation → alignment pipeline end-to-end</strong>, not to produce a production-grade Cebuano LLM.</p>
+    </div>
+
+    <!-- What to Expect -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            What Kind of Output Should You Expect?</h2>
+        <p style="margin-bottom: 15px; color: #333;"><strong>Set your expectations now:</strong> this is not ChatGPT, Claude, or Gemini. Those are instruction-tuned on billions of examples; your model is 82M parameters fine-tuned on a small corpus. Here's what the same prompt looks like at each stage, so you know what "working correctly" actually looks like:</p>
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+            <tr style="background-color: #563d7c; color: #ffffff;">
+                <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6;">Stage</th>
+                <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6;">Input</th>
+                <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6;">Expected-shape output</th>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="border: 1px solid #dee2e6; padding: 10px;">Raw DistilGPT2 (Step 0 baseline)</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;"><code>"Kumusta ka?"</code></td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">Drifts into English, or fragments into odd subwords — the tokenizer barely has Cebuano merges and the model has ~zero Cebuano in its pretraining data</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">After Step 1 LoRA fine-tuning</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;"><code>"Kumusta ka?"</code></td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">Keeps writing in Cebuano, but as a <em>continuation</em> — more like it starts narrating a news story than answering you. That's expected: your corpus is running text (news + literary passages), not question-and-answer pairs, so the model never learned that a question should be followed by an answer.</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="border: 1px solid #dee2e6; padding: 10px;">After Step 3 DPO</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;"><code>"Kumusta ka?"</code></td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">Still a continuation, not a reply — but nudged toward whichever behavior your group aligned for (e.g. more formal/polite phrasing, if that's what you chose in Step 3). DPO shifts <em>tone</em>, it doesn't add question-answering ability on its own.</td>
+            </tr>
+        </table>
+        <p style="margin: 0 0 15px; color: #666; font-size: 13px;"><em>Note: the Cebuano text above is illustrative placeholder text to show the shape of input/output, not verified-correct Cebuano — have a native speaker on your team sanity-check your own generations.</em></p>
+
+        <div style="background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 15px;">
+            <p style="margin: 0; color: #856404;"><strong>Don't expect:</strong> multi-turn memory, reliably on-topic answers, or long coherent replies. <strong>Do expect:</strong> short, Cebuano-flavored continuations that get noticeably less broken than Step 0's baseline, plus one visibly shifted behavior after DPO. If your demo produces that, it worked — that's the actual bar for this project, not "holds a conversation."</p>
+        </div>
+
+        <div style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; margin-top: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 15px;">Optional Stretch Goal: True Question-and-Answer Behavior</h3>
+            <p style="margin: 0 0 10px; color: #004085;">If your group wants a model that actually <em>answers</em> instead of just continuing, you'd need an extra instruction fine-tuning (SFT) step before DPO, training on instruction→response pairs instead of raw text. This is <strong>not required and not scored</strong> in the rubric below — purely for groups who want to push further.</p>
+            <p style="margin: 0 0 10px; color: #004085;"><a href="https://huggingface.co/datasets/saillab/alpaca-cebuano-cleaned" style="color: #0056b3; text-decoration: none;">saillab/alpaca-cebuano-cleaned</a> has the right shape for this: 52,002 rows with <code>instruction</code>, <code>input</code>, and <code>output</code> fields, following the standard Stanford Alpaca template (<code>### Instruction:\n{instruction}\n\n### Input:\n{input}\n\n### Response:\n{output}</code>).</p>
+            <p style="margin: 0; color: #856404;"><strong>Important caveat:</strong> this dataset is machine-translated from the English Alpaca-52K dataset via Google Translate, not natively written Cebuano — expect some translationese artifacts. License is CC BY-NC, "academic and research purposes only," which fits a classroom project but cite it properly and don't repurpose it commercially.</p>
+        </div>
+    </div>
+
+    <!-- Team Requirements -->
+    <div
+        style="background-color: #e7f3ff; border: 2px solid #0056b3; border-left: 5px solid #0056b3; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Team Requirements</h2>
+        <p style="margin-top: 0; margin-bottom: 15px; color: #004085;"><strong>Regroup notice:</strong> you're being given the option to change groups for this project. <strong>Everyone must register again</strong> — even if you're keeping the exact same group as the spreadsheet assignment, you still need to add your names to the new sheet below.</p>
+        <ul style="margin: 0 0 15px; padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Solo (1 person):</strong> Complete the entire project yourself</li>
+            <li style="margin-bottom: 10px;"><strong>Pair (2 people):</strong> Work together, share one notebook and one GitHub repo</li>
+            <li style="margin-bottom: 0;"><strong>Group (3 people max):</strong> Collaborate as a team, share one notebook and one GitHub repo</li>
+        </ul>
+        <p style="margin-top: 0; margin-bottom: 12px; color: #004085;">Register here: <a href="https://docs.google.com/spreadsheets/d/1hsPT7eaYWiyx8QnXnXeB3I0s07yaH4PJYp-seRWUERE/edit?usp=sharing" style="color: #0056b3; text-decoration: none; font-weight: bold;">Group Registration Sheet</a> — one row per group, one name per cell. Working solo or in a pair? Leave the remaining member cell(s) in your row blank.</p>
+        <p style="margin-bottom: 0; color: #856404;"><strong>Important:</strong> Groups larger than 3 are NOT permitted. Register your team by [DATE].</p>
+    </div>
+
+    <!-- Timeline -->
+    <div
+        style="background-color: #e7f3ff; border: 2px solid #0056b3; border-left: 5px solid #0056b3; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 18px;">Timeline (2–3 Weeks)</h2>
+        <ul style="margin: 0; padding-left: 20px; color: #004085;">
+            <li style="margin-bottom: 8px;"><strong>Week 1:</strong> Baseline diagnostic (Step 0) + LoRA fine-tuning (Step 1)</li>
+            <li style="margin-bottom: 8px;"><strong>Week 2:</strong> Decoding & inference benchmarking (Step 2) + DPO alignment (Step 3)</li>
+            <li style="margin-bottom: 0;"><strong>Week 3 (if needed):</strong> Architecture comparison note (Step 4), report write-up, and defense prep</li>
+        </ul>
+    </div>
+
+    <!-- Step-by-Step Guide -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            Step-by-Step Guide</h2>
+
+        <!-- Step 0 -->
+        <div style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Step 0: Baseline Diagnostic — "Prove It Doesn't Know Cebuano"</h3>
+            <p style="margin: 8px 0; color: #333;">Before training anything, run stock <code>distilgpt2</code> on a handful of Cebuano sentences (try a few from your corpus sources) and document two things:</p>
+            <ul style="margin: 8px 0; padding-left: 20px;">
+                <li style="margin-bottom: 6px;"><strong>Tokenizer fragmentation:</strong> GPT-2's BPE vocabulary (which DistilGPT2 uses unchanged) was built on English web text. Show how many tokens it takes to encode common Cebuano words versus English words of similar length, and explain why (the merge rules never saw Cebuano subwords).</li>
+                <li style="margin-bottom: 0;"><strong>Generation quality:</strong> Prompt the untouched model with a Cebuano sentence starter and show that its continuation drifts into English or produces nonsense.</li>
+            </ul>
+            <p style="margin: 8px 0 0; color: #856404;"><strong>This is your "before" evidence</strong> — every later step gets compared back to this baseline.</p>
+        </div>
+
+        <!-- Step 1 -->
+        <div style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Step 1: LoRA Fine-Tuning <span style="font-weight: normal; color: #666;">(Lesson 4)</span></h3>
+            <ul style="margin: 8px 0; padding-left: 20px;">
+                <li style="margin-bottom: 6px;">Build your training corpus: load <code>josephimperial/CebuaNER</code> and <code>filbench/cebuano-readability</code> via the <code>datasets</code> library, reconstruct plain sentences from CebuaNER's tagged tokens, and concatenate both sources into one <code>.txt</code> file (see "Cebuano Corpus Sources" above)</li>
+                <li style="margin-bottom: 6px;">Load <code>distilgpt2</code> and attach LoRA adapters (via <code>peft</code>) to the attention projection layers</li>
+                <li style="margin-bottom: 6px;">Fine-tune on your combined corpus with a standard causal language-modeling objective</li>
+                <li style="margin-bottom: 6px;">Plot your training loss curve and report final loss</li>
+                <li style="margin-bottom: 0;">Re-run your Step 0 diagnostics on the fine-tuned model — compare token fragmentation and generation quality, before vs. after</li>
+            </ul>
+            <p style="margin: 8px 0 0; color: #004085;"><strong>Cover in your deck/defense:</strong> A short explanation citing at least two scaling-laws sources (e.g. Kaplan et al. 2020, Hoffmann et al. 2022 / "Chinchilla") and reasoning about why a LoRA adapter — a few million trainable parameters — can adapt the model's behavior without touching the 82M pretrained weights, and why that's a fundamentally different compute regime than pretraining from scratch.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Step 2: Decoding Strategies & Inference Optimization <span style="font-weight: normal; color: #666;">(Lesson 3)</span></h3>
+            <ul style="margin: 8px 0; padding-left: 20px;">
+                <li style="margin-bottom: 6px;">Using your fine-tuned model, generate text from the same 3–5 Cebuano prompts under: <strong>greedy decoding</strong>, <strong>top-k sampling</strong>, <strong>nucleus (top-p) sampling</strong>, and <strong>beam search</strong></li>
+                <li style="margin-bottom: 6px;">Compare fluency, repetition, and diversity across strategies — which ones produce the most natural-sounding Cebuano, and which degenerate into loops or gibberish?</li>
+                <li style="margin-bottom: 6px;">Benchmark generation latency with <code>use_cache=True</code> vs. <code>use_cache=False</code> in <code>model.generate()</code> and report the speedup from KV-caching</li>
+                <li style="margin-bottom: 0;">Short research note: if this were a Mixture-of-Experts model instead of a dense one, how would inference cost change? (Discussion only — no implementation required.)</li>
+            </ul>
+        </div>
+
+        <!-- Step 3 -->
+        <div style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 15px; border-radius: 4px;">
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Step 3: Lightweight Alignment via DPO <span style="font-weight: normal; color: #666;">(Lesson 5)</span></h3>
+            <p style="margin: 8px 0; color: #856404; background-color: #fff3cd; border-radius: 4px; padding: 10px;"><strong>No preference dataset exists for Cebuano</strong> — not on Hugging Face, not anywhere public. This isn't an oversight on our part; it's the reality of low-resource alignment work. For this step, <em>you</em> are the dataset.</p>
+            <ul style="margin: 8px 0; padding-left: 20px;">
+                <li style="margin-bottom: 6px;"><strong>Research first:</strong> look at how established preference datasets are structured (e.g. Anthropic's HH-RLHF, or the examples in the original DPO paper, Rafailov et al. 2023) — what makes a prompt/chosen/rejected triple usable for training, and what makes one weak or ambiguous?</li>
+                <li style="margin-bottom: 6px;">Pick ONE behavior to align for (e.g. formal vs. casual Bisaya register, polite vs. blunt responses, or grammatically correct vs. incorrect completions)</li>
+                <li style="margin-bottom: 6px;">Design your own CSV schema (prompt, chosen, rejected) and author at least 30 original Cebuano pairs for your chosen behavior — write these yourselves, don't machine-translate from an English preference dataset</li>
+                <li style="margin-bottom: 6px;">Run <code>DPOTrainer</code> from <code>trl</code> on top of your Step 1 LoRA checkpoint</li>
+                <li style="margin-bottom: 0;">Generate from the same prompts before and after DPO — show the behavior shift</li>
+            </ul>
+            <p style="margin: 8px 0 0; color: #004085;"><strong>Cover in your deck/defense:</strong> (1) Explain your preference-pair design decisions — what made a response "chosen" vs. "rejected" for your behavior, and what you learned from the sources you researched. (2) In your own words, explain how DPO's direct preference loss differs from classic RLHF (separate reward model + PPO). Why might DPO be more practical for a small course project?</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div style="background-color: #f8f9fa; border-left: 4px solid #563d7c; padding: 15px; margin-bottom: 0; border-radius: 4px;">
+            <h3 style="color: #563d7c; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Step 4: Architecture Comparison Note <span style="font-weight: normal; color: #666;">(Lesson 2)</span></h3>
+            <p style="margin: 8px 0; color: #333;">This step is research and writing only — no additional code.</p>
+            <ul style="margin: 8px 0; padding-left: 20px;">
+                <li style="margin-bottom: 6px;">GPT-2 (and DistilGPT2, which inherits its architecture unchanged) uses <strong>learned absolute positional embeddings</strong>. Research one newer alternative — RoPE or ALiBi — and explain how it differs and whether it would plausibly help a low-resource, short-context fine-tuning setup like this one.</li>
+                <li style="margin-bottom: 0;">GPT-2/DistilGPT2 is <strong>decoder-only</strong>. Compare it to an encoder-only alternative (e.g. mBERT or a Filipino BERT variant) — for which Cebuano NLP tasks would an encoder-only model actually be the better architectural choice than a decoder-only generator like this one? (CebuaNER's entity-tagging task from Step 1 is a good concrete example to reason about.)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Deliverables -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            Deliverables & Submission</h2>
+        <p style="margin-bottom: 15px;">Two artifacts, submitted together — <strong>there is no separate written report for this project.</strong> Your Canva deck is your documentation; see <code>DEFENSE.html</code> for the full presentation guide on how to build it properly.</p>
+        <ul style="margin: 0 0 20px; padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>GitHub repository:</strong> all code, training logs/loss curves, and before/after generation samples, your corpus-prep script, and your original preference-pairs CSV (see "GitHub Repository" below)</li>
+            <li style="margin-bottom: 0;"><strong>Canva slide deck:</strong> the presentation you'll give at your oral defense (see "Canva Slide Deck" below)</li>
+        </ul>
+
+        <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">Canva Slide Deck</h3>
+        <ul style="margin: 0 0 20px; padding-left: 20px;">
+            <li style="margin-bottom: 8px;">Build your defense presentation in <a href="https://www.canva.com" style="color: #0056b3; text-decoration: none;">Canva</a> — this is what you present at the oral defense, not a raw walkthrough of notebook cells, and it replaces the written report entirely</li>
+            <li style="margin-bottom: 8px;">Required slides: (1) Step 0 before/after evidence, (2) Step 1 fine-tuning results + loss curve + scaling-laws reasoning, (3) Step 2 decoding-strategy comparison + KV-cache speedup, (4) Step 3 DPO before/after behavior shift + preference-pair design rationale, (5) Step 4 architecture comparison takeaways</li>
+            <li style="margin-bottom: 0;">Share your Canva deck link (set sharing to "Anyone with the link can view") alongside your GitHub repo</li>
+        </ul>
+
+        <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">GitHub Repository (Progress Tracked via Commits)</h3>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 8px;">Push your notebook/scripts, corpus-prep script, and preference-pairs CSV + design rationale to a GitHub repository</li>
+            <li style="margin-bottom: 8px;"><strong>Commit incrementally, not all at once:</strong> push after each step as you complete it (Step 0, Step 1, Step 2, Step 3, Step 4) — the instructor reads your commit history as evidence of progress across the timeline, the same way the finals capstone project uses weekly check-ins. A single end-of-project commit dump is a red flag, not a shortcut.</li>
+            <li style="margin-bottom: 8px;"><strong>Add the instructor as a collaborator:</strong> repo Settings → Collaborators and teams → Add people → invite <code>evm@usjr.edu.ph</code>. GitHub can only find an account by email if that email is linked to a GitHub account — if the invite doesn't resolve, simply make the repo public and submit the link instead.</li>
+            <li style="margin-bottom: 0;">Every team member submits their own link to the GitHub repo and Canva deck on Canvas individually, same as the spreadsheet assignment</li>
+        </ul>
+    </div>
+
+    <!-- Grading Rubric -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            Grading Rubric (100 points)</h2>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+            <tr style="background-color: #563d7c; color: #ffffff;">
+                <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6;">Component</th>
+                <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6;">Points</th>
+                <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6;">What We're Looking For</th>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="border: 1px solid #dee2e6; padding: 10px;">Baseline Diagnostic (Step 0)</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">9</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">Clear "before" evidence of tokenizer fragmentation and poor generation</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">LoRA Fine-Tuning + Scaling-Laws Reasoning (Step 1)</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">21</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">Training runs end-to-end, loss curve shown, before/after comparison, citations grounded correctly</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="border: 1px solid #dee2e6; padding: 10px;">Decoding & Inference Benchmark (Step 2)</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">16</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">All four decoding strategies compared meaningfully; KV-cache speedup measured and reported</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">DPO Alignment (Step 3)</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">21</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">Original preference pairs are well-designed (grounded in researched sources, not machine-translated), coherent and on-topic, DPO run completes, behavior shift is demonstrated and explained</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="border: 1px solid #dee2e6; padding: 10px;">Architecture Comparison Note (Step 4)</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">13</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">Accurate explanation of positional-embedding alternatives and encoder vs. decoder tradeoffs</td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">Canva Deck & Presentation Readiness</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">10</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">Covers all five required sections clearly, including the scaling-laws reasoning and preference-pair design rationale that would otherwise have been in a written report; readable without narration; includes visuals (loss curves, before/after samples), not just text</td>
+            </tr>
+            <tr style="background-color: #f8f9fa;">
+                <td style="border: 1px solid #dee2e6; padding: 10px;">GitHub Repo & Commit History</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">10</td>
+                <td style="border: 1px solid #dee2e6; padding: 10px;">Repo contains all required artifacts; commit history shows incremental progress across Steps 0–4, not a single final dump; instructor successfully added as collaborator or repo is public</td>
+            </tr>
+        </table>
+        <p style="margin-top: 15px; margin-bottom: 0; color: #666;">This rubric scores the GitHub repo + Canva deck — there is no separate written report. See <code>DEFENSE.html</code> for the oral defense component (and its presentation-prep guide) and how it combines with this score.</p>
+    </div>
+
+    <!-- FAQ -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            FAQ</h2>
+
+        <div style="margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Q: Is there a way for our group to evaluate how well the model is performing?</h3>
+            <p style="margin: 0 0 8px; color: #333;">Yes — at a level appropriate for this midterm project, not the formal evaluation frameworks you'll see in Finals Lesson 8 (LLM Evaluation). You already have most of what you need, built into Steps 0–3:</p>
+            <ul style="margin: 0 0 8px; padding-left: 20px;">
+                <li style="margin-bottom: 8px;"><strong>Training loss curve (Step 1):</strong> you're already plotting this — falling loss is your first quantitative signal that fine-tuning is working</li>
+                <li style="margin-bottom: 8px;"><strong>Perplexity on held-out text (optional, easy extension of Step 1):</strong> set aside a small slice of your corpus you don't train on, run it through the fine-tuned model, and exponentiate the average loss — lower perplexity means the model is less "surprised" by real Cebuano text than the Step 0 baseline was</li>
+                <li style="margin-bottom: 8px;"><strong>Before/after qualitative comparison (Steps 0, 1, 3):</strong> the same prompts through raw DistilGPT2 vs. your fine-tuned vs. your DPO'd model — this is already a required part of your report, and it's a legitimate (if informal) evaluation method</li>
+                <li style="margin-bottom: 0;"><strong>Simple preference count for your DPO behavior (Step 3):</strong> generate from ~10 held-out prompts before and after DPO, and have your group (or classmates, or a native speaker) vote which output better reflects your target behavior — report the win rate (e.g. "7/10 preferred the post-DPO output for formality")</li>
+            </ul>
+            <p style="margin: 0; color: #856404; background-color: #fff3cd; border-radius: 4px; padding: 10px;">What you're <strong>not</strong> expected to do here: BLEU/ROUGE scores (there's no single "correct" reference for open-ended generation), formal LLM-as-judge pipelines, or benchmark suites — that's the full toolkit Finals Lesson 8 will cover. For this project, loss curve + perplexity + before/after comparison + a simple preference count is enough.</p>
+        </div>
+    </div>
+
+    <!-- Tips -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            Common Pitfalls</h2>
+        <div style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Don't Skip Step 0</h3>
+            <p style="margin: 0; color: #004085;">Without a documented baseline, you have nothing to compare your fine-tuned model against. Capture it before you touch the model weights.</p>
+        </div>
+        <div style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Save Checkpoints Between Steps</h3>
+            <p style="margin: 0; color: #004085;">Your Step 1 LoRA checkpoint is the starting point for Step 3's DPO run. Save it to persistent storage — your own disk, or Google Drive if you're using Colab/Kaggle — rather than leaving it only in a notebook runtime that can disconnect or reset.</p>
+        </div>
+        <div style="background-color: #e7f3ff; border-left: 4px solid #0056b3;; padding: 15px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Keep Preference Pairs Narrow</h3>
+            <p style="margin: 0; color: #004085;">DPO works best on one consistent behavior change, not a grab-bag. Pick ONE axis (e.g. formal vs. casual) and write every pair around it.</p>
+        </div>
+        <div style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 15px;">Commit as You Go</h3>
+            <p style="margin: 0; color: #004085;">Push to GitHub after each step, not in one batch at the end. A thin, steady commit history across Weeks 1–3 is worth more to your grade than a single large commit the night before the deadline.</p>
+        </div>
+    </div>
+
+    <!-- Final Thoughts -->
+    <div
+        style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 8px; padding: 25px; text-align: center;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 22px;">Final Thoughts</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.8;">You already proved you understand how GPT-2 computes a prediction. This project is about what happens next in the real LLM lifecycle: teaching a model something it didn't know, deciding how it speaks, and nudging what it says. Every production LLM you've used — ChatGPT, Claude, Gemini — went through some version of this exact pipeline: pretrain once, then fine-tune and align many times for many purposes. You're doing it in miniature, in your own language — and your GitHub commit history, report, and Canva deck will show that full journey end to end.</p>
+        <p style="margin-top: 15px; margin-bottom: 0; font-size: 14px; color: #0056b3;"><strong>This might be the first model that ever spoke Bisaya because you taught it to.</strong></p>
+    </div>
+
+</div>

@@ -1,0 +1,158 @@
+<div
+    style="max-width: 900px; margin: 20px auto; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f8f9fa; padding: 20px; border-radius: 10px;">
+
+    <!-- Header Banner -->
+    <div
+        style="background-color: #563d7c; color: #ffffff; padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: 0.5px;">Final - Lesson 8: LLM Evaluation</h1>
+        <p style="margin: 10px 0 0; font-size: 18px; opacity: 0.9;">Measuring and Improving Model Performance</p>
+        <p style="margin: 10px 0 0; font-size: 14px; opacity: 0.85; font-style: italic;">Based on Stanford University's CME 295 Course</p>
+    </div>
+
+    <!-- Overview Section -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📖 Overview</h2>
+        <p style="margin: 0; color: #666; line-height: 1.8;">
+            This lecture focuses on LLM evaluation, emphasizing its crucial role in measuring performance and determining improvements. You'll explore LLM-as-a-Judge for automated evaluation, common biases in evaluation (position, verbosity, self-enhancement), structured approaches to factuality assessment, evaluation of agentic workflows, and industry-standard benchmarks across knowledge, reasoning, coding, and safety domains.
+        </p>
+    </div>
+
+    <!-- Learning Objectives -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            🎯 Learning Objectives</h2>
+        <p style="margin-bottom: 15px;">By completing this lesson, you will:</p>
+        <ul style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Implement LLM-as-a-Judge:</strong> Learn how to use LLMs to evaluate other LLM outputs with scores and rationales for more nuanced assessment</li>
+            <li style="margin-bottom: 10px;"><strong>Identify Evaluation Biases:</strong> Understand common pitfalls like position bias, verbosity bias, and self-enhancement bias that skew results</li>
+            <li style="margin-bottom: 10px;"><strong>Evaluate Factuality:</strong> Use structured approaches to assess factual accuracy by breaking text into facts and validating against knowledge bases</li>
+            <li style="margin-bottom: 10px;"><strong>Benchmark Performance:</strong> Apply industry-standard benchmarks (MMLU, AIME, SWE-bench, HarmBench, Tau-Bench) across different capability domains</li>
+        </ul>
+    </div>
+
+    <!-- Key Concepts -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            💡 Key Concepts You'll Learn</h2>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">LLM-as-a-Judge & Automation</h3>
+            <p style="margin: 0; color: #004085;">Using LLMs as evaluators to judge other LLM outputs with both scores and reasoning. Understanding both the benefits and limitations of automated evaluation versus human assessment.</p>
+        </div>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Evaluation Bias Mitigation</h3>
+            <p style="margin: 0; color: #004085;">Recognizing and mitigating systematic biases: position bias (favoring certain positions), verbosity bias (longer responses), and self-enhancement bias (models rating their own outputs higher).</p>
+        </div>
+        <div
+            style="background-color: #e7f3ff; border-left: 4px solid #0056b3; padding: 15px; border-radius: 4px;">
+            <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 8px; font-size: 16px;">Benchmarking & Industry Standards</h3>
+            <p style="margin: 0; color: #004085;">Understanding domain-specific benchmarks: MMLU (knowledge), AIME/PIQA (reasoning), SWE-bench (coding), HarmBench (safety), and Tau-Bench (agents). Using these to profile model capabilities comprehensively.</p>
+        </div>
+    </div>
+
+    <!-- Lecture Outline -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📍 Lecture Timeline</h2>
+        <p style="margin-top: 0; margin-bottom: 15px; color: #666;">Use these timestamps to jump to specific topics while watching the video:</p>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:00:00 - 0:28:08</strong> - LLM-as-a-Judge</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Using LLMs to evaluate LLM outputs with scores and rationales for comprehensive assessment</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:28:08 - 0:54:06</strong> - Biases in Evaluation</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Understanding and mitigating position bias (38:47), verbosity bias, and self-enhancement bias in automated evaluation</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>0:54:06 - 1:00:15</strong> - Factuality Evaluation</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Structured approach to assessing factual accuracy by breaking text into facts and validating against knowledge bases</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>1:00:15 - 1:23:50</strong> - Agent Evaluation</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">Evaluating agentic workflows and failure modes: incorrect tool selection, incorrect arguments, execution errors</p>
+        </div>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px;">
+            <p style="margin: 0 0 8px; color: #333;"><strong>1:23:50 - End</strong> - Industry Benchmarks</p>
+            <p style="margin: 0; color: #666; font-size: 13px;">MMLU (knowledge), AIME/PIQA (reasoning), SWE-bench (coding), HarmBench (safety), Tau-Bench (agents)</p>
+        </div>
+    </div>
+
+    <!-- Resources & Materials -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            📚 Resources & Materials</h2>
+
+        <h3 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 16px;">📺 Primary Resource: Lecture Video</h3>
+        <div
+            style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 6px; padding: 15px; margin-bottom: 20px;">
+            <p style="margin: 8px 0; color: #333;"><strong>Watch:</strong> <a
+                    href="https://youtu.be/8fNP4N46RRo?si=aieNLPuzaHRgOOGT"
+                    style="color: #0056b3; text-decoration: none; font-weight: bold;">LLM Evaluation (Full Lecture)</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>Duration:</strong> ~1.75 hours</p>
+            <p style="margin: 8px 0; color: #004085;"><strong>Instructors:</strong> Afshine Amidi & Shervine Amidi</p>
+            <p style="margin: 8px 0; color: #666;"><strong>Source:</strong> <a href="https://cme295.stanford.edu/syllabus/" style="color: #0056b3; text-decoration: none; font-weight: bold;">Stanford University CME 295 Course</a></p>
+            <p style="margin: 8px 0; color: #666;"><strong>What you'll learn:</strong> Evaluation methodologies, bias mitigation, factuality assessment, and industry benchmarks</p>
+        </div>
+
+        <h3 style="color: #0056b3; margin-top: 20px; margin-bottom: 10px; font-size: 16px;">💡 How to Get the Most from This Lecture</h3>
+        <ul style="margin: 0 0 20px; padding-left: 20px;">
+            <li style="margin-bottom: 8px;">Understanding evaluation biases is crucial—you must be aware of these pitfalls when designing your own evaluations</li>
+            <li style="margin-bottom: 8px;">Factuality evaluation is particularly important for applications like question-answering and knowledge systems</li>
+            <li style="margin-bottom: 8px;">Know the industry benchmarks—they're essential for understanding and comparing model capabilities</li>
+            <li style="margin-bottom: 0;">Evaluation is often overlooked but is as important as training for building good systems</li>
+        </ul>
+    </div>
+
+    <!-- Important Note -->
+    <div
+        style="background-color: #fff3cd; border: 2px solid #ffc107; border-left: 5px solid #ffc107; border-radius: 4px; padding: 20px; margin-bottom: 25px;">
+        <p style="margin: 0; color: #856404;"><strong>📌 Important Note:</strong> "If you can't measure it, you can't improve it." Evaluation is fundamental to building better systems. These techniques and benchmarks are used by leading AI labs worldwide.</p>
+    </div>
+
+    <!-- Next Steps -->
+    <div
+        style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2
+            style="color: #563d7c; margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 22px;">
+            🚀 What to Do Next</h2>
+        <ol style="margin: 0; padding-left: 20px;">
+            <li style="margin-bottom: 12px;"><strong>Watch the Lecture:</strong> Set aside ~105 minutes for evaluation techniques</li>
+            <li style="margin-bottom: 12px;"><strong>Understand Evaluation Biases:</strong> Learn the pitfalls and how to avoid them</li>
+            <li style="margin-bottom: 12px;"><strong>Study Benchmarks:</strong> Know what MMLU, AIME, SWE-bench, etc. measure</li>
+            <li style="margin-bottom: 12px;"><strong>Practice Evaluation Design:</strong> Think about how you would evaluate your own LLM applications</li>
+            <li style="margin-bottom: 0;"><strong>Final Lesson:</strong> Move to Lesson 9 for current trends and course wrap-up</li>
+        </ol>
+    </div>
+
+    <!-- Final Encouragement -->
+    <div
+        style="background-color: #e7f3ff; border: 2px solid #0056b3; border-radius: 8px; padding: 25px; text-align: center;">
+        <h2 style="color: #0056b3; margin-top: 0; margin-bottom: 10px; font-size: 20px;">Measure to Improve! 📊</h2>
+        <p style="margin: 0; color: #004085; font-size: 14px;">Rigorous evaluation is what separates good systems from great ones. Master these techniques and you'll be able to objectively assess and continuously improve any LLM application.</p>
+    </div>
+
+    <!-- Attribution Footer -->
+    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #dee2e6; text-align: center;">
+        <p style="margin: 0; color: #999; font-size: 12px;">
+            <strong>Attribution:</strong> This lesson is based on content from <a href="https://cme295.stanford.edu/syllabus/" style="color: #0056b3; text-decoration: none;">Stanford University's CME 295: Large Language Models</a> course, taught by Afshine Amidi and Shervine Amidi. Used for educational purposes.
+        </p>
+    </div>
+
+</div>
